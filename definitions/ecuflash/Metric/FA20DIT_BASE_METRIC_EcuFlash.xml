@@ -177,7 +177,7 @@
  <scaling name="% throttle uint16 #5" units="% throttle" toexpr="(x-10)/460.09" frexpr="x*460.09+10" format="%0.1f" min="-0.0217349" max="142.418" inc="0.5" storagetype="uint16" endian="big" />
  <scaling name="multiplier uint16 #5" units="multiplier" toexpr="x/8192" frexpr="x*8192" format="%0.3f" min="0" max="7.99988" inc="0.01" storagetype="uint16" endian="big" />
  <scaling name="raw uint16" units="raw" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big" />
- <scaling name="% per pass (change of throttle command FFF8AF84 unit) uint16" units="% per pass (change of throttle command, FFF8AF84 unit)" toexpr="x/256" frexpr="x*256" format="%0.1f" min="0" max="255.996" inc="1" storagetype="uint16" endian="big" />
+ <scaling name="% per pass (change of throttle command) uint16" units="% per pass (change of throttle command)" toexpr="x/256" frexpr="x*256" format="%0.1f" min="0" max="255.996" inc="1" storagetype="uint16" endian="big" />
  <scaling name="% throttle uint16 #6" units="% throttle" toexpr="x/256" frexpr="x*256" format="%0.1f" min="0" max="255.996" inc="0.5" storagetype="uint16" endian="big" />
  <scaling name="kPa abs uint16 #4" units="kPa abs" toexpr="x/256+13.3" frexpr="(x-13.3)*256" format="%0.1f" min="13.3" max="269.296" inc="1" storagetype="uint16" endian="big" />
  <scaling name="filter weight uint16" units="filter weight" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big" />
@@ -61144,7 +61144,7 @@
  </table>
  <table name="Target Rail Pressure Additive Multiplier" category="01.01 Fueling - Injectors &amp; Rail Pressure" type="3D" level="2" scaling="multiplier uint8 #2">
   <table name="Intake Air Temp" type="X Axis" elements="8" scaling="degrees C uint8" />
-  <table name="FFF88A9D (unidentified)" type="Y Axis" elements="8" scaling="degrees C uint8" />
+  <table name="Multiplier Input (unidentified)" type="Y Axis" elements="8" scaling="degrees C uint8" />
   <description>Scaling (255 = x1.0) for Target Rail Pressure Additive, by an unidentified input and what is probably intake air temperature.</description>
  </table>
  <table name="Target Rail Pressure (Combustion Mode 0)" category="01.01 Fueling - Injectors &amp; Rail Pressure" type="3D" level="2" scaling="MPa uint8">
@@ -61933,62 +61933,62 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
  </table>
  <table name="After-Start Enrichment 1 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment 1 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment Decay 1 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 1: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment Decay 1 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 1: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment 2 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment 2 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment Decay 2 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 2: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment Decay 2 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 2: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment 3 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment 3 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="% enrichment uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Start-path after-start enrichment by coolant, faded to zero by its decay table; the largest of the three after-start terms is used, scaled by After-Start Enrichment RPM Multiplier. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment Decay 3 (TGV Open)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 3: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs open.</description>
  </table>
  <table name="After-Start Enrichment Decay 3 (TGV Closed)" category="01.05 Fueling - Cranking &amp; Start" type="3D" level="2" scaling="s (fade length) uint8">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Fade time for After-Start Enrichment 3: the enrichment falls linearly to zero over this time after start (unfaded while cranking). Larger = longer enrichment. Used with the TGVs closed.</description>
  </table>
  <table name="After-Start Enrichment RPM Multiplier" category="01.05 Fueling - Cranking &amp; Start" type="2D" level="2" scaling="multiplier uint8">
@@ -62303,7 +62303,7 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  </table>
  <table name="Injection Timing Additive Multiplier" category="01.06 Fueling - Injection Timing" type="3D" level="2" scaling="multiplier uint8 #2">
   <table name="Intake Air Temp" type="X Axis" elements="8" scaling="degrees C uint8" />
-  <table name="FFF88A9D (unidentified)" type="Y Axis" elements="8" scaling="degrees C uint8" />
+  <table name="Multiplier Input (unidentified)" type="Y Axis" elements="8" scaling="degrees C uint8" />
   <description>Scales Injection Timing Additive (255 = x1.0), by an unidentified input and intake air temperature.</description>
  </table>
  <table name="Cranking Injection Timing" category="01.06 Fueling - Injection Timing" type="3D" level="2" scaling="deg BTDC int16">
@@ -64665,7 +64665,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <description>Throttle-monitor copy of Throttle Opening from Target Torque (Cruise, TGV Open, EGR). Make the same edit here as on the main table, or expect a plausibility fault (likely).</description>
  </table>
  <table name="Throttle Opening (Required Area)" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="2D" level="1" scaling="% throttle uint16 #3">
-  <table name="Required Throttle Area FFF8AFB4" type="Y Axis" elements="16" scaling="mm2 (effective throttle area) uint16" />
+  <table name="Required Throttle Area" type="Y Axis" elements="16" scaling="mm2 (effective throttle area) uint16" />
   <description>Converts the required throttle area into commanded throttle opening (%). It is the exact inverse of Throttle Area from Opening; keep the two consistent, and edit Throttle Opening (Monitor) too. Leave alone unless the throttle body changes. Area is in mm^2 of effective throttle opening (about 2,150 mm^2 wide open).</description>
  </table>
  <table name="Throttle Opening (Monitor)" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="2D" level="1" scaling="% throttle uint16 #3">
@@ -64673,7 +64673,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <description>Throttle-monitor copy of Throttle Opening (Required Area). Area is in mm^2 of effective throttle opening (about 2,150 mm^2 wide open).</description>
  </table>
  <table name="Throttle Required Area" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="3D" level="1" scaling="mm2 (effective throttle area) uint16">
-  <table name="Throttle Request FFF8AFA8" type="X Axis" elements="24" scaling="multiplier uint16 #2" />
+  <table name="Throttle Request" type="X Axis" elements="24" scaling="multiplier uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="26" scaling="RPM uint16" />
   <description>Throttle area needed for a given fraction of full-load torque, by rpm. At part throttle it cancels out against Torque Fraction from Throttle Area, so part-throttle feel is set by the Throttle Opening from Target Torque maps instead. If you edit it, edit it with Torque Fraction from Throttle Area and Throttle Required Area (Monitor). Area is in mm^2 of effective throttle opening (about 2,150 mm^2 wide open).</description>
  </table>
@@ -64764,7 +64764,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <description>Highest-priority throttle cap by rpm for a fault mode that nothing in this ROM ever sets, so it has no effect.</description>
  </table>
  <table name="Throttle Command Rate Term" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="2D" level="1" scaling="raw uint16">
-  <table name="Throttle Command Change" type="Y Axis" elements="8" scaling="% per pass (change of throttle command FFF8AF84 unit) uint16" />
+  <table name="Throttle Command Change" type="Y Axis" elements="8" scaling="% per pass (change of throttle command) uint16" />
   <description>Has no effect: the ECU calculates a value from it that nothing reads.</description>
  </table>
  <table name="Throttle Command Term" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="2D" level="1" scaling="raw uint16">
@@ -65370,17 +65370,17 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees C uint16" />
   <description>Multiplier (128 = 1.0) by coolant temperature on Intake Cam Coolant Offset 3B, the cold-engine correction for the TGV-closed sea-level intake cam target.</description>
  </table>
- <table name="Intake Cam Target Ceiling (Oil Temp Low, breakpoint 0x496BD)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+ <table name="Intake Cam Target Ceiling (Oil Temp Low)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
  </table>
- <table name="Intake Cam Target Ceiling (Oil Temp Mid, breakpoint 0x496BE)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+ <table name="Intake Cam Target Ceiling (Oil Temp Mid)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
  </table>
- <table name="Intake Cam Target Ceiling (Oil Temp High, breakpoint 0x496BC)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+ <table name="Intake Cam Target Ceiling (Oil Temp High)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
@@ -65453,17 +65453,17 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees C uint16" />
   <description>Multiplier (128 = 1.0) by coolant temperature on Exhaust Cam Coolant Offset 3B, the cold-engine correction for the TGV-closed sea-level exhaust cam target.</description>
  </table>
- <table name="Exhaust Cam Target Ceiling (Oil Temp Low, breakpoint 0x496C5)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
+ <table name="Exhaust Cam Target Ceiling (Oil Temp Low)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final exhaust cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
  </table>
- <table name="Exhaust Cam Target Ceiling (Oil Temp Mid, breakpoint 0x496C6)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
+ <table name="Exhaust Cam Target Ceiling (Oil Temp Mid)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final exhaust cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
  </table>
- <table name="Exhaust Cam Target Ceiling (Oil Temp High, breakpoint 0x496C4)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
+ <table name="Exhaust Cam Target Ceiling (Oil Temp High)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
   <description>Upper limit on the final exhaust cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
@@ -66245,82 +66245,82 @@ Unit: rpm x 5.12.</description>
  </table>
  <table name="Post-Start Idle Air (Initial)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>Extra idle air right after start, by start type (first start, restart, after a stall, remote start; start-type meanings inferred) and coolant. It is held after start, then decays by Post-Start Idle Air Decay once rpm reaches the idle target.</description>
  </table>
  <table name="Post-Start Idle Air (Initial, TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Start Type FFF8A6E7" type="Y Axis" elements="4" scaling="start type uint8" />
+  <table name="Start Type" type="Y Axis" elements="4" scaling="start type uint8" />
   <description>TGV-forced-closed version of Post-Start Idle Air (Initial): extra idle air right after start by start type and coolant, held and then decayed once rpm reaches the idle target.</description>
  </table>
  <table name="Post-Start Idle Air Decay" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="multiplier per 40 ms uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Multiplier applied every 40 ms to the post-start idle air once rpm has reached the idle target and Post-Start Idle Air Decay Delay has passed, by start type and coolant. Smaller = faster fade.</description>
  </table>
  <table name="Post-Start Idle Air Decay (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="multiplier per 40 ms uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>TGV-forced-closed version of Post-Start Idle Air Decay: multiplier applied every 40 ms to the post-start idle air after the decay delay. Smaller = faster fade.</description>
  </table>
  <table name="Post-Start Idle Air Decay Delay" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Time after start, by start type and coolant at start, before the post-start idle air starts to decay (rpm must also have reached the idle target). Longer = extra air held longer.</description>
  </table>
  <table name="Post-Start Idle Air Decay Delay (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>TGV-forced-closed version of Post-Start Idle Air Decay Delay: time after start before the post-start idle air starts to decay. Its coolant input is inferred from the sibling table.</description>
  </table>
  <table name="Post-Start Staged Air Start Time" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Time after rpm first reaches idle target when the staged air starts to rise, by start type and coolant. Part of a timed post-start air bump.</description>
  </table>
  <table name="Post-Start Staged Air End Time" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Time after rpm first reaches idle target when the staged air stops rising and starts to decay, by start type and coolant. Part of a timed post-start air bump.</description>
  </table>
  <table name="Post-Start Staged Air Level" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Peak level of the staged post-start air, by start type and coolant. Part of a timed post-start air bump.</description>
  </table>
  <table name="Post-Start Staged Air Ramp Step" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Rise of the staged post-start air every 40 ms between Start Time and End Time, by start type and coolant. Part of a timed post-start air bump.</description>
  </table>
  <table name="Post-Start Staged Air Decay" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="multiplier per 40 ms uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Multiplier applied every 40 ms after End Time, by start type and coolant (smaller = faster fade). Part of a timed post-start air bump.</description>
  </table>
  <table name="Post-Start Staged Air Start Time (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Time after rpm first reaches idle target when the staged air starts to rise, by start type and coolant. Part of a timed post-start air bump. TGVs-forced-closed copy; edit with the normal table.</description>
  </table>
  <table name="Post-Start Staged Air End Time (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="s uint16 #2">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Time after rpm first reaches idle target when the staged air stops rising and starts to decay, by start type and coolant. Part of a timed post-start air bump. TGVs-forced-closed copy; edit with the normal table.</description>
  </table>
  <table name="Post-Start Staged Air Level (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Peak level of the staged post-start air, by start type and coolant. Part of a timed post-start air bump. TGVs-forced-closed copy; edit with the normal table.</description>
  </table>
  <table name="Post-Start Staged Air Ramp Step (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Rise of the staged post-start air every 40 ms between Start Time and End Time, by start type and coolant. Part of a timed post-start air bump. TGVs-forced-closed copy; edit with the normal table.</description>
  </table>
  <table name="Post-Start Staged Air Decay (TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="2" scaling="multiplier per 40 ms uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Multiplier applied every 40 ms after End Time, by start type and coolant (smaller = faster fade). Part of a timed post-start air bump. TGVs-forced-closed copy; edit with the normal table.</description>
  </table>
  <table name="Post-Start Staged Air IAT Add" category="07.02 Idle - Idle Airflow" type="2D" level="2" scaling="idle air (base-air units) uint16">
@@ -66781,12 +66781,12 @@ Unit: rpm x 5.12.</description>
  </table>
  <table name="Post-Start Idle Air (Stop-Start Restart)" category="07.02 Idle - Idle Airflow" type="3D" level="1" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Post-start idle air for an automatic stop-start restart, by start type and coolant. the stop-start feature appears unable to activate in this calibration.</description>
  </table>
  <table name="Post-Start Idle Air (Stop-Start Restart, TGV Closed)" category="07.02 Idle - Idle Airflow" type="3D" level="1" scaling="idle air (base-air units) uint16">
   <table name="Coolant Temp" type="X Axis" elements="16" scaling="degrees C uint16" />
-  <table name="Selector FFF8A6E8" type="Y Axis" elements="5" scaling="start type uint8" />
+  <table name="Selector" type="Y Axis" elements="5" scaling="start type uint8" />
   <description>Post-start idle air for an automatic stop-start restart with the TGVs closed. the stop-start feature appears unable to activate in this calibration.</description>
  </table>
  <table name="A/C Idle Air (Alternate, Target RPM)" category="07.02 Idle - Idle Airflow" type="3D" level="1" scaling="idle air (base-air units) uint16">
@@ -67127,7 +67127,7 @@ Unit: rpm x 5.12.</description>
   <description>Requested torque, by rpm, above which a TGV-close request clears in drive mode 3. Keep above TGV Torque Threshold Enter (Drive Mode 3, Intelligent). The TGVs probably close at light load: requested torque must fall below the Enter table to close them and rise above the matching Exit table to reopen (with coolant and air-flow conditions).</description>
  </table>
  <table name="TGV Torque Threshold Offset" category="08.02 EGR &amp; TGV - TGV" type="3D" level="2" scaling="Nm uint16">
-  <table name="FFF88AE6 (unidentified)" type="X Axis" elements="8" scaling="degrees C uint16 #5" />
+  <table name="Threshold Offset Input (unidentified)" type="X Axis" elements="8" scaling="degrees C uint16 #5" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16" />
   <description>Offset added to every TGV torque threshold (except the start-mode pair) by rpm and an unidentified signal; 0 ft-lb means no change.</description>
  </table>

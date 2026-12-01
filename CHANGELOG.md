@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **Release zips by tool** (from v0.9.1): `EcuFlash-Imperial`, `EcuFlash-Metric`, `RomRaider`, `Logging` and
+  `Universal`, each with a folder per ECU family: `FA20DIT/` (now also the 2019–2021 Ascent and Legacy / Outback XT,
+  which share its files), `FB16DIT/` and `FA24DIT/` (RH850). Universal keeps this repository's layout. The logging
+  patch is no longer in any zip: SUBUDS logs the same parameters, trouble codes and learned values on a stock ROM.
+  The patch and its specs stay in the repository for now.
+- **No ECU memory addresses in table names or descriptions** (reported by reokov). Axes that carried a RAM variable
+  are now plain names (Selector, Start Type, Throttle Request, Required Throttle Area, and two inputs marked
+  unidentified); the cam target ceiling tables drop their breakpoint location ("Intake Cam Target Ceiling (Oil Temp
+  Mid)"); about 120 descriptions lose a leftover location or build note. Only the names changed: the tables and their
+  addresses are the same. The release now refuses to publish if one comes back.
+- **Charging control on every ROM** (reokov's check):
+  - The 2017+ charge-control start tables are now on LF9D050h (Charge Control Delay After Start (SOC, Battery
+    Sensor)) and the 2021 Legacy / Outback XT, LG7F300F and LG7F301F (that table and Charge Control Charge After
+    Start (SOC)).
+  - **Battery Capacity** is now on the early 2014–2015 ROMs (LV9N…, LV9H000D), 20 builds.
+  - Those early builds have no Battery State of Charge Reset Value or Battery Temperature Sensor Scaling in their
+    code, so those two stay off them.
 - **New ROM: LF9B002U** (Levorg 1.6, 2 MB ECU; model year and market not confirmed), from a submitted read. It runs
   the same code as LF9B003U, so its definition (1341 entries, 228 trouble codes) comes from LF9B003U's, every entry
   placed in its own ROM. It has a logging-patch spec and is in `DIT_Logger_SUBUDS.xml` (ECU ID B200A13107). Not tried

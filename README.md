@@ -16,15 +16,25 @@ each ROM is in the [ROM lists](#rom-lists).
 
 ## Downloads
 
-Download the zip for your car from the [latest release](../../releases/latest). Each one has only the files those cars
-need, in this repository's folder layout, plus a `START_HERE.md` with the steps:
+Download the zip for the tool you use from the [releases](../../releases), or Universal for everything. Each has a
+folder per ECU family, plus a `START_HERE.md` with the steps:
 
-| Car | Zip |
+| Zip | Contents |
 |---|---|
-| 2014–2021 WRX and WRX S4, 2015–2018 Forester XT and tS, 2015–2017 Legacy and Outback, Levorg 2.0 | `subaru-dit-defs_<version>_FA20DIT.zip` |
-| 2014–2020 Levorg 1.6 | `subaru-dit-defs_<version>_FB16DIT.zip` |
-| 2019–2021 Ascent and Legacy / Outback XT | `subaru-dit-defs_<version>_FA24-Early.zip` |
-| 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | `subaru-dit-defs_<version>_RH850.zip` |
+| `subaru-dit-defs_<version>_EcuFlash-Imperial.zip` | EcuFlash / FastECU definitions, imperial units |
+| `subaru-dit-defs_<version>_EcuFlash-Metric.zip` | EcuFlash / FastECU definitions, metric units |
+| `subaru-dit-defs_<version>_RomRaider.zip` | RomRaider definitions with their checksum plug-ins |
+| `subaru-dit-defs_<version>_Logging.zip` | RomRaider logger definitions: SUBUDS (every ECU, stock ROM) and the stock SSM files |
+| `subaru-dit-defs_<version>_Universal.zip` | All of the above in this repository's layout, with the READMEs, tuning guide and CAN extras |
+
+| Folder | Cars |
+|---|---|
+| `FA20DIT/` | 2014–2021 WRX and WRX S4, 2015–2018 Forester XT and tS, 2015–2017 Legacy and Outback, Levorg 2.0, and the 2019–2021 Ascent and Legacy / Outback XT (SH72544R ECU) |
+| `FB16DIT/` | 2014–2020 Levorg 1.6 |
+| `FA24DIT/` | 2022+ WRX, 2023+ Ascent and Legacy / Outback XT (RH850 ECU) |
+
+The logging patch (`tools/logpatch/`) is not in the zips: SUBUDS logs the same parameters and more on a stock ROM.
+The patch and its specs stay in this repository for now.
 
 The zips are as of their release; this repository always has the newest files (the [changelog](CHANGELOG.md) lists
 what changed).

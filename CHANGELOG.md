@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.1-beta (2026-12-01)
 
 - **Release zips by tool** (from v0.9.1): `EcuFlash-Imperial`, `EcuFlash-Metric`, `RomRaider`, `Logging` and
   `Universal`, each with a folder per ECU family: `FA20DIT/` (now also the 2019–2021 Ascent and Legacy / Outback XT,

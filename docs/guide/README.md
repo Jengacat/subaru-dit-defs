@@ -9,8 +9,7 @@ Units follow the definitions: load in g/rev, torque in ft-lb, boost in psi gauge
 in °F. Values quoted as "stock", and screenshots, are from the reference ROM, the 2015 USDM WRX 6MT (LF75404S); your
 ROM's calibration may differ, so check it in the editor.
 
-**Nothing here has been validated on a running engine yet.** Treat stock values and behaviour as the starting point
-and confirm with logs.
+Treat stock values and behaviour as the starting point and confirm changes with logs.
 
 ## Part I – Before you tune
 

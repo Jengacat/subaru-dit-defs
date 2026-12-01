@@ -81,8 +81,7 @@ START = """# subaru-dit-defs {version}: {kind}
 {what} The full repository, with the ROM lists and the tuning guide, is at https://github.com/{repo}
 (or in the Universal zip).
 
-**Status: beta.** Nothing has been validated on a running engine or flashed to a car yet. Keep a stock read of your
-ECU, and read "Known issues" in the repository README first.
+**Status: beta.** Keep a stock read of your ECU, and read "Known issues" in the repository README first.
 
 Pick the folder for your ECU:
 
@@ -228,8 +227,7 @@ def cmd_build(version, out):
     rows.append('| Everything above plus the READMEs, tuning guide and CAN extras | `%s.zip` |' % top)
     print('%s: %d files, %.1f MB' % (zp, len(uni), os.path.getsize(zp) / 1e6))
     total = sum(counts.values())
-    notes = ['Beta: nothing has been validated on a running engine or flashed to a car yet. Keep a stock read of your '
-             'ECU and read the README\'s known issues first.', '',
+    notes = ['Beta: keep a stock read of your ECU and read the README\'s known issues first.', '',
              'Download the zip for the tool you use, or Universal for everything. Inside each, pick the folder for '
              'your ECU: FA20DIT (2014–2021 2.0, and the 2019–2021 Ascent and Legacy / Outback XT), FB16DIT '
              '(Levorg 1.6) or FA24DIT (2022+ RH850). %d ROMs: find your calibration ID in the '

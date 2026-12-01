@@ -11,8 +11,8 @@ Across the supported ROMs, each definition averages roughly **1,280 entries**: a
 about 190 single values and switches. On top of that, each has a table for every trouble code (about 225), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists).
 
-> **Status: beta. Nothing has been validated on a running engine or flashed to a car yet.** Read the
-> [known issues](#known-issues) before you use them, and always keep a stock read of the ECU.
+> **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
+> ECU.
 
 ## Downloads
 
@@ -613,8 +613,7 @@ Every table whose unit depends on the system has both an imperial and a metric s
 
 ## Known issues
 
-- **Untested on hardware.** No ROM edited with these definitions has been flashed and driven yet. Start from a known
-  good stock read, change little at a time and log everything.
+- **Keep a stock read.** Start from a known good stock read, change little at a time and log everything.
 - **Checksum.** A ROM with a bad checksum won't run. RomRaider 1.1.1 and FastECU (current source) fix it when you
   save; EcuFlash does only for 2015–2018 (2 MB) ROMs, so run 2019+ ROMs edited in EcuFlash through the
   [checksum tool](tools/README.md#checksum). Its `verify` checks any file before you flash it.
@@ -703,5 +702,4 @@ PCMFlash, FastECU and Hitachi) are trademarks of their respective owners. This p
 endorsed by any of them.
 
 Generative AI tools were used in creating and maintaining this repository, including the analysis behind the
-definitions, the documentation and the tooling. All of it remains untested on a running engine; check it against your
-own logs before relying on it.
+definitions, the documentation and the tooling. Check it against your own logs before relying on it.

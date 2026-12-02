@@ -42,7 +42,7 @@ combustion mode and target rail pressure. For those, use either the logging patc
 ### With the logging patch
 
 The [logging patch](../tools/logpatch/) is a small edit to your ROM (stock or tuned) that makes those hidden values
-readable over normal SSM. It adds 24 parameters (L01–L24):
+readable over normal SSM. It adds 24 parameters:
 
 * **Torque:** target torque, throttle torque request
 * **Timing and knock:** base timing, feedback knock correction, fine learning knock correction, knock correction
@@ -61,7 +61,7 @@ The Ascent's ECU works the same way, so most of the above carries over. The diff
 * **Wastegate duty is left out** of the stock file. The Ascent has an electric wastegate, and that slot shows a WRX
   value nothing in the Ascent uses.
 * **Trouble codes** are the Ascent's own: most match the WRX, a handful are different or Ascent-only.
-* **Logging patch:** the two WRX wastegate parameters (L13, L14) are dropped. Target boost and boost pressure are the
+* **Logging patch:** the two WRX wastegate parameters (wastegate duty at full resolution and its feedback) are dropped. Target boost and boost pressure are the
   Ascent's own, and eight parameters are added for the electric wastegate:
 
   | ID | Parameter | Unit |
@@ -69,7 +69,7 @@ The Ascent's ECU works the same way, so most of the above carries over. The diff
   | L25 | Wastegate motor duty (positive opens, negative closes) | % |
   | L26 | Wastegate position | % open |
   | L27 | Wastegate position command | % open |
-  | L28 | Boost error (target minus actual; positive = under target) | psi, kPa |
+  | E5 | Boost error (target minus actual; positive = under target) | psi, kPa |
   | L29 | Target boost from the table, before temperature and altitude corrections | psi, kPa |
   | L30 | Wastegate control mode (0 open at low rpm, 1 feed-forward only, 2 closed loop, 3 closed, 4 engine off, 5 fixed position, 6 sweep) | mode |
   | L31 | Wastegate position sensor voltage | V |
@@ -77,6 +77,14 @@ The Ascent's ECU works the same way, so most of the above carries over. The diff
 
   0 % open means the wastegate is shut on its seat. Where 100 % falls is my best estimate, so the raw value is
   offered too.
+
+### Parameter IDs
+
+Parameters use RomRaider's standard Logger IDs wherever the value has a standard equivalent: Engine Speed is P8,
+Coolant Temperature P2, Mass Airflow P12, Feedback Knock Correction E10, Target Boost E6, and so on. That lets
+RomRaider's editor show live values on table axes and its Dyno and MAF tabs find what they need. Values with no
+standard equivalent keep their own IDs (J, L and O on the 2.0, 1.6 and Ascent files, D on the RH850 part of the SUBUDS
+file). Logger profiles saved before 2026-12-02 select parameters by the old IDs, so re-pick those parameters once.
 
 ## Logging without the patch (SUBUDS)
 

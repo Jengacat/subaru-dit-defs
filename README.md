@@ -123,14 +123,14 @@ python3 tools/logpatch/make_logpatch.py tools/logpatch/specs/logpatch_LF75404S.j
 ```
 
 Every supported 2.0 and 1.6 ROM has a spec except LV9H000D (2015 USA WRX, an early build), and so do all five 2019–2021 Ascent ROMs: 239 in all. The **Logging patch** column of the ROM lists says which ("yes"). SUBUDS (below), which needs no patch, covers the same 238 ROMs. The 2020–2021 Legacy / Outback XT has no SSM, so the patch doesn't apply there (see the Ascent's notes below). The tool refuses a ROM of another calibration ID, a ROM whose checksum is already bad, and any slot that is not
-unused. Then log with `logger/FA20DIT_Logger_LogPatch.xml` (parameters L01–L24). The patch uses the same slots on
+unused. Then log with `logger/FA20DIT_Logger_LogPatch.xml` (24 extra parameters). The patch uses the same slots on
 every ROM with a spec, so one logger file covers all of them. On a 2.0 or 1.6 ROM the patch also lets the DTC tab show
 every trouble code (231, against 157 on a stock ROM); a ROM patched before 2026-11-28 needs patching again for that.
 
-On the **Ascent**, log with `logger/FA24_Early_Logger_LogPatch.xml` instead. It has L01–L24 except the WRX wastegate pair
-(L13, L14), and adds the electric wastegate: motor duty, position, position command, the feed-forward position,
-control mode and position sensor voltage, plus boost error and the boost target before its corrections (L25–L32).
-Target boost (L11) and boost pressure (L12) are the Ascent's own. The Legacy / Outback XT has no logging-patch spec yet.
+On the **Ascent**, log with `logger/FA24_Early_Logger_LogPatch.xml` instead. It has the same extra parameters except the WRX wastegate
+pair, and adds the electric wastegate: motor duty, position, position command, the feed-forward position,
+control mode and position sensor voltage, plus boost error and the boost target before its corrections.
+Target boost and boost pressure are the Ascent's own. The Legacy / Outback XT has no logging-patch spec yet.
 
 The SSM files above don't cover the **RH850 ECU** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): it has no SSM
 logging over CAN. It logs through SUBUDS instead (below), with the same `DIT_Logger_SUBUDS.xml` and the module

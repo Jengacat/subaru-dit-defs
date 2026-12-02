@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Logger parameter IDs follow RomRaider's standard Logger IDs** where the value has a standard equivalent (Engine
+  Speed P8, Coolant Temperature P2, Mass Airflow P12, Feedback Knock Correction E10, Target Boost E6 ...), as the
+  RomRaider maintainers asked. RomRaider's live values on table axes and its Dyno and MAF tabs depend on them. Each
+  SSM parameter was matched to the standard one at the same SSM address. Nothing else in the logger files changed.
+  Saved logger profiles need the renamed parameters picked again.
 - 2022+ WRX, 2023+ Ascent and Legacy / Outback XT: the two charge-control-after-start tables (Charge Control Delay
   After Start and Charge Control Charge After Start) have fuller descriptions, matching the 2019-2021 Ascent and
   Legacy / Outback XT.

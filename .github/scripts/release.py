@@ -233,7 +233,8 @@ def cmd_build(version, out):
              '(Levorg 1.6) or FA24DIT (2022+ RH850). %d ROMs: find your calibration ID in the '
              '[ROM lists](https://github.com/%s#rom-lists) first; a ROM that isn\'t listed isn\'t supported.'
              % (total, REPO), '', '| Contents | Zip |', '|---|---|'] + rows + \
-            ['', '## What\'s new', '', section(version), '']
+            ['', '## What\'s new', '', section(version), '',
+             'Free and optional: if these definitions helped, you can [donate via PayPal](https://paypal.me/jengacat).', '']
     open(os.path.join(out, 'notes.md'), 'w', encoding='utf-8').write('\n'.join(notes))
 
 

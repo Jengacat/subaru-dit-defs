@@ -681,6 +681,10 @@ attachments are public, so don't include anything you wouldn't post publicly.
 If a table looks wrong, a scaling doesn't match what you log, or something behaves differently on the car, open a
 [bug report](../../issues/new?template=bug_report.yml) with the ROM ID, the table name and, ideally, a log.
 
+## Support the project
+
+These definitions are free and take a lot of time to build, check and maintain across every ROM. If they saved you time or helped your tune, you can chip in by [donating through PayPal](https://paypal.me/jengacat). It's entirely optional, and it helps cover tools, hardware and the time that goes into new platforms.
+
 ## License
 
 Copyright (C) 2026 Jengacat.

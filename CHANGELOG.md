@@ -7,6 +7,13 @@
   RomRaider maintainers asked. RomRaider's live values on table axes and its Dyno and MAF tabs depend on them. Each
   SSM parameter was matched to the standard one at the same SSM address. Nothing else in the logger files changed.
   Saved logger profiles need the renamed parameters picked again.
+- **Live values on table axes in RomRaider.** RPM, coolant, intake air temperature, airflow, pedal, throttle,
+  manifold and barometric pressure, vehicle speed, DAM, battery voltage, oil temperature, injector pulse width, rail
+  pressure, target torque and boost axes now name the logger parameter that feeds them. With **Overlay Log** ticked,
+  RomRaider's editor marks the breakpoint the engine is at while you log. 2.0, 1.6 and 2019-2021 Ascent / Legacy /
+  Outback XT: the IDs of the stock, logging-patch and SUBUDS logger files. RH850: the SUBUDS file's RH850 parameters.
+  An axis is tagged only where its unit matches the logger parameter's first unit. Nothing else in the RomRaider files
+  changed.
 - 2022+ WRX, 2023+ Ascent and Legacy / Outback XT: the two charge-control-after-start tables (Charge Control Delay
   After Start and Charge Control Charge After Start) have fuller descriptions, matching the 2019-2021 Ascent and
   Legacy / Outback XT.

@@ -86,6 +86,11 @@ RomRaider's editor show live values on table axes and its Dyno and MAF tabs find
 standard equivalent keep their own IDs (J, L and O on the 2.0, 1.6 and Ascent files, D on the RH850 part of the SUBUDS
 file). Logger profiles saved before 2026-12-02 select parameters by the old IDs, so re-pick those parameters once.
 
+The RomRaider definitions tag their axes with these IDs (RPM with Engine Speed, coolant axes with Coolant Temperature,
+and so on). Open the ROM in RomRaider's editor, tick **Overlay Log**, and start logging: each open table marks the
+breakpoint the engine is at. Pick the same unit in the logger as the table shows (the first unit is the default on
+both).
+
 ## Logging without the patch (SUBUDS)
 
 **SUBUDS** is a new logger protocol I added to RomRaider. It reads values straight from the ECU's memory, so a

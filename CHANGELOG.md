@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 2022+ WRX, 2023+ Ascent and Legacy / Outback XT: the two charge-control-after-start tables (Charge Control Delay
+  After Start and Charge Control Charge After Start) have fuller descriptions, matching the 2019-2021 Ascent and
+  Legacy / Outback XT.
+
 ## v0.9.2-beta (2026-12-01)
 
 - **Smaller RomRaider files, same tables.** Each RomRaider file now has a middle base: the tables most code builds

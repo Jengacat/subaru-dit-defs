@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.2-beta (2026-12-01)
+
+- **Smaller RomRaider files, same tables.** Each RomRaider file now has a middle base: the tables most code builds
+  define the same way are written once, and each build lists only their addresses. FA20DIT 43.6 → 29.4 MB, FB16DIT
+  16.3 → 10.5 MB, FA24DIT 30.5 → 15.6 MB. Still one file per family, nothing extra to download. Checked with
+  RomRaider itself: every supported ROM (279) loads with identical tables, values, axes, units, user levels and
+  descriptions.
+- The README, tuning guide and release notes no longer say the definitions are untested on a car: they are in use.
+  Caveats about specific features that haven't been tried yet stay where they apply.
+
 ## v0.9.1-beta (2026-12-01)
 
 - **Release zips by tool** (from v0.9.1): `EcuFlash-Imperial`, `EcuFlash-Metric`, `RomRaider`, `Logging` and

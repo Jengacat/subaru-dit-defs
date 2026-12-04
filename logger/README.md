@@ -3,7 +3,7 @@
 Files for **RomRaider Logger**, to log your car over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or
 similar). They cover every 2.0 and 1.6 SH-ECU ROM this repo supports (WRX and WRX S4, Levorg 2.0 and 1.6, Forester XT, Legacy /
 Outback) and the 2019–2021 Ascent; the table below has the details. The RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) logs through SUBUDS, under its
-own module ([below](#rh850-ecu-subuds)).
+own logger protocol, RH850 ([below](#rh850-ecu-subuds)).
 
 ## Which file do I use?
 
@@ -14,14 +14,14 @@ own module ([below](#rh850-ecu-subuds)).
 | Ascent (2019–2021) | stock or tuned, no logging patch | `FA24_Early_Logger.xml` |
 | Ascent (2019–2021) | with the logging patch | `FA24_Early_Logger_LogPatch.xml` |
 | Legacy / Outback XT (2020–2021, FA24 Early) | any | RomRaider's OBD protocol only for now (with `FA24_Early_Logger.xml`): this ECU has no SSM services (its diagnostic service table has no SSM init or read, read), so the SSM files, the logging patch and SUBUDS don't connect |
-| A ROM marked "yes" in the [README's](../README.md#rom-lists) Logging patch column (239 SH-ECU ROMs: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) | any, **no patch needed** | `DIT_Logger_SUBUDS.xml`, with a RomRaider build that has the SUBUDS protocol ([below](#logging-without-the-patch-subuds)) |
-| RH850 ECU: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | any | `DIT_Logger_SUBUDS.xml` with the SUBUDS build, module **ECU-RH850** ([below](#rh850-ecu-subuds)) |
+| A ROM marked "yes" in the [README's](../README.md#rom-lists) Logging patch column (239 SH-ECU ROMs: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) | any, **no patch needed** | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX**, with a RomRaider build that has the SUBUDS protocols ([below](#logging-without-the-patch-subuds)) |
+| RH850 ECU: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | any | `DIT_Logger_SUBUDS.xml` with the SUBUDS build, protocol **RH850** ([below](#rh850-ecu-subuds)) |
 
 The `..._LogPatch_only.xml` files hold only the extra logging-patch parameters, if you want to add them to a logger
 file of your own.
 
-In RomRaider, load the file under Settings → Logger Definition Location, and pick the protocol (SSM, OBD or SUBUDS)
-under Settings → Logger Protocol. RomRaider logs one protocol at a time.
+In RomRaider, load the file under Settings → Logger Definition Location, and pick the protocol (SSM, OBD, or for SUBUDS
+SH725XX or RH850) under Settings → Logger Protocol. RomRaider logs one protocol at a time.
 
 ## What you can log
 
@@ -100,20 +100,22 @@ allows without any unlock, and it only reads: it changes nothing in the ROM or i
 **You need:**
 
 * A RomRaider build with SUBUDS. Stock RomRaider doesn't have it yet; Windows and Linux test builds are on my
-  [RomRaider fork's subuds-22plus-update-2 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-22plus-update-2)
-  (source: the [`subuds-pr` branch](https://github.com/Jengacat/RomRaider/tree/subuds-pr)). The older subuds-test-1
-  build can't read this file any more (it doesn't take the RH850's 8-digit addresses).
+  [RomRaider fork's subuds-protocols-3 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-protocols-3)
+  (source: the [`subuds-pr` branch](https://github.com/Jengacat/RomRaider/tree/subuds-pr)). Earlier test builds
+  can't use this file: they only know a protocol called SUBUDS, which the file no longer has.
 * `DIT_Logger_SUBUDS.xml` from this folder: one file for the 239 SH-ECU ROMs that also have a logging-patch spec (every 2.0
   and 1.6 ROM except LV9H000D, and the five Ascents) and all 35 RH850 ROMs.
-  Use this one rather than the copy attached to the release, which predates the RH850 part.
+  The release has a copy too; this folder always has the latest.
 * The same J2534 cable as for SSM.
 
-**To use it:** load the file, choose **SUBUDS** as the logger protocol, and connect. RomRaider identifies your ECU
-first and shows only the parameters that exist on it:
+**To use it:** load the file, choose the logger protocol for your ECU, and connect. The file has one SUBUDS protocol
+per ECU family, each with its own parameters, so they don't mix:
 
-* 2.0 and 1.6 cars: the 46 stock parameters plus the 24 logging-patch ones (70);
-* Ascent: its 45 stock parameters plus its 30 logging-patch ones (75);
-* RH850 ECU: 97 parameters, with the module **ECU-RH850** selected ([below](#rh850-ecu-subuds)).
+* **SH725XX**: 2.0 and 1.6 cars get the 46 stock parameters plus the 24 logging-patch ones (70); the Ascent gets its
+  45 stock parameters plus its 30 logging-patch ones (75);
+* **RH850**: the 2022+ WRX and 2023+ Ascent and Legacy / Outback XT, 97 parameters ([below](#rh850-ecu-subuds)).
+
+RomRaider identifies your ECU first and shows only the parameters that exist on it.
 
 The names and units match the other files, so a log from SUBUDS reads the same as one from SSM.
 
@@ -123,8 +125,7 @@ the supported calibrations, it still connects, but no parameters show up; nothin
 
 ### Trouble codes and learned values over SUBUDS (2.0, 1.6 and Ascent)
 
-These need a RomRaider build newer than the subuds-22plus-update-2 test build (from the `subuds-pr` branch; a test
-build with them isn't released yet). Not tried on a car yet.
+These are in the subuds-protocols-3 test build (protocol SH725XX). Not tried on a car yet.
 
 * **Read Codes** (Tools menu, as usual) asks the ECU for its trouble codes with one standard UDS request. It works on a
   stock ROM and shows every code the ECU has set, as pending or stored. The file lists 253 codes, every code in the
@@ -146,11 +147,15 @@ For the standard OBD-II parameters, use the regular files.
 The 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT use a newer ECU (Renesas RH850) with no SSM logging on CAN,
 so the SSM files above don't apply to them. They log through SUBUDS, with the same `DIT_Logger_SUBUDS.xml`:
 
-1. Load the file and choose **SUBUDS** as the logger protocol, as above.
-2. Next to the module choice, pick **ECU-RH850** instead of ECU. This ECU takes the SUBUDS requests only on CAN ID
-   0x7A2 (0x7E0 answers OBD services only), and the ECU-RH850 module talks on 0x7A2.
-3. Connect. RomRaider identifies the ECU by its ID (UDS identifier F182) and shows the 97 parameters with that ECU's
+1. Load the file and choose **RH850** as the logger protocol. This ECU takes the SUBUDS requests only on CAN ID
+   0x7A2 (0x7E0 answers OBD services only); the RH850 protocol's module (ECU, ticked by itself) talks on 0x7A2.
+2. Connect. RomRaider identifies the ECU by its ID (UDS identifier F182) and shows the 97 parameters with that ECU's
    own addresses. All 35 supported RH850 ROMs are covered.
+
+**Learning Table Values** (Tools menu) works on this ECU too: fine learning knock correction (4 rpm bands x 5 load
+bands), A/F learning (2 x 5), DAM and the four learned cam positions, at each ROM's own addresses (checked by running
+all 35 ROMs' own code). Open your ROM in RomRaider's editor first to see its rpm and load ranges on the rows and
+columns.
 
 The 97 parameters are the values the ECU itself publishes as UDS data identifiers (mode 22): feedback and fine-learning
 knock correction, DAM, target boost, wastegate duty and position, wideband lambda, manifold and barometric pressure,

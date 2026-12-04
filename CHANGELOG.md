@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **SUBUDS logging: one logger protocol per ECU family.** `DIT_Logger_SUBUDS.xml` now has a protocol **SH725XX**
+  (2.0, 1.6 and 2019-2021 Ascent) and a protocol **RH850** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) instead
+  of one SUBUDS protocol, as the RomRaider maintainers asked: each family keeps its own parameters, so the RH850
+  parameters now use RomRaider's standard Logger IDs too (Engine Speed P8, Coolant Temperature P2 ...), and the
+  2022+ RomRaider definitions tag their axes with those IDs. Choose SH725XX or RH850 under Settings → Logger Protocol;
+  the RH850 no longer needs its module ticked by hand. This needs the new
+  [subuds-protocols-3 test build](https://github.com/Jengacat/RomRaider/releases/tag/subuds-protocols-3), which also
+  has Read Codes and Learning Table Values over SUBUDS; earlier test builds can't connect with either protocol. Saved logger
+  profiles for the 2022+ cars need their parameters picked again.
 - **Logger parameter IDs follow RomRaider's standard Logger IDs** where the value has a standard equivalent (Engine
   Speed P8, Coolant Temperature P2, Mass Airflow P12, Feedback Knock Correction E10, Target Boost E6 ...), as the
   RomRaider maintainers asked. RomRaider's live values on table axes and its Dyno and MAF tabs depend on them. Each

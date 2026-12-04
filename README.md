@@ -133,8 +133,8 @@ control mode and position sensor voltage, plus boost error and the boost target 
 Target boost and boost pressure are the Ascent's own. The Legacy / Outback XT has no logging-patch spec yet.
 
 The SSM files above don't cover the **RH850 ECU** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): it has no SSM
-logging over CAN. It logs through SUBUDS instead (below), with the same `DIT_Logger_SUBUDS.xml` and the module
-**ECU-RH850** selected: 97 parameters, the values the ECU itself publishes as UDS data identifiers (knock corrections,
+logging over CAN. It logs through SUBUDS instead (below), with the same `DIT_Logger_SUBUDS.xml` and the logger
+protocol **RH850**: 97 parameters, the values the ECU itself publishes as UDS data identifiers (knock corrections,
 DAM, target boost, wastegate, wideband lambda, cams and OCVs, throttle and pedal, switches and more), at each ROM's
 own addresses, on all 35 supported RH850 ROMs. RomRaider's OBD protocol still logs the standard OBD-II parameters.
 Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subuds).
@@ -144,9 +144,11 @@ Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subud
 **SUBUDS** is a RomRaider logger protocol I added that reads values straight from the ECU's RAM over CAN, using
 diagnostic services the ECU allows without a security unlock. It works on a stock ROM with no reflash, so everything
 the logging patch adds can be logged without it. One logger file, `logger/DIT_Logger_SUBUDS.xml`, covers the 239 SH-ECU ROMs
-that also have a logging-patch spec (every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) and all 35 RH850 ROMs. It needs a RomRaider build with the protocol:
-[my fork of RomRaider](https://github.com/Jengacat/RomRaider/tree/subuds-pr) has it, with Windows and Linux
-builds on the fork's [subuds-22plus-update-2 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-22plus-update-2)
+that also have a logging-patch spec (every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) and all 35 RH850 ROMs,
+with one logger protocol per ECU: **SH725XX** for the 2.0, 1.6 and Ascent, **RH850** for the 2022+ WRX and 2023+ Ascent
+and Legacy / Outback XT. It needs a RomRaider build with these protocols:
+[my fork of RomRaider](https://github.com/Jengacat/RomRaider/tree/subuds-pr) has them, with Windows and Linux
+builds on the fork's [subuds-protocols-3 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-protocols-3).
 It hasn't been run on a car yet. Once it has, the protocol will go to the RomRaider project. If you try it, please
 [open an issue](../../issues/new/choose) with how it went. Details: [logger README](logger/README.md#logging-without-the-patch-subuds).
 
@@ -156,7 +158,7 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 |---|---|
 | `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
 | `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are made for FastECU; EcuFlash can only open a 3 MB copy of those ROMs. |
-| `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocol. |
+| `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocols (SH725XX and RH850). |
 | `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
 | `tools/ef_view.py`, `tools/ef_view.ps1` | RH850 ROMs only (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): make the 3 MB copy of a ROM that EcuFlash can open, and merge the edited copy back with the checksum fixed. |
 | `tools/logpatch/` | The logging patch: `make_logpatch.py` (and `make_logpatch.ps1` for Windows) and a spec for each ROM it covers (239: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents). |

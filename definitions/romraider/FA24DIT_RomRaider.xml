@@ -10645,6 +10645,94 @@
    </table>
    <description>How much heater energy, by coolant temperature at start, the rear O2 sensor must have received before it is treated as warmed up and ready. Raising it delays the rear O2 sensor (and its diagnostics) becoming active.</description>
   </table>
+  <table type="2D" name="Coolant Temp Sensor Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" sizey="32" userlevel="3" storageaddress="0x001a9c">
+   <scaling category="Default" units="degrees F" expression="(x*0.00390625+-50)*1.8+32" to_byte="((x-32)/1.8--50)/0.00390625" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*0.00390625-50" to_byte="(x+50)/0.00390625" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x001adc">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the coolant temperature sensor's voltage into the coolant temperature the ECU uses everywhere (fueling, timing, warm-up, fan). Change it only when fitting a different coolant sensor, and move Coolant Temp Sensor Voltage High Limit (P0118) with it if the new sensor's range differs. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Oil Temp Sensor Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" sizey="32" userlevel="3" storageaddress="0x001b1c">
+   <scaling category="Default" units="degrees F" expression="(x*0.00390625+-50)*1.8+32" to_byte="((x-32)/1.8--50)/0.00390625" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*0.00390625-50" to_byte="(x+50)/0.00390625" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x001b5c">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the oil temperature sensor's voltage into oil temperature (used by the cam control and sent to the gauge cluster). Change it only when fitting a different oil temperature sensor, together with the Oil Temp Sensor Voltage Limits (P0197/P0198). The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Intake Air Temp Sensor Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint8" endian="little" sizey="32" userlevel="3" storageaddress="0x001d9c">
+   <scaling category="Default" units="degrees F" expression="(x*1+-50)*1.8+32" to_byte="((x-32)/1.8--50)/1" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*1-50" to_byte="(x+50)/1" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x001ddc">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the main intake air temperature sensor's voltage (the sensor checked by P0112) into intake air temperature, in whole degrees. Change it only when fitting a different sensor. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Intake Air Temp Sensor 2 Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint8" endian="little" sizey="32" userlevel="3" storageaddress="0x001dbc">
+   <scaling category="Default" units="degrees F" expression="(x*1+-50)*1.8+32" to_byte="((x-32)/1.8--50)/1" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*1-50" to_byte="(x+50)/1" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x001ddc">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the second intake air temperature sensor's voltage (the sensor checked by P0097/P0098) into temperature, in whole degrees. It shares its voltage axis with Intake Air Temp Sensor Scaling, so changing that axis changes both. Change it only when fitting a different sensor. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" sizey="32" userlevel="3" storageaddress="0x002eb4">
+   <scaling category="Default" units="degrees F" expression="(x*1+-50)*1.8+32" to_byte="((x-32)/1.8--50)/1" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*1-50" to_byte="(x+50)/1" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x002ef4">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the voltage of the first charge air cooler temperature sensor (bank 1, the one checked by P007C/P007D) into temperature, in whole degrees. The ECU reports it in OBD PID 0x77 when that sensor is enabled. Change it only when fitting a different sensor. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint8" endian="little" sizey="32" userlevel="3" storageaddress="0x002f34">
+   <scaling category="Default" units="degrees F" expression="(x*1+-50)*1.8+32" to_byte="((x-32)/1.8--50)/1" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*1-50" to_byte="(x+50)/1" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x002f54">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the voltage of the second charge air cooler temperature sensor (bank 2, P00A2/P00A3) into temperature, in whole degrees. The ECU reports it in OBD PID 0x77 when that sensor is enabled. Change it only when fitting a different sensor. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Exhaust Gas Temp Sensor 1 Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" sizey="40" userlevel="5" storageaddress="0x006c90">
+   <scaling category="Default" units="degrees F" expression="(x*0.030517578125+-50)*1.8+32" to_byte="((x-32)/1.8--50)/0.030517578125" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*0.030517578125-50" to_byte="(x+50)/0.030517578125" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x006ce0">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the voltage of exhaust gas temperature sensor 1 (upstream; P0545/P0546) into temperature. The ECU reports it in OBD PID 0x7C as the bank 1 inlet temperature. ROMs for cars without the sensor hold a flat placeholder here. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
+  <table type="2D" name="Exhaust Gas Temp Sensor 2 Scaling" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" sizey="40" userlevel="5" storageaddress="0x006d30">
+   <scaling category="Default" units="degrees F" expression="(x*0.030517578125+-50)*1.8+32" to_byte="((x-32)/1.8--50)/0.030517578125" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x*0.030517578125-50" to_byte="(x+50)/0.030517578125" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <table type="Y Axis" name="Sensor Voltage" storagetype="uint16" endian="little" storageaddress="0x006d80">
+    <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   </table>
+   <description>Converts the voltage of exhaust gas temperature sensor 2 (downstream; P2032/P2033) into temperature. The ECU reports it in OBD PID 0x7C as the bank 1 outlet temperature. ROMs for cars without the sensor hold a flat placeholder here. The voltage axis assumes the usual 5 V sensor reference.</description>
+  </table>
   <table type="1D" name="MAP Sensor Multiplier" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="2" storageaddress="0x000eb8">
    <scaling category="Default" units="psi per V" expression="x/5*0.1450377" to_byte="x/0.1450377*5" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
    <scaling category="kPa per V" units="kPa per V" expression="x/5" to_byte="x*5" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -10696,6 +10784,93 @@
    <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
    <description>Voltage above which the oil temperature sensor is flagged as open (P0198).</description>
+  </table>
+  <table type="1D" name="Intake Air Temp Sensor Voltage High Limit (P0113)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000be6">
+   <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Voltage above which the main IAT sensor is flagged as open (reads impossibly cold, P0113).</description>
+  </table>
+  <table type="1D" name="Coolant Temp Sensor Voltage Low Limit (P0117)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000bec">
+   <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Voltage below which the coolant sensor is flagged as shorted (P0117).</description>
+  </table>
+  <table type="1D" name="MAP Sensor Voltage Low Limit (P0107)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000b82">
+   <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Sensor voltage below which the MAP sensor is flagged as shorted low (P0107) and a substitute MAP is used. It works on raw voltage, so it does not change when you rescale the MAP sensor.</description>
+  </table>
+  <table type="1D" name="MAP Sensor Voltage High Limit (P0108)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000b84">
+   <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Sensor voltage above which the MAP sensor is flagged as shorted high (P0108). Raw voltage, independent of the MAP scaling.</description>
+  </table>
+  <table type="1D" name="MAF Sensor Voltage Low Limit (P0102)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000f8e">
+   <scaling units="V" expression="x*0.0001" to_byte="(x)/0.0001" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>MAF voltage below which the MAF circuit-low code P0102 is set. In the same units as MAF Sensor Voltage High Limit (P0103) and the MAF Sensor Scaling axis.</description>
+  </table>
+  <table type="1D" name="MAF Sensor Voltage High Limit (P0103)" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="1" storageaddress="0x000f90">
+   <scaling units="V" expression="x*0.0001" to_byte="(x)/0.0001" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description />
+  </table>
+  <table type="1D" name="Barometric Sensor Multiplier" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint8" endian="little" userlevel="4" storageaddress="0x001416">
+   <scaling category="Default" units="psi per V" expression="x/5*0.1450377" to_byte="x/0.1450377*5" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
+   <scaling category="kPa per V" units="kPa per V" expression="x/5" to_byte="x*5" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Gain of the ECU's barometric pressure sensor conversion, in kPa per volt. This sensor is probably inside the ECU; leave alone.</description>
+  </table>
+  <table type="1D" name="Barometric Sensor Offset" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="4" storageaddress="0x000d54">
+   <scaling category="Default" units="psi" expression="x/256*0.1450377" to_byte="x/0.1450377*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+   <scaling category="kPa" units="kPa" expression="x/256" to_byte="x*256" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Offset of the barometric pressure sensor conversion. Leave alone.</description>
+  </table>
+  <table type="1D" name="Rail Pressure Sensor Gain" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint8" endian="little" userlevel="3" storageaddress="0x001456">
+   <scaling category="Default" units="psi per V" expression="x*9.05965" to_byte="x/9.05965" format="0" fineincrement="50" coarseincrement="200.0" />
+   <scaling category="MPa per V" units="MPa per V" expression="x*0.0624641" to_byte="x/0.0624641" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Slope of the rail pressure sensor conversion. Change it only for a different rail pressure sensor.</description>
+  </table>
+  <table type="1D" name="Rail Pressure Sensor Zero-Pressure Voltage" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000e26">
+   <scaling units="V" expression="x*5/1024" to_byte="x*1024/5" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Rail pressure sensor voltage that reads as zero pressure. Change it with Rail Pressure Sensor Gain only when fitting a different rail pressure sensor.</description>
+  </table>
+  <table type="1D" name="Rail Pressure Sensor Maximum" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x0008f8">
+   <scaling category="Default" units="psi" expression="x*0.0884730" to_byte="x/0.0884730" format="0" fineincrement="25" coarseincrement="100.0" />
+   <scaling category="MPa" units="MPa" expression="x*0.00061" to_byte="x/0.00061" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
+   <scaling category="kPa" units="kPa" expression="x*0.61" to_byte="x/0.61" format="0" fineincrement="100" coarseincrement="400.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Highest rail pressure the sensor conversion can report.</description>
+  </table>
+  <table type="1D" name="Rail Pressure Sensor B Gain" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000fc4">
+   <scaling category="Default" units="psi per V" expression="x*9.05965" to_byte="(x)/9.05965" format="0" fineincrement="10" coarseincrement="40.0" />
+   <scaling category="MPa per V" units="MPa per V" expression="x*0.0624641" to_byte="(x)/0.0624641" format="0.000" fineincrement="0.06" coarseincrement="0.24" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Slope of the rail pressure sensor's second signal (B), which falls as pressure rises; the ECU reports it as fuel rail pressure B (OBD PID 0x6D). Change it only together with Rail Pressure Sensor Gain when fitting a different rail pressure sensor.</description>
+  </table>
+  <table type="1D" name="Rail Pressure Sensor B Zero-Pressure Voltage" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="3" storageaddress="0x000fc8">
+   <scaling units="V" expression="x*0.0048828125" to_byte="(x)/0.0048828125" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Voltage of the rail pressure sensor's second signal (B) that reads as zero pressure; signal B falls from here as pressure rises. Change it only together with the signal A values when fitting a different rail pressure sensor.</description>
+  </table>
+  <table type="1D" name="Wastegate Position Sensor Zero Voltage" category="Sensors//Sensor Scaling &amp; Limits" storagetype="uint16" endian="little" userlevel="4" storageaddress="0x000f30">
+   <scaling category="Default" units="V" expression="x*7.62939453125e-05" to_byte="(x)/7.62939453125e-05" format="0.000" fineincrement="0.05" coarseincrement="0.2" />
+   <scaling category="A/D value" units="A/D value (16-bit)" expression="x*1" to_byte="(x)/1" format="0" fineincrement="64" coarseincrement="256.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Wastegate position sensor voltage subtracted before Wastegate Position Sensor Gain. Together with the gain and offset it sets how sensor voltage turns into wastegate position (0 % closed, 100 % fully open).</description>
+  </table>
+  <table type="1D" name="Wastegate Position Sensor Gain" category="Sensors//Sensor Scaling &amp; Limits" storagetype="int16" endian="little" userlevel="4" storageaddress="0x000f32">
+   <scaling units="% per V" expression="x*0.0390625" to_byte="(x)/0.0390625" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Percent of wastegate travel per volt of the wastegate position sensor. Recalibrating it shifts every boost-control feedback that uses the measured position; change it only for a different actuator.</description>
+  </table>
+  <table type="1D" name="Wastegate Position Sensor Offset" category="Sensors//Sensor Scaling &amp; Limits" storagetype="int16" endian="little" userlevel="4" storageaddress="0x000f34">
+   <scaling units="%" expression="x*0.006103515625" to_byte="(x)/0.006103515625" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <scaling category="raw" units="raw" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4" />
+   <description>Added to the scaled wastegate position, and also the lowest position the ECU reports. With Zero Voltage and Gain it sets which voltages read as closed and fully open.</description>
   </table>
   <table type="1D" name="Vehicle Stopped Flag Clear Speed" category="Sensors//Vehicle Speed" storagetype="uint16" endian="little" userlevel="4" storageaddress="0x0bffae">
    <scaling category="Default" units="mph" expression="x*0.034952118750000004" to_byte="(x)/0.034952118750000004" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
@@ -19019,6 +19194,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d48">
    <table type="Y Axis" storageaddress="0x093d38" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x0194a0">
+   <table type="Y Axis" storageaddress="0x0194e0" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019520">
+   <table type="Y Axis" storageaddress="0x019560" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019780">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x0197a0">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a898">
+   <table type="Y Axis" storageaddress="0x01a8d8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a918">
+   <table type="Y Axis" storageaddress="0x01a938" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed5c">
+   <table type="Y Axis" storageaddress="0x01edac" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edfc">
+   <table type="Y Axis" storageaddress="0x01ee4c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dc2" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a2e">
   </table>
@@ -19039,6 +19238,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01873e">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x018742">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x01873a">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018740">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186d6">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d8">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018b04">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018b06">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e86">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188b4">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ec6">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x01898a">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x01898c">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b3a">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b3e">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018aa6">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa8">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aaa">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6fe0">
   </table>
@@ -32710,6 +32941,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x06ae04">
    <table type="Y Axis" storageaddress="0x06adf4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001af0">
+   <table type="Y Axis" storageaddress="0x001b30" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b70">
+   <table type="Y Axis" storageaddress="0x001bb0" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001df0">
+   <table type="Y Axis" storageaddress="0x001e30" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e10">
+   <table type="Y Axis" storageaddress="0x001e30" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002f08">
+   <table type="Y Axis" storageaddress="0x002f48" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f88">
+   <table type="Y Axis" storageaddress="0x002fa8" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006e7c">
+   <table type="Y Axis" storageaddress="0x006ecc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006f1c">
+   <table type="Y Axis" storageaddress="0x006f6c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x00139e" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ee0">
   </table>
@@ -32730,6 +32985,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c12">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c16">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c0e">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c14">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000baa">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000bac">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fb6">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb8">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001462">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d7c">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x0014a2">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e4e">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fec">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000ff0">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f58">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f5a">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f5c">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c2ad6">
   </table>
@@ -37933,6 +38218,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d48">
    <table type="Y Axis" storageaddress="0x093d38" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x0194a0">
+   <table type="Y Axis" storageaddress="0x0194e0" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019520">
+   <table type="Y Axis" storageaddress="0x019560" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019780">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x0197a0">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a898">
+   <table type="Y Axis" storageaddress="0x01a8d8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a918">
+   <table type="Y Axis" storageaddress="0x01a938" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed5c">
+   <table type="Y Axis" storageaddress="0x01edac" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edfc">
+   <table type="Y Axis" storageaddress="0x01ee4c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dc2" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a2e">
   </table>
@@ -37953,6 +38262,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01873e">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x018742">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x01873a">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018740">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186d6">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d8">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018b04">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018b06">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e86">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188b4">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ec6">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x01898a">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x01898c">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b3a">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b3e">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018aa6">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa8">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aaa">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6fe0">
   </table>
@@ -43002,6 +43343,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d4c">
    <table type="Y Axis" storageaddress="0x093d3c" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x0194a0">
+   <table type="Y Axis" storageaddress="0x0194e0" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019520">
+   <table type="Y Axis" storageaddress="0x019560" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019780">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x0197a0">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a898">
+   <table type="Y Axis" storageaddress="0x01a8d8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a918">
+   <table type="Y Axis" storageaddress="0x01a938" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed5c">
+   <table type="Y Axis" storageaddress="0x01edac" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edfc">
+   <table type="Y Axis" storageaddress="0x01ee4c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dc2" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a2e">
   </table>
@@ -43022,6 +43387,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01873e">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x018742">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x01873a">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018740">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186d6">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d8">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018b04">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018b06">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e86">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188b4">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ec6">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x01898a">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x01898c">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b3a">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b3e">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018aa6">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa8">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aaa">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6fe8">
   </table>
@@ -92075,6 +92472,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d48">
    <table type="Y Axis" storageaddress="0x093d38" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x0194a0">
+   <table type="Y Axis" storageaddress="0x0194e0" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019520">
+   <table type="Y Axis" storageaddress="0x019560" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019780">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x0197a0">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a898">
+   <table type="Y Axis" storageaddress="0x01a8d8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a918">
+   <table type="Y Axis" storageaddress="0x01a938" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed5c">
+   <table type="Y Axis" storageaddress="0x01edac" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edfc">
+   <table type="Y Axis" storageaddress="0x01ee4c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dc2" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a2e">
   </table>
@@ -92095,6 +92516,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01873e">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x018742">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x01873a">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018740">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186d6">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d8">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018b04">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018b06">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e86">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188b4">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ec6">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x01898a">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x01898c">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b3a">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b3e">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018aa6">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa8">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aaa">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6fe0">
   </table>
@@ -97062,6 +97515,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d48">
    <table type="Y Axis" storageaddress="0x093d38" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x0194a0">
+   <table type="Y Axis" storageaddress="0x0194e0" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019520">
+   <table type="Y Axis" storageaddress="0x019560" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019780">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x0197a0">
+   <table type="Y Axis" storageaddress="0x0197c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a898">
+   <table type="Y Axis" storageaddress="0x01a8d8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a918">
+   <table type="Y Axis" storageaddress="0x01a938" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed5c">
+   <table type="Y Axis" storageaddress="0x01edac" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edfc">
+   <table type="Y Axis" storageaddress="0x01ee4c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dc2" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a2e">
   </table>
@@ -97082,6 +97559,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01873e">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x018742">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x01873a">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018740">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186d6">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d8">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018b04">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018b06">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e86">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188b4">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ec6">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x01898a">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x01898c">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b3a">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b3e">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018aa6">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa8">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aaa">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6fe0">
   </table>
@@ -102049,6 +102558,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093d40">
    <table type="Y Axis" storageaddress="0x093d30" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x019498">
+   <table type="Y Axis" storageaddress="0x0194d8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019518">
+   <table type="Y Axis" storageaddress="0x019558" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019778">
+   <table type="Y Axis" storageaddress="0x0197b8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x019798">
+   <table type="Y Axis" storageaddress="0x0197b8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a890">
+   <table type="Y Axis" storageaddress="0x01a8d0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a910">
+   <table type="Y Axis" storageaddress="0x01a930" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ed54">
+   <table type="Y Axis" storageaddress="0x01eda4" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01edf4">
+   <table type="Y Axis" storageaddress="0x01ee44" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018dba" />
   <table name="MAP Sensor Multiplier" storageaddress="0x018a26">
   </table>
@@ -102069,6 +102602,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x018736">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x01873a">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x018732">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x018738">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0186ce">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0186d0">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018afc">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018afe">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018e7e">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0188ac">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018ebe">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x018982">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x018984">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018b32">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018b36">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x018a9e">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x018aa0">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x018aa2">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6f6c">
   </table>
@@ -107036,6 +107601,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093bd0">
    <table type="Y Axis" storageaddress="0x093bc0" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x019388">
+   <table type="Y Axis" storageaddress="0x0193c8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019408">
+   <table type="Y Axis" storageaddress="0x019448" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019668">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x019688">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a780">
+   <table type="Y Axis" storageaddress="0x01a7c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a800">
+   <table type="Y Axis" storageaddress="0x01a820" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ebe4">
+   <table type="Y Axis" storageaddress="0x01ec34" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01ec84">
+   <table type="Y Axis" storageaddress="0x01ecd4" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018cae" />
   <table name="MAP Sensor Multiplier" storageaddress="0x01892a">
   </table>
@@ -107056,6 +107645,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01863a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x01863e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x018636">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x01863c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0185d2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0185d4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018a00">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018a02">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018d72">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0187b0">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018db2">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x018886">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x018888">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018a36">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018a3a">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x0189a2">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x0189a4">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x0189a6">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6dfc">
   </table>
@@ -112023,6 +112644,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093bd0">
    <table type="Y Axis" storageaddress="0x093bc0" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x019388">
+   <table type="Y Axis" storageaddress="0x0193c8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019408">
+   <table type="Y Axis" storageaddress="0x019448" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019668">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x019688">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a780">
+   <table type="Y Axis" storageaddress="0x01a7c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a800">
+   <table type="Y Axis" storageaddress="0x01a820" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ebe4">
+   <table type="Y Axis" storageaddress="0x01ec34" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01ec84">
+   <table type="Y Axis" storageaddress="0x01ecd4" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018cae" />
   <table name="MAP Sensor Multiplier" storageaddress="0x01892a">
   </table>
@@ -112043,6 +112688,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01863a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x01863e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x018636">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x01863c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0185d2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0185d4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018a00">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018a02">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018d72">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0187b0">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018db2">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x018886">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x018888">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018a36">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018a3a">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x0189a2">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x0189a4">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x0189a6">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6dfc">
   </table>
@@ -117092,6 +117769,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x093bd0">
    <table type="Y Axis" storageaddress="0x093bc0" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x019388">
+   <table type="Y Axis" storageaddress="0x0193c8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x019408">
+   <table type="Y Axis" storageaddress="0x019448" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x019668">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x019688">
+   <table type="Y Axis" storageaddress="0x0196a8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x01a780">
+   <table type="Y Axis" storageaddress="0x01a7c0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x01a800">
+   <table type="Y Axis" storageaddress="0x01a820" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x01ebe4">
+   <table type="Y Axis" storageaddress="0x01ec34" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x01ec84">
+   <table type="Y Axis" storageaddress="0x01ecd4" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x018cae" />
   <table name="MAP Sensor Multiplier" storageaddress="0x01892a">
   </table>
@@ -117112,6 +117813,38 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x01863a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x01863e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x018636">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x01863c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x0185d2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x0185d4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x018a00">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x018a02">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x018d72">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x0187b0">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x018db2">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x018886">
+  </table>
+  <table name="Rail Pressure Sensor Maximum" storageaddress="0x018888">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x018a36">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x018a3a">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x0189a2">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x0189a4">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x0189a6">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0e6dfc">
   </table>
@@ -122937,6 +123670,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x06a250">
    <table type="Y Axis" storageaddress="0x06a240" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006ea0">
+   <table type="Y Axis" storageaddress="0x006ef0" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006f40">
+   <table type="Y Axis" storageaddress="0x006f90" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001390" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -122957,6 +123714,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001454">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001494">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c1d66">
   </table>
@@ -129018,6 +129805,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x06a250">
    <table type="Y Axis" storageaddress="0x06a240" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006ea0">
+   <table type="Y Axis" storageaddress="0x006ef0" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006f40">
+   <table type="Y Axis" storageaddress="0x006f90" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001390" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -129038,6 +129849,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001454">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001494">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c1d66">
   </table>
@@ -135099,6 +135940,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x06a250">
    <table type="Y Axis" storageaddress="0x06a240" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006ea0">
+   <table type="Y Axis" storageaddress="0x006ef0" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006f40">
+   <table type="Y Axis" storageaddress="0x006f90" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001390" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -135119,6 +135984,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001454">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001494">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c1d66">
   </table>
@@ -141262,6 +142157,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x06a250">
    <table type="Y Axis" storageaddress="0x06a240" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006ea0">
+   <table type="Y Axis" storageaddress="0x006ef0" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006f40">
+   <table type="Y Axis" storageaddress="0x006f90" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001390" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -141282,6 +142201,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001454">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001494">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c1d8a">
   </table>
@@ -167404,6 +168353,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069ad4">
    <table type="Y Axis" storageaddress="0x069ac4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006e58">
+   <table type="Y Axis" storageaddress="0x006ea8" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006ef8">
+   <table type="Y Axis" storageaddress="0x006f48" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001394" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -167424,6 +168397,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001458">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001498">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c0cba">
   </table>
@@ -173119,6 +174122,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069ad4">
    <table type="Y Axis" storageaddress="0x069ac4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001ae4">
+   <table type="Y Axis" storageaddress="0x001b24" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b64">
+   <table type="Y Axis" storageaddress="0x001ba4" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001de4">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001e04">
+   <table type="Y Axis" storageaddress="0x001e24" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002efc">
+   <table type="Y Axis" storageaddress="0x002f3c" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f7c">
+   <table type="Y Axis" storageaddress="0x002f9c" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006e58">
+   <table type="Y Axis" storageaddress="0x006ea8" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006ef8">
+   <table type="Y Axis" storageaddress="0x006f48" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001394" />
   <table name="MAP Sensor Multiplier" storageaddress="0x000ed8">
   </table>
@@ -173139,6 +174166,36 @@
   <table name="Coolant Temp Sensor Voltage High Limit (P0118)" storageaddress="0x000c0a">
   </table>
   <table name="Oil Temp Sensor Voltage High Limit (P0198)" storageaddress="0x000c0e">
+  </table>
+  <table name="Intake Air Temp Sensor Voltage High Limit (P0113)" storageaddress="0x000c06">
+  </table>
+  <table name="Coolant Temp Sensor Voltage Low Limit (P0117)" storageaddress="0x000c0c">
+  </table>
+  <table name="MAP Sensor Voltage Low Limit (P0107)" storageaddress="0x000ba2">
+  </table>
+  <table name="MAP Sensor Voltage High Limit (P0108)" storageaddress="0x000ba4">
+  </table>
+  <table name="MAF Sensor Voltage Low Limit (P0102)" storageaddress="0x000fae">
+  </table>
+  <table name="MAF Sensor Voltage High Limit (P0103)" storageaddress="0x000fb0">
+  </table>
+  <table name="Barometric Sensor Multiplier" storageaddress="0x001458">
+  </table>
+  <table name="Barometric Sensor Offset" storageaddress="0x000d74">
+  </table>
+  <table name="Rail Pressure Sensor Gain" storageaddress="0x001498">
+  </table>
+  <table name="Rail Pressure Sensor Zero-Pressure Voltage" storageaddress="0x000e46">
+  </table>
+  <table name="Rail Pressure Sensor B Gain" storageaddress="0x000fe4">
+  </table>
+  <table name="Rail Pressure Sensor B Zero-Pressure Voltage" storageaddress="0x000fe8">
+  </table>
+  <table name="Wastegate Position Sensor Zero Voltage" storageaddress="0x000f50">
+  </table>
+  <table name="Wastegate Position Sensor Gain" storageaddress="0x000f52">
+  </table>
+  <table name="Wastegate Position Sensor Offset" storageaddress="0x000f54">
   </table>
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0c0cba">
   </table>
@@ -178509,6 +179566,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069704">
    <table type="Y Axis" storageaddress="0x0696f4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001a88">
+   <table type="Y Axis" storageaddress="0x001ac8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b08">
+   <table type="Y Axis" storageaddress="0x001b48" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001d88">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001da8">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002ea0">
+   <table type="Y Axis" storageaddress="0x002ee0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f20">
+   <table type="Y Axis" storageaddress="0x002f40" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006c7c">
+   <table type="Y Axis" storageaddress="0x006ccc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006d1c">
+   <table type="Y Axis" storageaddress="0x006d6c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001352" />
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0bfe56">
   </table>
@@ -183874,6 +184955,30 @@
   </table>
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069704">
    <table type="Y Axis" storageaddress="0x0696f4" />
+  </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001a88">
+   <table type="Y Axis" storageaddress="0x001ac8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b08">
+   <table type="Y Axis" storageaddress="0x001b48" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001d88">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001da8">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002ea0">
+   <table type="Y Axis" storageaddress="0x002ee0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f20">
+   <table type="Y Axis" storageaddress="0x002f40" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006c7c">
+   <table type="Y Axis" storageaddress="0x006ccc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006d1c">
+   <table type="Y Axis" storageaddress="0x006d6c" />
   </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001352" />
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0bfe56">
@@ -189241,6 +190346,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069704">
    <table type="Y Axis" storageaddress="0x0696f4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001a88">
+   <table type="Y Axis" storageaddress="0x001ac8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b08">
+   <table type="Y Axis" storageaddress="0x001b48" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001d88">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001da8">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002ea0">
+   <table type="Y Axis" storageaddress="0x002ee0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f20">
+   <table type="Y Axis" storageaddress="0x002f40" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006c7c">
+   <table type="Y Axis" storageaddress="0x006ccc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006d1c">
+   <table type="Y Axis" storageaddress="0x006d6c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001352" />
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0bfe56">
   </table>
@@ -194607,6 +195736,30 @@
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069704">
    <table type="Y Axis" storageaddress="0x0696f4" />
   </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001a88">
+   <table type="Y Axis" storageaddress="0x001ac8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b08">
+   <table type="Y Axis" storageaddress="0x001b48" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001d88">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001da8">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002ea0">
+   <table type="Y Axis" storageaddress="0x002ee0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f20">
+   <table type="Y Axis" storageaddress="0x002f40" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006c7c">
+   <table type="Y Axis" storageaddress="0x006ccc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006d1c">
+   <table type="Y Axis" storageaddress="0x006d6c" />
+  </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001352" />
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0bfe56">
   </table>
@@ -199972,6 +201125,30 @@
   </table>
   <table name="Rear O2 Sensor Ready Heater Energy Threshold" storageaddress="0x069704">
    <table type="Y Axis" storageaddress="0x0696f4" />
+  </table>
+  <table name="Coolant Temp Sensor Scaling" storageaddress="0x001a88">
+   <table type="Y Axis" storageaddress="0x001ac8" />
+  </table>
+  <table name="Oil Temp Sensor Scaling" storageaddress="0x001b08">
+   <table type="Y Axis" storageaddress="0x001b48" />
+  </table>
+  <table name="Intake Air Temp Sensor Scaling" storageaddress="0x001d88">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Intake Air Temp Sensor 2 Scaling" storageaddress="0x001da8">
+   <table type="Y Axis" storageaddress="0x001dc8" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 1)" storageaddress="0x002ea0">
+   <table type="Y Axis" storageaddress="0x002ee0" />
+  </table>
+  <table name="Charge Air Cooler Temp Sensor Scaling (Bank 2)" storageaddress="0x002f20">
+   <table type="Y Axis" storageaddress="0x002f40" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 1 Scaling" storageaddress="0x006c7c">
+   <table type="Y Axis" storageaddress="0x006ccc" />
+  </table>
+  <table name="Exhaust Gas Temp Sensor 2 Scaling" storageaddress="0x006d1c">
+   <table type="Y Axis" storageaddress="0x006d6c" />
   </table>
   <table name="Barometric Sensor Enable" storageaddress="0x001352" />
   <table name="Vehicle Stopped Flag Clear Speed" storageaddress="0x0bfe56">

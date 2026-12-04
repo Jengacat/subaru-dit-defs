@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **2022+ (RH850): sensor scalings.** The 2022+ RomRaider and EcuFlash definitions now have the sensor conversions
+  the 2015-2021 ones have, read from this ECU's own code, in all 35 supported ROMs (Sensors / Sensor Scaling & Limits):
+  - coolant, oil and both intake air temperature sensor curves (Sensor Voltage axis);
+  - charge air cooler temperature sensor curves (bank 1 and 2), identified from what the ECU reports in OBD PID 0x77;
+  - exhaust gas temperature sensor 1 and 2 curves (OBD PID 0x7C), at the Debug level: no supported ROM has the
+    sensors fitted;
+  - barometric sensor multiplier and offset; rail pressure sensor gain, zero-pressure voltage and maximum, and the
+    gain and zero-pressure voltage of the sensor's second signal (B, reported as fuel rail pressure B);
+  - wastegate position sensor zero voltage, gain and offset (the position the ECU reports in OBD PID 0x72);
+  - the missing sensor circuit voltage limits: P0113, P0117, MAP P0107/P0108 and MAF P0102/P0103.
 - **SUBUDS logging: one logger protocol per ECU family.** `DIT_Logger_SUBUDS.xml` now has a protocol **SH725XX**
   (2.0, 1.6 and 2019-2021 Ascent) and a protocol **RH850** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) instead
   of one SUBUDS protocol, as the RomRaider maintainers asked: each family keeps its own parameters, so the RH850

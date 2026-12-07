@@ -9,7 +9,8 @@ a plain-English summary and a description of what the ECU does with it.
 
 Across the supported ROMs, each definition averages roughly **1,280 entries**: about 1,090 maps and curves and
 about 190 single values and switches. On top of that, each has a table for every trouble code (about 225), with its enable and fail-safe settings. The exact count for
-each ROM is in the [ROM lists](#rom-lists).
+each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
+smaller so far: about 450–500 tables each.
 
 > **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
 > ECU.
@@ -32,6 +33,7 @@ folder per ECU family, plus a `START_HERE.md` with the steps:
 | `FA20DIT/` | 2014–2021 WRX and WRX S4, 2015–2018 Forester XT and tS, 2015–2017 Legacy and Outback, Levorg 2.0, and the 2019–2021 Ascent and Legacy / Outback XT (SH72544R ECU) |
 | `FB16DIT/` | 2014–2020 Levorg 1.6 |
 | `FA24DIT/` | 2022+ WRX, 2023+ Ascent and Legacy / Outback XT (RH850 ECU) |
+| `FA20_Early/` | 2013–2015 Forester XT (1.5 MB SH7059 ECU; calibration IDs AF5…, AF6A…, LF61…, LF6A…, LF7B…) |
 
 The logging patch (`tools/logpatch/`) is not in the zips: SUBUDS logs the same parameters and more on a stock ROM.
 The patch and its specs stay in this repository for now.
@@ -50,7 +52,8 @@ included](#whats-included) describes every folder.
    saving 2 MB, 2.5 MB and RH850 (2022+) ROMs in it, DTC tables included, and it corrects the checksum on save.
    Keep the `checksum/` folder next to the XML files, since that's where RomRaider loads the checksum module from.
    Add `definitions/romraider/FA20DIT_RomRaider.xml` in RomRaider's Definition Manager (for a Levorg 1.6,
-   `FB16DIT_RomRaider.xml`; for a 2022+ WRX or a 2023+ Ascent / Legacy / Outback XT, `FA24DIT_RomRaider.xml`, see the [2022+ WRX guide](docs/WRX_2022plus.md); the
+   `FB16DIT_RomRaider.xml`; for a 2022+ WRX or a 2023+ Ascent / Legacy / Outback XT, `FA24DIT_RomRaider.xml`, see the [2022+ WRX guide](docs/WRX_2022plus.md); for a
+   2013–2015 Forester XT, `FA20_Early_RomRaider.xml`; the
    Ascent and Legacy XT (FA24 Early) are in the FA20DIT file; having several installed is fine).
 2. Open your ROM. Tables are grouped by purpose (Fueling, Ignition Timing, Boost Control, …) in tuning order.
 3. Set the user level (Settings → User Level) to match what you want to see: **Beginner** and **Intermediate** cover
@@ -156,10 +159,10 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 
 | Folder | Contents |
 |---|---|
-| `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
-| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are made for FastECU; EcuFlash can only open a 3 MB copy of those ROMs. |
+| `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). `FA20_Early_RomRaider.xml`: the 2013–2015 Forester XT (SH7059 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
+| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are made for FastECU; EcuFlash can only open a 3 MB copy of those ROMs. The 2013–2015 Forester XT files are `FA20_Early_*`, with their own base. |
 | `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocols (SH725XX and RH850). |
-| `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
+| `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 1.5 MB (2013–2015 Forester XT), 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
 | `tools/ef_view.py`, `tools/ef_view.ps1` | RH850 ROMs only (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): make the 3 MB copy of a ROM that EcuFlash can open, and merge the edited copy back with the checksum fixed. |
 | `tools/logpatch/` | The logging patch: `make_logpatch.py` (and `make_logpatch.ps1` for Windows) and a spec for each ROM it covers (239: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents). |
 | `docs/guide/` | [The tuning guide](docs/guide/README.md): workflows, how the logic works, appendices and a table reference. |
@@ -573,6 +576,52 @@ each ROM's own addresses ([logger guide](logger/README.md#rh850-ecu-subuds)).
 
 </details>
 
+<details>
+<summary><b>Forester XT 2013–2015 (FA20 Early: SH7059 ECU)</b>: 20 ROMs, 2013–2015 (first release, read the notes below)</summary>
+
+| Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs | Logging patch |
+|---|---|---|---|---|---|---|---|
+| Forester XT — *outdated* | 2014 | CVT | USA | **AF56E01B** | 451 | 291 | no |
+| Forester XT | 2014 | CVT | USA | **AF56E03B** ★ | 451 | 291 | no |
+| Forester XT | 2015 | CVT | USA | **LF61803B** ★ | 452 | 294 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601C** ★ | 465 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601D** ★ | 465 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601F** ★ | 465 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601G** ★ | 465 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601H** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **AF6A601E** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601C** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601D** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601F** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601G** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601H** ★ | 465 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601I** ★ | 465 | 291 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF6A601E** ★ | 465 | 291 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201B** ★ | 502 | 292 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201C** ★ | 502 | 292 | no |
+| Forester XT | 2013–2014 | CVT | Japan | **AF5G200A** | 468 | 291 | no |
+| Forester XT | 2013–2014 | CVT | Japan | **LF6A200A** | 471 | 291 | no |
+
+These cars have the FA20DIT engine but an older ECU: a Renesas SH7059 with 1.5 MB of flash and its own software.
+**Use the `FA20_Early_*` files**; the FA20DIT files don't fit these ROMs. Things to know:
+
+- **Coverage.** Each definition has the core tuning tables (fuel, timing, boost, requested torque, AVCS, idle, the
+  MAF scaling, the sensor and limit tables I could place) and a switch per trouble code: about 450–500 tables, fewer
+  than the 2015+ definitions. A table is in only where I matched it to this ECU's own code; the rest of the
+  calibration isn't defined yet.
+- **Names and descriptions** follow the 2015+ definitions where a table does the same job there; a few tables are
+  this software's own.
+- **Checksum.** RomRaider corrects it on save. EcuFlash has no checksum module for this ECU: after editing in
+  EcuFlash, run `tools/checksum.py fix` (or `checksum.ps1`), then `verify`. The rule holds on every stock ROM I
+  have, but I haven't confirmed it against the ECU's own check.
+- **Reading and writing** these ECUs isn't covered by this repository; use the tool you already use for them.
+- **Logging:** no logger file or logging patch for these ROMs yet.
+- **Stars:** the starred ROMs are the calibrations Subaru's dealer update installs for these ECUs. The two Japanese
+  ROMs are unstarred because I can't confirm whether a newer one exists; AF56E01B was replaced by AF56E03B.
+- **Not tested on a car yet.** Keep a stock read and check every change before you flash.
+
+</details>
+
 Notes on individual ROMs and credits are in the [definitions README](definitions/README.md#notes-on-individual-roms).
 
 The calibration ID is the ROM's identifier, stored in the ROM itself; RomRaider/EcuFlash
@@ -588,7 +637,7 @@ same model year; flashing with a definition for another ID will corrupt the cali
 |---|---|
 | LV9N101D (2015 USDM WRX), LV9N002F (2014 Australian WRX) | The only copies I have are incomplete (1.5 MB) reads. A complete read would make them supportable quickly. |
 | Other 2015–2018 WRX and Forester XT calibrations | I don't have these ROMs. [Submit one](#submitting-a-rom) and I can add it. |
-| 2013–2015 Forester XT with an AF5G…, AF56…, AF6A…, LF61…, LF6A… or LF7B… ID (e.g. LF61803B) | An older 1.5 MB ECU (SH705x) with different software; not covered by these definitions. |
+| Other 2013–2015 Forester XT calibrations (AF5G…, AF56…, AF6A…, LF61…, LF6A…, LF7B… IDs) | The same 1.5 MB ECU as the supported Forester XT ROMs (FA20 Early). A later calibration of a supported build ports quickly; [submit one](#submitting-a-rom) as a full 1.5 MB read. |
 | Other 2019+ calibrations | These ECUs have 2.5 MB of flash and a newer boot block, like the supported 2019–2021 WRX (LF9D…, LF9G…, LF9K…) and Levorg STI (LF9F000R), so a complete read makes them supportable. EcuFlash can open 2.5 MB ROMs. |
 | Other Ascent and Legacy / Outback XT calibrations (LT8…, LG7… IDs) | Same software family as the supported ROMs; each needs a read and a port. |
 | Other RH850 calibrations (LHB… IDs: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) | The same ECU generation as the supported LHB… ROMs. A later calibration of a supported build ports quickly; a different build needs its code read again. [Submit one](#submitting-a-rom) as a 4032 KB or 4 MB image. |
@@ -617,7 +666,7 @@ Every table whose unit depends on the system has both an imperial and a metric s
 
 - **Keep a stock read.** Start from a known good stock read, change little at a time and log everything.
 - **Checksum.** A ROM with a bad checksum won't run. RomRaider 1.1.1 and FastECU (current source) fix it when you
-  save; EcuFlash does only for 2015–2018 (2 MB) ROMs, so run 2019+ ROMs edited in EcuFlash through the
+  save; EcuFlash does only for 2015–2018 (2 MB) ROMs, so run 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash through the
   [checksum tool](tools/README.md#checksum). Its `verify` checks any file before you flash it.
 - **RomRaider 1.1.1 is required.** It's fully supported and tested with these definitions; RomRaider 1.0.0 and 1.1.0
   can't open the ROMs with them.
@@ -630,6 +679,8 @@ Every table whose unit depends on the system has both an imperial and a metric s
   [definitions README](definitions/README.md#notes-on-individual-roms)). Some codes in the DTC list have no name yet.
   Its EcuFlash-format files are only fully usable in FastECU: EcuFlash can't load the right memory model for these
   ROMs and needs the 3 MB copy.
+- **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 450–500
+  tables per ROM so far. No logger file yet. See the notes under its ROM list.
 - **Ascent files renamed.** The Ascent and Legacy / Outback XT now use the FA24 Early files: their RomRaider
   sections are in `FA20DIT_RomRaider.xml`, and their EcuFlash, logger and CAN files are `FA24_Early_*`. Delete any earlier `FA24DIT_RomRaider.xml` or `FA24DIT_*_EcuFlash.xml` you
   installed for them; those names are the 2022+ WRX's now.

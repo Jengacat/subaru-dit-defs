@@ -4,12 +4,17 @@ EcuFlash shows each table in one unit, so the definitions come in two sets with 
 
 | Folder | Base file | Units |
 |---|---|---|
-| `Imperial/` | `FA20DIT_BASE_EcuFlash.xml` (plus `FA24_Early_BASE_EcuFlash.xml` for the Ascent / Legacy XT), `FB16DIT_BASE_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_EcuFlash.xml` (2022+ WRX) | psi (gauge for boost), psia, °F, ft-lb, mph |
-| `Metric/` | `FA20DIT_BASE_METRIC_EcuFlash.xml` (plus `FA24_Early_BASE_METRIC_EcuFlash.xml`), `FB16DIT_BASE_METRIC_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_METRIC_EcuFlash.xml` (2022+ WRX) | kPa (absolute for boost and manifold pressure), MPa (rail pressure), °C, Nm, km/h |
+| `Imperial/` | `FA20DIT_BASE_EcuFlash.xml` (plus `FA24_Early_BASE_EcuFlash.xml` for the Ascent / Legacy XT), `FB16DIT_BASE_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_EcuFlash.xml` (2022+ WRX), `FA20_Early_BASE_EcuFlash.xml` (2013–2015 Forester XT) | psi (gauge for boost), psia, °F, ft-lb, mph |
+| `Metric/` | `FA20DIT_BASE_METRIC_EcuFlash.xml` (plus `FA24_Early_BASE_METRIC_EcuFlash.xml`), `FB16DIT_BASE_METRIC_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_METRIC_EcuFlash.xml` (2022+ WRX), `FA20_Early_BASE_METRIC_EcuFlash.xml` (2013–2015 Forester XT) | kPa (absolute for boost and manifold pressure), MPa (rail pressure), °C, Nm, km/h |
 
 **Ascent and Legacy / Outback XT (FA24 Early):** their ROM files (`FA24_Early_LT8…`, `FA24_Early_LG7…`) include
 `FA24_Early_BASE_EcuFlash.xml`, which includes `FA20DIT_BASE_EcuFlash.xml`: install both base files. EcuFlash and
 FastECU both handle this.
+
+**2013–2015 Forester XT (FA20 Early):** their ROM files (`FA20_Early_AF…`, `FA20_Early_LF…`) include
+`FA20_Early_BASE_EcuFlash.xml` only. They use EcuFlash's built-in SH7059 (1536 KB) memory model, with no flash method
+and no checksum module: EcuFlash opens, edits and saves these ROMs but doesn't correct the checksum, so run the
+checksum tool on every edited ROM before flashing.
 
 **FastECU** reads these EcuFlash files too, and shows the same values as EcuFlash. On the 2019+ (2.5 MB) ROMs the flash method is
 FastECU's 2.5 MB protocol (`sub_ecu_hitachi_sh72544r_can_2_5mb`), so FastECU picks it and corrects the checksum on
@@ -49,7 +54,8 @@ first.
   example), the value also shows the whole byte in brackets, `on [20]`, and the DTC rule applies: Increment once,
   no Decrement. The byte's other bits belong to other functions and are left as the ROM has them.
 - **Checksum:** EcuFlash corrects the checksum when you save a 2015–2018 (2 MB) ROM. It can't for the 2019+ (2.5 MB)
-  ROMs: fix those with the checksum tool, or edit them in FastECU, which corrects it. Either way, run `verify` on the file you're about to
+  ROMs or the 2013–2015 Forester XT ROMs: fix those with the checksum tool (the 2.5 MB ROMs can also be edited in
+  FastECU, which corrects it). Either way, run `verify` on the file you're about to
   flash (see the main README).
 
 Writing to the ECU with EcuFlash has not been tested on this ECU yet.

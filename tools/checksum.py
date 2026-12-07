@@ -44,6 +44,16 @@ Ascent (FA24DIT, 2.5 MB; read in LT8H300D, LT8F300C and LT8D800A): the applicati
   * A 4 MB file (the same image with the 64 KB boot block in front) is refused: the definitions and this rule use
     the 4032 KB layout. Drop the first 65536 bytes to get it.
 
+2013-2015 Forester XT (FA20DIT, Renesas SH7059; 1.5 MB images, 0x000000-0x17FFFF): the same kind of rule on its own
+range.
+  * The 16-bit sum of all big-endian words from 0x8000 up to 0x180000 must be 0x5AA5; the correction word is the last
+    word, 0x17FFFE. This holds on all 20 stock images I have; the ECU's own check is not read, so the rule is
+    inferred from them.
+  * Validity markers: word 0x8000 = 0x5555 and word 0x17FFF2 = 0xAAAA (the application header; every stock image).
+    The boot block (0x0000-0x7FFF) is outside the sum and never edited.
+  * No runtime reference words (0x17FFE0/E2 are 0xFFFF on every image) and no CVN routine are known for this ECU, so
+    verify checks the sum and the markers only.
+
 usage: checksum.py verify IMAGE...
        checksum.py fix IMAGE [OUT]      (in place without OUT)
 """
@@ -54,6 +64,7 @@ START, END, SUMLOC, TARGET = 0x6000, 0x200000, 0x1FFFFE, 0x5AA5
 MARKERS = [(0x6000, 0x5555, 'word 0x6000 = 0x5555'), (0x1FFFF2, 0xAAAA, 'word 0x1FFFF2 = 0xAAAA')]
 REFWORDS = 0x1FFFE0
 SIZES = (0x200000, 0x280000)
+SH7059_SIZE = 0x180000      # 2013-2015 Forester XT: sum from 0x8000, see above
 RH850_SIZE, RH850_SUMLOC = 0x3F0000, 0x3EFF7E      # 2022+ WRX: little-endian sum of the whole file, see above
 
 
@@ -79,17 +90,19 @@ def rh850_report(d):
 
 
 def set_size(n):
-    """Point the module constants at a 2 MB or a 2.5 MB image (see the docstring)."""
-    global END, SUMLOC, MARKERS, REFWORDS
+    """Point the module constants at a 1.5 MB, 2 MB or 2.5 MB image (see the docstring)."""
+    global START, END, SUMLOC, MARKERS, REFWORDS
+    START = 0x8000 if n == SH7059_SIZE else 0x6000
     END, SUMLOC, REFWORDS = n, n - 2, n - 0x20
-    MARKERS = [(0x6000, 0x5555, 'word 0x6000 = 0x5555'), (n - 0xE, 0xAAAA, 'word 0x%06X = 0xAAAA' % (n - 0xE))]
+    MARKERS = [(START, 0x5555, 'word 0x%04X = 0x5555' % START), (n - 0xE, 0xAAAA, 'word 0x%06X = 0xAAAA' % (n - 0xE))]
 
 
 def w16(d, a):
     return struct.unpack_from('>H', d, a)[0]
 
 
-def sum16(d, lo=START, hi=None, skip=None):
+def sum16(d, lo=None, hi=None, skip=None):
+    lo = START if lo is None else lo
     hi = END if hi is None else hi
     s = 0
     for a in range(lo, hi, 2):
@@ -151,8 +164,9 @@ def report(d, boot_block=True):
     if len(d) == 0x400000:
         print('  size 4194304: a 4 MB 2022+ WRX image with its boot block; use the 4032 KB image (drop the first 65536 bytes)')
         return False
-    if len(d) not in SIZES:
-        print('  size %d, expected %d or %d (or %d for a 2022+ WRX)' % (len(d), SIZES[0], SIZES[1], RH850_SIZE))
+    if len(d) not in SIZES + (SH7059_SIZE,):
+        print('  size %d, expected %d or %d (or %d for a 2022+ WRX, %d for a 2013-2015 Forester XT)'
+              % (len(d), SIZES[0], SIZES[1], RH850_SIZE, SH7059_SIZE))
         return False
     set_size(len(d))
     s = sum16(d)
@@ -165,6 +179,11 @@ def report(d, boot_block=True):
         m = w16(d, a) == v
         ok &= m
         print('  marker %s: %s' % (txt, 'OK' if m else 'BAD (0x%04X)' % w16(d, a)))
+    if len(d) == SH7059_SIZE:
+        i = d.find(b'33920-', 0x8000, 0x8100)
+        if i >= 0:
+            print('  info: 2013-2015 Forester XT (SH7059) image, part number %s' % bytes(d[i:i + 10]).decode('ascii', 'replace'))
+        return ok
     m = w16(d, 0x6C) == w16(d, 0x6010)
     ok &= m or not boot_block
     print('  marker word 0x006C = word 0x6010 (0x%04X / 0x%04X): %s' % (w16(d, 0x6C), w16(d, 0x6010), 'OK' if m else
@@ -198,8 +217,8 @@ def main():
         print('%s: correction word 0x%04X -> 0x%04X, written to %s' % (src, old, new, out))
         print(out)
         sys.exit(0 if report(d) else 1)
-    if len(d) not in SIZES:
-        sys.exit('%s: size %d, expected %d or %d' % (src, len(d), SIZES[0], SIZES[1]))
+    if len(d) not in SIZES + (SH7059_SIZE,):
+        sys.exit('%s: size %d, expected %d, %d or %d' % (src, len(d), SH7059_SIZE, SIZES[0], SIZES[1]))
     set_size(len(d))
     old, new = w16(d, SUMLOC), correction(d)
     struct.pack_into('>H', d, SUMLOC, new)

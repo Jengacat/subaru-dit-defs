@@ -36,6 +36,12 @@ module in `checksum/`. Keep the `checksum/` folder in the same folder as the XML
 definition folder (my change, [RomRaider pull request #248](https://github.com/RomRaider/RomRaider/pull/248)); RomRaider
 1.0.0 and 1.1.0 can't open the ROMs with these files. Run `checksum.py verify` before flashing all the same.
 
+## 2013–2015 Forester XT (FA20_Early_RomRaider.xml)
+
+`FA20_Early_RomRaider.xml` covers the 20 supported 2013–2015 Forester XT ROMs (the older 1.5 MB SH7059 ECU), with a
+shared `FA20_Early_BASE` section like the others. It corrects the checksum on save with the same `FA20Sum16` module
+in `checksum/` (RomRaider 1.1.1 or later), set to this ECU's range. The user levels and units work as above.
+
 ## 2022+ WRX (FA24DIT_RomRaider.xml)
 
 `FA24DIT_RomRaider.xml` covers the four supported 2022+ WRX ROMs, with a shared `FA24DIT_BASE` section like

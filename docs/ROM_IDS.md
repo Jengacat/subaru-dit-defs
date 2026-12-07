@@ -1,7 +1,7 @@
 # Known calibration IDs
 
 The calibration IDs known for Subaru DIT engine ECUs, as collected by reokov (issue #2), sorted by how each relates
-to the ROMs this repo has definitions for. 338 IDs are listed; 23 supported ROMs were not on his list.
+to the ROMs this repo has definitions for. 338 IDs are listed; 26 supported ROMs were not on his list.
 
 **A definition is published only for ROMs I have a complete read of.** The first five characters of an ID group
 related ROMs, but they are not a software version: within a group the code can differ, and several groups (LV9N3…, LF9D0…, LF791…, LF9F0…) hold both 2.0 (FA20DIT)
@@ -133,22 +133,24 @@ from that family, which says nothing certain about these.
 
 ## Other families (87)
 
-No supported ROM shares these prefixes. The AF5G, AF56, LF6A and LF61 ROMs I have seen (2013–2015 Forester XT) are
-from an older 1.5 MB ECU (SH705x) with different software, not covered here. I have complete reads of the ones marked (read), with the ports in progress; I have not seen a ROM of the others.
+No 2015+ ROM shares these prefixes. The AF5G, AF56, AF6A, LF61, LF6A and LF7B ROMs (2013–2015 Forester XT) run an
+older 1.5 MB ECU (SH7059) with its own software: the ones marked (supported) have definitions (the FA20 Early files),
+as do AF6A601F, LF6A601F and LF6A601I, which are not on the list; other calibrations of those builds can be added from a read. I have complete
+reads of the ones marked (read), with the ports in progress; I have not seen a ROM of the others.
 
 | Family | IDs |
 |---|---|
 | AE8M | AE8M800A, AE8M900A, AE8MB00A, AE8MF00A, AE8MK00A, AE8ML00A |
 | AEEB | AEEB000A |
 | AEEC | AEEC800A, AEEC900A |
-| AF56 | AF56601B, AF56D00B, AF56D01B, AF56E01B, AF56E02B, AF56E03B |
+| AF56 | AF56601B, AF56D00B, AF56D01B, AF56E01B (supported), AF56E02B, AF56E03B (supported) |
 | AF5F | AF5F100A |
-| AF5G | AF5G000A, AF5G100A, AF5G200A, AF5G200C, AF5G200D, AF5G300H, AF5G5Z3A, AF5G800A, AF5G800C, AF5G800D, AF5G800E, AF5G800G, AF5G800H, AF5G801A |
-| AF6A | AF6A500C, AF6A500D, AF6A500G, AF6A600A, AF6A600C, AF6A600D, AF6A601A, AF6A601C, AF6A601D, AF6A601E, AF6A601G, AF6A601H |
+| AF5G | AF5G000A, AF5G100A, AF5G200A (supported), AF5G200C, AF5G200D, AF5G300H, AF5G5Z3A, AF5G800A, AF5G800C, AF5G800D, AF5G800E, AF5G800G, AF5G800H, AF5G801A |
+| AF6A | AF6A500C, AF6A500D, AF6A500G, AF6A600A, AF6A600C, AF6A600D, AF6A601A, AF6A601C (supported), AF6A601D (supported), AF6A601E (supported), AF6A601G (supported), AF6A601H (supported) |
 | AV9D | AV9D100E (read) |
 | DB4V | DB4V000D |
-| LF61 | LF61600B, LF61800B, LF61801B, LF61802B, LF61803B |
-| LF6A | LF6A100C, LF6A200A, LF6A400C, LF6A400D, LF6A400E, LF6A400H, LF6A400I, LF6A400J, LF6A401A, LF6A402A, LF6A4Z0D, LF6A500C, LF6A500D, LF6A500F, LF6A500G, LF6A500I, LF6A600A, LF6A600D, LF6A600I, LF6A600J, LF6A601A, LF6A601C, LF6A601D, LF6A601E, LF6A601G, LF6A601H |
-| LF7B | LF7B100B, LF7B100C, LF7B201B, LF7B201C |
+| LF61 | LF61600B, LF61800B, LF61801B, LF61802B, LF61803B (supported) |
+| LF6A | LF6A100C, LF6A200A (supported), LF6A400C, LF6A400D, LF6A400E, LF6A400H, LF6A400I, LF6A400J, LF6A401A, LF6A402A, LF6A4Z0D, LF6A500C, LF6A500D, LF6A500F, LF6A500G, LF6A500I, LF6A600A, LF6A600D, LF6A600I, LF6A600J, LF6A601A, LF6A601C (supported), LF6A601D (supported), LF6A601E (supported), LF6A601G (supported), LF6A601H (supported) |
+| LF7B | LF7B100B, LF7B100C, LF7B201B (supported), LF7B201C (supported) |
 | LG7G | LG7G500G (read), LG7G500H (read), LG7G501G (read), LG7G501H (read), LG7G502G (read), LG7G502H (read) |
 | LT8J | LT8J501F (read), LT8J502F (read) |

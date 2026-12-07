@@ -1,12 +1,12 @@
 # Definitions
 
-Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs (see the [supported ROMs](../README.md#supported-roms)
+Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs, and the 2013–2015 Forester XT (FA20 Early) (see the [supported ROMs](../README.md#supported-roms)
 lists).
 
 | Folder | For | Files |
 |---|---|---|
-| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, and `FA24DIT_RomRaider.xml` the 2022+ WRX. All three correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
-| [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets: a base file per engine plus one file per ROM, named by calibration ID (the Ascent / Legacy XT files are `FA24_Early_*`, with a second base, `FA24_Early_BASE`, on top of the FA20DIT one; the 2022+ WRX files are made for FastECU). Also `read_subaruhitachish72544.xml`, a read template for the 2.5 MB (2019+) ECUs (untested; see the [main README](../README.md#reading-your-ecu)). |
+| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, `FA24DIT_RomRaider.xml` the 2022+ WRX, and `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT. All four correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
+| [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets: a base file per engine plus one file per ROM, named by calibration ID (the Ascent / Legacy XT files are `FA24_Early_*`, with a second base, `FA24_Early_BASE`, on top of the FA20DIT one; the 2022+ WRX files are made for FastECU; the 2013–2015 Forester XT files are `FA20_Early_*`, with their own base). Also `read_subaruhitachish72544.xml`, a read template for the 2.5 MB (2019+) ECUs (untested; see the [main README](../README.md#reading-your-ecu)). |
 
 Both carry the same tables, scalings and descriptions. Each table has a plain-English summary first and the detail
 after it, and tables are grouped by purpose in tuning order. The descriptions say what the ECU does with a table, not
@@ -14,7 +14,8 @@ what a particular car's calibration holds: stock values differ between markets, 
 
 EcuFlash corrects this ECU's checksum on save for 2 MB ROMs, and RomRaider 1.1.1 or later does for every ROM (see the
 [RomRaider README](romraider/)). For every 2.5 MB ROM edited in EcuFlash, run
-[`tools/checksum.py`](../tools/) or `tools/checksum.ps1` before flashing. The 2022+ WRX has its own rule and its own options; see
+[`tools/checksum.py`](../tools/) or `tools/checksum.ps1` before flashing; the same goes for every 2013–2015 Forester XT ROM
+edited in EcuFlash. The 2022+ WRX has its own rule and its own options; see
 [2022+ WRX: what's different](../docs/WRX_2022plus.md).
 
 ## Notes on individual ROMs
@@ -78,9 +79,25 @@ checked against their own code. Things worth knowing before you edit:
   reported; its monitor still runs. Names follow the Ascent definition where the code is the same; some codes have
   no name yet and show their code only.
 
+*2013–2015 Forester XT (FA20 Early: SH7059 ECU, `FA20_Early_*` files):* an older ECU with its own software, so these
+are not ports of the 2015+ definitions. Every table is placed from the ROM's own code; where a table does the same job
+as one in the 2015+ definitions, it carries that table's name, folder, user level and description. The 20 ROMs fall
+into six software builds, and the ROMs of one build share their table layout. Things worth knowing:
+
+- **Coverage.** About 450–500 tables per ROM: the core tuning tables, the sensor scalings and limits I could place,
+  and one switch per trouble code. Tables I couldn't place with confidence are left out rather than guessed.
+- **Its own tables.** One Injector Flow Compensation for all injectors; two Requested Torque maps (A and B) per drive
+  mode, with a limit by gear for Default and Sport on some builds; the cam targets and knock correction advance
+  maximum split by TGV state only; pedal-released base timing maps that differ by build (one per TGV state, one for
+  both, or none on the Japanese ROMs).
+- **DTCs.** The trouble-code list has slots for codes this engine can't set (cylinders 5 and 6, bank 2 sensors); they
+  are switched off and can be left alone.
+- **Checksum.** RomRaider corrects it on save; EcuFlash can't, so use the checksum tool after editing there.
+
 ## Credits
 
-- **reokov:** submitted reads (many of the Levorg 2.0 ROMs, most of the Levorg 1.6 ROMs and others), the list of known
+- **reokov:** submitted reads (many of the Levorg 2.0 ROMs, most of the Levorg 1.6 ROMs, the two Japanese 2013–2014
+  Forester XT ROMs and others), the list of known
   calibration IDs behind [ROM_IDS](../docs/ROM_IDS.md), the ECU ID and model-revision information, testing of the
   definitions and tools on real cars, and many suggestions: the EcuFlash SH72544R read-template tip for 2.5 MB ECUs,
   listing the supported ROMs per model, and leads on tables to add (the engine-speed limit in P and N on the CVT ROMs,

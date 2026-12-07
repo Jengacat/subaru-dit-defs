@@ -4,8 +4,10 @@
 
 - **New: 2013–2015 Forester XT (FA20 Early, SH7059 ECU).** First definitions for the older 1.5 MB ECU in the
   2013–2015 Forester XT: 20 ROMs (USA, Europe / General and Japan), in RomRaider (`FA20_Early_RomRaider.xml`) and
-  EcuFlash (`FA20_Early_*`, imperial and metric). About 450–500 tables per ROM, each placed from the ROM's own code,
-  plus a switch per trouble code; names, folders and user levels follow the 2015+ definitions. RomRaider corrects the
+  EcuFlash (`FA20_Early_*`, imperial and metric). About 500–600 entries per ROM, each placed from the ROM's own
+  code: the core tuning tables, about 50–70 single values and switches (rev limit, injector scaling, boost and
+  overboost limits, knock control limits ...) and a switch per trouble code; names, folders and user levels follow
+  the 2015+ definitions. RomRaider corrects the
   checksum on save; after editing in EcuFlash, fix it with the checksum tool, which now handles 1.5 MB ROMs. Not yet
   tested on a car, and no logger files yet. The release zips have a new `FA20_Early/` folder.
 - **2022+ (RH850): sensor scalings.** The 2022+ RomRaider and EcuFlash definitions now have the sensor conversions

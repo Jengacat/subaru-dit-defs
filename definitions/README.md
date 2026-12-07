@@ -84,8 +84,10 @@ are not ports of the 2015+ definitions. Every table is placed from the ROM's own
 as one in the 2015+ definitions, it carries that table's name, folder, user level and description. The 20 ROMs fall
 into six software builds, and the ROMs of one build share their table layout. Things worth knowing:
 
-- **Coverage.** About 450–500 tables per ROM: the core tuning tables, the sensor scalings and limits I could place,
-  and one switch per trouble code. Tables I couldn't place with confidence are left out rather than guessed.
+- **Coverage.** About 500–600 entries per ROM: the core tuning tables, the sensor scalings and limits I could place,
+  about 50–70 single values and switches, and one switch per trouble code. Entries I couldn't place with confidence
+  are left out rather than guessed. A single value is in only where the code that reads it matches the 2015+
+  code's; a switch only where this ECU's code tests the same bit.
 - **Its own tables.** One Injector Flow Compensation for all injectors; two Requested Torque maps (A and B) per drive
   mode, with a limit by gear for Default and Sport on some builds; the cam targets and knock correction advance
   maximum split by TGV state only; pedal-released base timing maps that differ by build (one per TGV state, one for

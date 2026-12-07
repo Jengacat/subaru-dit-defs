@@ -10,7 +10,7 @@ a plain-English summary and a description of what the ECU does with it.
 Across the supported ROMs, each definition averages roughly **1,280 entries**: about 1,090 maps and curves and
 about 190 single values and switches. On top of that, each has a table for every trouble code (about 225), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
-smaller so far: about 450–500 tables each.
+smaller so far: about 500–600 entries each.
 
 > **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
 > ECU.
@@ -581,36 +581,37 @@ each ROM's own addresses ([logger guide](logger/README.md#rh850-ecu-subuds)).
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs | Logging patch |
 |---|---|---|---|---|---|---|---|
-| Forester XT — *outdated* | 2014 | CVT | USA | **AF56E01B** | 451 | 291 | no |
-| Forester XT | 2014 | CVT | USA | **AF56E03B** ★ | 451 | 291 | no |
-| Forester XT | 2015 | CVT | USA | **LF61803B** ★ | 452 | 294 | no |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601C** ★ | 465 | 291 | no |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601D** ★ | 465 | 291 | no |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601F** ★ | 465 | 291 | no |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601G** ★ | 465 | 291 | no |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601H** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **AF6A601E** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601C** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601D** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601F** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601G** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601H** ★ | 465 | 291 | no |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601I** ★ | 465 | 291 | no |
-| Forester XT | 2015 | CVT | Europe / General | **LF6A601E** ★ | 465 | 291 | no |
-| Forester XT | 2015 | CVT | Europe / General | **LF7B201B** ★ | 502 | 292 | no |
-| Forester XT | 2015 | CVT | Europe / General | **LF7B201C** ★ | 502 | 292 | no |
-| Forester XT | 2013–2014 | CVT | Japan | **AF5G200A** | 468 | 291 | no |
-| Forester XT | 2013–2014 | CVT | Japan | **LF6A200A** | 471 | 291 | no |
+| Forester XT — *outdated* | 2014 | CVT | USA | **AF56E01B** | 505 | 291 | no |
+| Forester XT | 2014 | CVT | USA | **AF56E03B** ★ | 505 | 291 | no |
+| Forester XT | 2015 | CVT | USA | **LF61803B** ★ | 511 | 294 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601C** ★ | 535 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601D** ★ | 535 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601F** ★ | 535 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601G** ★ | 535 | 291 | no |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601H** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **AF6A601E** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601C** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601D** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601F** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601G** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601H** ★ | 535 | 291 | no |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601I** ★ | 535 | 291 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF6A601E** ★ | 535 | 291 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201B** ★ | 597 | 292 | no |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201C** ★ | 597 | 292 | no |
+| Forester XT | 2013–2014 | CVT | Japan | **AF5G200A** | 536 | 291 | no |
+| Forester XT | 2013–2014 | CVT | Japan | **LF6A200A** | 542 | 291 | no |
 
 These cars have the FA20DIT engine but an older ECU: a Renesas SH7059 with 1.5 MB of flash and its own software.
 **Use the `FA20_Early_*` files**; the FA20DIT files don't fit these ROMs. Things to know:
 
 - **Coverage.** Each definition has the core tuning tables (fuel, timing, boost, requested torque, AVCS, idle, the
-  MAF scaling, the sensor and limit tables I could place) and a switch per trouble code: about 450–500 tables, fewer
-  than the 2015+ definitions. A table is in only where I matched it to this ECU's own code; the rest of the
-  calibration isn't defined yet.
+  MAF scaling, the sensor and limit tables I could place), about 50–70 single values and switches (rev limit,
+  injector scaling, boost and overboost limits, knock control limits and others) and a switch per trouble code:
+  about 500–600 entries, fewer than the 2015+ definitions. An entry is in only where I matched it to this ECU's own
+  code; the rest of the calibration isn't defined yet.
 - **Names and descriptions** follow the 2015+ definitions where a table does the same job there; a few tables are
-  this software's own.
+  this software's own. Some descriptions mention a related setting these files don't have yet.
 - **Checksum.** RomRaider corrects it on save. EcuFlash has no checksum module for this ECU: after editing in
   EcuFlash, run `tools/checksum.py fix` (or `checksum.ps1`), then `verify`. The rule holds on every stock ROM I
   have, but I haven't confirmed it against the ECU's own check.
@@ -679,8 +680,8 @@ Every table whose unit depends on the system has both an imperial and a metric s
   [definitions README](definitions/README.md#notes-on-individual-roms)). Some codes in the DTC list have no name yet.
   Its EcuFlash-format files are only fully usable in FastECU: EcuFlash can't load the right memory model for these
   ROMs and needs the 3 MB copy.
-- **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 450–500
-  tables per ROM so far. No logger file yet. See the notes under its ROM list.
+- **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 500–600
+  entries per ROM so far. No logger file yet. See the notes under its ROM list.
 - **Ascent files renamed.** The Ascent and Legacy / Outback XT now use the FA24 Early files: their RomRaider
   sections are in `FA20DIT_RomRaider.xml`, and their EcuFlash, logger and CAN files are `FA24_Early_*`. Delete any earlier `FA24DIT_RomRaider.xml` or `FA24DIT_*_EcuFlash.xml` you
   installed for them; those names are the 2022+ WRX's now.

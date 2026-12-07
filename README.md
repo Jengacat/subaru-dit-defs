@@ -36,7 +36,6 @@ folder per ECU family, plus a `START_HERE.md` with the steps:
 | `FA20_Early/` | 2013–2015 Forester XT (1.5 MB SH7059 ECU; calibration IDs AF5…, AF6A…, LF61…, LF6A…, LF7B…) |
 
 The logging patch (`tools/logpatch/`) is not in the zips: SUBUDS logs the same parameters and more on a stock ROM.
-The patch and its specs stay in this repository for now.
 
 The zips are as of their release; this repository always has the newest files (the [changelog](CHANGELOG.md) lists
 what changed).

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.3-beta (2026-12-07)
 
 - **New: 2013–2015 Forester XT (FA20 Early, SH7059 ECU).** First definitions for the older 1.5 MB ECU in the
   2013–2015 Forester XT: 20 ROMs (USA, Europe / General and Japan), in RomRaider (`FA20_Early_RomRaider.xml`) and

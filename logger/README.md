@@ -2,17 +2,18 @@
 
 Files for **RomRaider Logger**, to log your car over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or
 similar). They cover every 2.0 and 1.6 SH-ECU ROM this repo supports (WRX and WRX S4, Levorg 2.0 and 1.6, Forester XT, Legacy /
-Outback) and the 2019–2021 Ascent; the table below has the details. The RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) logs through SUBUDS, under its
+Outback), the 2019–2021 Ascent and the 2013–2015 Forester XT; the table below has the details. The RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) logs through SUBUDS, under its
 own logger protocol, RH850 ([below](#rh850-ecu-subuds)).
 
 ## Which file do I use?
 
 | Your car | Your ROM | Use |
 |---|---|---|
-| Any model except the 2019–2021 Ascent and Legacy / Outback XT | stock or tuned, no logging patch | `FA20DIT_Logger.xml` |
+| Any model except the 2019–2021 Ascent and Legacy / Outback XT and the 2013–2015 Forester XT | stock or tuned, no logging patch | `FA20DIT_Logger.xml` |
 | Any model except the 2019–2021 Ascent and Legacy / Outback XT | with the [logging patch](../tools/logpatch/) | `FA20DIT_Logger_LogPatch.xml` |
 | Ascent (2019–2021) | stock or tuned, no logging patch | `FA24_Early_Logger.xml` |
 | Ascent (2019–2021) | with the logging patch | `FA24_Early_Logger_LogPatch.xml` |
+| Forester XT (2013–2015, FA20 Early) | stock or tuned (there is no logging patch for it) | `FA20_Early_Logger.xml` for SSM and OBD; for everything else, `DIT_Logger_SUBUDS.xml`, protocol **SH725XX** ([below](#logging-without-the-patch-subuds)) |
 | Legacy / Outback XT (2020–2021, FA24 Early) | any | RomRaider's OBD protocol only for now (with `FA24_Early_Logger.xml`): this ECU has no SSM services (its diagnostic service table has no SSM init or read, read), so the SSM files, the logging patch and SUBUDS don't connect |
 | A ROM marked "yes" in the [README's](../README.md#rom-lists) Logging patch column (239 SH-ECU ROMs: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) | any, **no patch needed** | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX**, with a RomRaider build that has the SUBUDS protocols ([below](#logging-without-the-patch-subuds)) |
 | RH850 ECU: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | any | `DIT_Logger_SUBUDS.xml` with the SUBUDS build, protocol **RH850** ([below](#rh850-ecu-subuds)) |
@@ -53,6 +54,16 @@ readable over normal SSM. It adds 24 parameters:
 * **Throttle and cams:** throttle-model values, throttle target, intake and exhaust cam targets
 
 Nothing else in the ROM changes, and the patch fixes the checksum for you.
+
+### 2013–2015 Forester XT
+
+This older ECU answers the same SSM requests, so `FA20_Early_Logger.xml` has the same 46 SSM parameters. The
+differences:
+
+* **Trouble codes** are this ECU's own: 144 over SSM. Read Codes over SUBUDS shows every code (below).
+* **OBD**: 30 parameters. This ECU doesn't report intake air temperature or fuel rail pressure over OBD; SSM has the
+  first, SUBUDS both.
+* **No logging patch.** Use SUBUDS instead: it gives the same 24 extra values on a stock ROM.
 
 ### Ascent differences
 
@@ -104,7 +115,7 @@ allows without any unlock, and it only reads: it changes nothing in the ROM or i
   (source: the [`subuds-pr` branch](https://github.com/Jengacat/RomRaider/tree/subuds-pr)). Earlier test builds
   can't use this file: they only know a protocol called SUBUDS, which the file no longer has.
 * `DIT_Logger_SUBUDS.xml` from this folder: one file for the 239 SH-ECU ROMs that also have a logging-patch spec (every 2.0
-  and 1.6 ROM except LV9H000D, and the five Ascents) and all 35 RH850 ROMs.
+  and 1.6 ROM except LV9H000D, and the five Ascents), the 20 ROMs of the 2013–2015 Forester XT and all 35 RH850 ROMs.
   The release has a copy too; this folder always has the latest.
 * The same J2534 cable as for SSM.
 
@@ -112,7 +123,9 @@ allows without any unlock, and it only reads: it changes nothing in the ROM or i
 per ECU family, each with its own parameters, so they don't mix:
 
 * **SH725XX**: 2.0 and 1.6 cars get the 46 stock parameters plus the 24 logging-patch ones (70); the Ascent gets its
-  45 stock parameters plus its 30 logging-patch ones (75);
+  45 stock parameters plus its 30 logging-patch ones (75); the 2013–2015 Forester XT gets the 46 stock parameters plus
+  the same 24 extra values (70). Its closed-loop A/F correction is stored differently on that ECU, so it has its own
+  parameter, **A/F Correction (Closed Loop) (SH7059)**, in the same unit;
 * **RH850**: the 2022+ WRX and 2023+ Ascent and Legacy / Outback XT, 97 parameters ([below](#rh850-ecu-subuds)).
 
 RomRaider identifies your ECU first and shows only the parameters that exist on it.
@@ -120,24 +133,25 @@ RomRaider identifies your ECU first and shows only the parameters that exist on 
 The names and units match the other files, so a log from SUBUDS reads the same as one from SSM.
 
 The memory location of each value differs from ROM to ROM. I checked every one in an emulator running each ROM's
-own code: it had to return the same value the ECU's normal SSM read does, on all 239 SH ROMs. If your ECU isn't one of
+own code: it had to return the same value the ECU's normal SSM read does, on all 259 SH ROMs. If your ECU isn't one of
 the supported calibrations, it still connects, but no parameters show up; nothing is guessed.
 
-### Trouble codes and learned values over SUBUDS (2.0, 1.6 and Ascent)
+### Trouble codes and learned values over SUBUDS (2.0, 1.6, Ascent and 2013–2015 Forester XT)
 
 These are in the subuds-protocols-3 test build (protocol SH725XX). Not tried on a car yet.
 
 * **Read Codes** (Tools menu, as usual) asks the ECU for its trouble codes with one standard UDS request. It works on a
   stock ROM and shows every code the ECU has set, as pending or stored. The file lists 253 codes, every code in the
-  2.0, 1.6 and Ascent code lists, so one list fits every ROM; a code your ROM doesn't have just never shows.
+  2.0, 1.6, Ascent and 2013–2015 Forester XT code lists, so one list fits every ROM; a code your ROM doesn't have just never shows.
 * **Learning Table Values** (Tools menu) reads the learned values straight from the ECU's memory:
   * fine learning knock correction, the whole table: 35 cells, 7 rpm bands x 5 load bands, in degrees;
   * A/F learning, the whole table: 10 cells, 2 rpm ranges x 5 load ranges, in %;
   * DAM, and the four learned cam rest positions (intake and exhaust, both banks), in degrees.
 
   Open your ROM in RomRaider's editor first and the rows and columns show its own rpm and load ranges (those settings
-  are in the ROM, which the ECU only lets UDS read with security access); otherwise they're numbered. Where each ROM
-  keeps these values was checked by running each of the 239 ROMs' own code. The 2021 Ascent (LT8H300D) shows everything
+  are in the ROM, which the ECU only lets UDS read with security access); otherwise they're numbered. On the
+  2013–2015 Forester XT the ranges are fixed in the ECU software rather than set in the ROM, so they're always
+  numbered. Where each ROM keeps these values was checked by running each of the 259 ROMs' own code. The 2021 Ascent (LT8H300D) shows everything
   but the cam positions.
 
 For the standard OBD-II parameters, use the regular files.

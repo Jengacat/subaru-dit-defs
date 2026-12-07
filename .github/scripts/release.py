@@ -14,7 +14,7 @@ build: one zip per tool, each split into a folder per ECU family, plus a Univers
               2019-2021 Ascent and Legacy / Outback XT (FA24DIT on the SH72544R ECU: same ECU family and files)
     FB16DIT   2014-2020 Levorg 1.6
     FA24DIT   2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)
-    FA20_Early  2013-2015 Forester XT (1.5 MB SH7059 ECU; no logger files yet)
+    FA20_Early  2013-2015 Forester XT (1.5 MB SH7059 ECU)
 The logging patch (tools/logpatch, its specs and the *_LogPatch logger files) is not packed in any zip: it stays in
 the repository only. Only files tracked by git are packed, so nothing local can leak into a zip.
 notes.md is the zip table followed by the version's CHANGELOG section.
@@ -69,6 +69,7 @@ def logging():
         'SUBUDS': [('logger/DIT_Logger_SUBUDS.xml', None)],
         'FA20DIT': [('logger/FA20DIT_Logger.xml', None), ('logger/FA24_Early_Logger.xml', None)],
         'FB16DIT': [('logger/FA20DIT_Logger.xml', None)],
+        'FA20_Early': [('logger/FA20_Early_Logger.xml', None)],
     }
 
 
@@ -121,10 +122,9 @@ Before every flash, check the checksum with `checksum/checksum.py verify fixed.b
     'Logging': """
 - `SUBUDS/DIT_Logger_SUBUDS.xml`: every SH and RH850 ECU, on a stock ROM, with trouble codes and learned values. It
   needs a RomRaider build with the SUBUDS protocol.
-- `FA20DIT/` and `FB16DIT/`: the stock SSM logger files for RomRaider 1.1.1 (the 1.6 uses the FA20DIT file;
-  `FA24_Early_Logger.xml` is the 2019–2021 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
+- `FA20DIT/`, `FB16DIT/` and `FA20_Early/`: the stock SSM logger files for RomRaider 1.1.1 (the 1.6 uses the FA20DIT
+  file; `FA24_Early_Logger.xml` is the 2019–2021 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
 - FA24DIT (RH850): SUBUDS only.
-- FA20_Early (2013–2015 Forester XT): no logger files yet.
 """,
 }
 
@@ -192,7 +192,7 @@ def cmd_build(version, out):
         top = 'subaru-dit-defs_%s_%s' % (version, kind)
         zp = os.path.join(out, top + '.zip')
         start = START.format(version=version, kind=kind, what=WHAT[kind], repo=REPO,
-                             families=fams if kind != 'Logging' else fams + '\n- `SUBUDS/`: all of the above except FA20_Early',
+                             families=fams if kind != 'Logging' else fams + '\n- `SUBUDS/`: all of the above',
                              steps=STEPS[kind.split('-')[0]])
         packed = 0
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -215,8 +215,6 @@ def cmd_build(version, out):
             if kind == 'Logging':
                 z.writestr(top + '/FA24DIT/README.md', 'The RH850 ECUs have no SSM logger: use '
                            '`../SUBUDS/DIT_Logger_SUBUDS.xml` with a RomRaider build that has the SUBUDS protocol.\n')
-                z.writestr(top + '/FA20_Early/README.md', 'There are no logger files for the 2013–2015 Forester XT '
-                           '(SH7059 ECU) yet.\n')
         rows.append('| %s | `%s.zip` |' % (WHAT[kind], top))
         print('%s: %d files, %.1f MB' % (zp, packed, os.path.getsize(zp) / 1e6))
     top = 'subaru-dit-defs_%s_Universal' % version

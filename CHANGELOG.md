@@ -9,7 +9,15 @@
   overboost limits, knock control limits ...) and a switch per trouble code; names, folders and user levels follow
   the 2015+ definitions. RomRaider corrects the
   checksum on save; after editing in EcuFlash, fix it with the checksum tool, which now handles 1.5 MB ROMs. Not yet
-  tested on a car, and no logger files yet. The release zips have a new `FA20_Early/` folder.
+  tested on a car. The release zips have a new `FA20_Early/` folder.
+- **2013–2015 Forester XT: logging.** The 20 Forester XT ROMs are in `DIT_Logger_SUBUDS.xml` (protocol SH725XX):
+  the 46 stock parameters plus the 24 extra values the 2015+ cars get (knock, timing, boost, torque, rail pressure,
+  closed-loop fuelling, throttle model and cam targets), Read Codes, and Learning Table Values (fine learning knock
+  correction, A/F learning, DAM, cam rest positions; the bands are numbered, as this ECU's ranges are fixed in its
+  software). The closed-loop A/F correction is a parameter of its own on this ECU, **A/F Correction (Closed Loop)
+  (SH7059)**. New `FA20_Early_Logger.xml`: the stock SSM parameters and this ECU's 144 SSM trouble codes, plus 30 OBD
+  parameters. The Forester XT RomRaider file now tags its axes for live values (Overlay Log). Every address was
+  checked by running each ROM's own code in an emulator; not yet tried on a car.
 - **2022+ (RH850): sensor scalings.** The 2022+ RomRaider and EcuFlash definitions now have the sensor conversions
   the 2015-2021 ones have, read from this ECU's own code, in all 35 supported ROMs (Sensors / Sensor Scaling & Limits):
   - coolant, oil and both intake air temperature sensor curves (Sensor Voltage axis);

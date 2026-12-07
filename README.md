@@ -147,8 +147,9 @@ Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subud
 **SUBUDS** is a RomRaider logger protocol I added that reads values straight from the ECU's RAM over CAN, using
 diagnostic services the ECU allows without a security unlock. It works on a stock ROM with no reflash, so everything
 the logging patch adds can be logged without it. One logger file, `logger/DIT_Logger_SUBUDS.xml`, covers the 239 SH-ECU ROMs
-that also have a logging-patch spec (every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents) and all 35 RH850 ROMs,
-with one logger protocol per ECU: **SH725XX** for the 2.0, 1.6 and Ascent, **RH850** for the 2022+ WRX and 2023+ Ascent
+that also have a logging-patch spec (every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents), the 20 ROMs of the
+2013–2015 Forester XT and all 35 RH850 ROMs, with one logger protocol per ECU: **SH725XX** for the 2.0, 1.6, Ascent and
+2013–2015 Forester XT, **RH850** for the 2022+ WRX and 2023+ Ascent
 and Legacy / Outback XT. It needs a RomRaider build with these protocols:
 [my fork of RomRaider](https://github.com/Jengacat/RomRaider/tree/subuds-pr) has them, with Windows and Linux
 builds on the fork's [subuds-protocols-3 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-protocols-3).
@@ -161,7 +162,7 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 |---|---|
 | `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). `FA20_Early_RomRaider.xml`: the 2013–2015 Forester XT (SH7059 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
 | `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are made for FastECU; EcuFlash can only open a 3 MB copy of those ROMs. The 2013–2015 Forester XT files are `FA20_Early_*`, with their own base. |
-| `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocols (SH725XX and RH850). |
+| `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `FA20_Early_Logger.xml`: stock SSM and OBD parameters and trouble codes for the 2013–2015 Forester XT. `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec, the 20 2013–2015 Forester XT ROMs and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocols (SH725XX and RH850). |
 | `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 1.5 MB (2013–2015 Forester XT), 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
 | `tools/ef_view.py`, `tools/ef_view.ps1` | RH850 ROMs only (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): make the 3 MB copy of a ROM that EcuFlash can open, and merge the edited copy back with the checksum fixed. |
 | `tools/logpatch/` | The logging patch: `make_logpatch.py` (and `make_logpatch.ps1` for Windows) and a spec for each ROM it covers (239: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents). |
@@ -173,7 +174,8 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 Open your model for its ROM list. Model years and markets are as the ROMs were supplied to me. For the ROMs I took
 from Subaru's dealer software, model, year and market come from the package names; "(unconfirmed)" and "not
 confirmed" mark the ones I could not check. "Logging patch: yes" means the logging patch has a spec
-for that ROM; SUBUDS logging covers the same ROMs (the RH850 ROMs log through SUBUDS too, see their notes).
+for that ROM; SUBUDS logging covers the same ROMs (the RH850 and 2013–2015 Forester XT ROMs log through SUBUDS too,
+see their notes).
 
 ★ marks the newest calibration Subaru released for that car (the one a dealer update installs). Unstarred ROMs
 were later replaced by an update, or are builds that Subaru's update database doesn't cover (mostly JDM).
@@ -616,7 +618,9 @@ These cars have the FA20DIT engine but an older ECU: a Renesas SH7059 with 1.5 M
   EcuFlash, run `tools/checksum.py fix` (or `checksum.ps1`), then `verify`. The rule holds on every stock ROM I
   have, but I haven't confirmed it against the ECU's own check.
 - **Reading and writing** these ECUs isn't covered by this repository; use the tool you already use for them.
-- **Logging:** no logger file or logging patch for these ROMs yet.
+- **Logging:** SUBUDS (`DIT_Logger_SUBUDS.xml`, protocol SH725XX) gives the same values as on the 2015+ cars on a
+  stock ROM, with trouble codes and learned values; `FA20_Early_Logger.xml` has the stock SSM and OBD parameters. There
+  is no logging patch for these ROMs. Details: [logger README](logger/README.md#20132015-forester-xt).
 - **Stars:** the starred ROMs are the calibrations Subaru's dealer update installs for these ECUs. The two Japanese
   ROMs are unstarred because I can't confirm whether a newer one exists; AF56E01B was replaced by AF56E03B.
 - **Not tested on a car yet.** Keep a stock read and check every change before you flash.

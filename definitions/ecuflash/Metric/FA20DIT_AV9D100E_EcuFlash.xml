@@ -655,6 +655,13 @@
  <table name="Cranking Fuel Decay by Start Type (Stall Window, Special Start, Initial)" address="014d26">
   <table name="Coolant Temp" address="030bb4" />
  </table>
+ <table name="Cranking Fuel Decay (Unused Routine)" address="0146ac">
+  <table name="Coolant Temp" address="030b34" scaling="degrees C uint8" />
+ </table>
+ <table name="Cranking Fuel Decay (Unused Routine, Repeat Crank)" address="0146cc">
+  <table name="Coolant Temp" address="030b34" scaling="degrees C uint8" />
+  <description>Belongs to a third cranking-fuel routine whose results nothing reads, so editing it has no effect. Its axis is shared with the start-type decay tables.</description>
+ </table>
  <table name="Cranking Fuel Base (Unused Routine)" address="01470c">
   <table name="Coolant Temp" address="01bbe8" />
  </table>
@@ -1636,6 +1643,10 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Throttle Request" address="01c824" />
   <table name="Engine Speed" address="01c2a2" elements="24" />
  </table>
+ <table name="Throttle Required Area (Monitor)" address="03dd1e">
+  <table name="Multiplier" address="03dcee" />
+  <table name="Engine Speed" address="03e70c" elements="24" />
+ </table>
  <table name="Throttle Area from Opening" address="016458">
   <table name="Throttle Opening" address="016478" />
  </table>
@@ -1858,6 +1869,12 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  <table name="Manifold Model Falling-MAP Initial Duration (Neutral)" address="021cb2">
   <table name="Manifold Pressure" address="021cca" />
   <table name="Engine Speed" address="021cc2" />
+ </table>
+ <table name="Manifold Model Start Correction RPM Threshold" address="0216d2">
+  <table name="Coolant Temp at Start" address="030b34" scaling="degrees C uint8" />
+ </table>
+ <table name="Manifold Model Start Correction MAF Gain" address="0216c2">
+  <table name="Coolant Temp" address="030b34" scaling="degrees C uint8" />
  </table>
  <table name="Volumetric Efficiency (AVCS Not Ready)" address="0212cc">
   <table name="Manifold Pressure" address="020d2c" />
@@ -2503,14 +2520,26 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Engine Speed" address="01520a" />
   <description>As the EGR DAM term, with multiple injection.</description>
  </table>
- <table name="TGV Torque Threshold Exit (Drive Modes 1/4, Default/Sport Sharp)" address="0304fe">
+ <table name="TGV Torque Threshold Enter (Drive Modes 1/4, Default/Sport Sharp)" address="03055e">
+  <table name="Engine Speed" address="0304de" />
+ </table>
+ <table name="TGV Torque Threshold Exit (Drive Modes 1/4, Default/Sport Sharp)" address="03053e">
   <table name="Engine Speed" address="0304de" />
  </table>
  <table name="TGV Torque Threshold Enter (Drive Mode 2, Sport)" address="03059e">
   <table name="Engine Speed" address="0304de" />
  </table>
- <table name="TGV Torque Threshold Enter (Drive Mode 3, Intelligent)" address="03053e">
+ <table name="TGV Torque Threshold Exit (Drive Mode 2, Sport)" address="03057e">
   <table name="Engine Speed" address="0304de" />
+ </table>
+ <table name="TGV Torque Threshold Enter (Drive Mode 3, Intelligent)" address="03051e">
+  <table name="Engine Speed" address="0304de" />
+ </table>
+ <table name="TGV Torque Threshold Exit (Drive Mode 3, Intelligent)" address="0304fe">
+  <table name="Engine Speed" address="0304de" />
+ </table>
+ <table name="TGV IAT Threshold" address="0304ce">
+  <table name="Vehicle Speed" address="0304c6" />
  </table>
  <table name="TGV Coolant Minimum" address="0304be" />
  <table name="TGV Air Quantity Maximum (Enter)" address="0304c2" />
@@ -2533,12 +2562,6 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  </table>
  <table name="TGV Drive Duty (Closing)" address="03044a">
   <table name="TGV Position" address="030432" />
- </table>
- <table name="TGV Torque Threshold Enter (Start Modes)" address="03051e">
-  <table name="Engine Speed" address="0304de" />
-  <description>Requested-torque threshold for TGV closing in a start combustion mode.
-
-States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open.</description>
  </table>
  <table name="Cruise Pedal Equivalent (Other Drive Modes)" address="035b46">
   <table name="Engine Speed" address="035446" />
@@ -2564,10 +2587,22 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Engine Speed" address="035386" />
   <table name="Torque" address="035366" />
  </table>
- <table name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" address="036f62">
+ <table name="Cruise Maximum Speed" address="036f42">
   <table name="Code" address="036c82" />
  </table>
- <table name="Cruise Maximum Speed (km/h Meter, Meter Cruise Option, Alternate)" address="036fc2">
+ <table name="Cruise Minimum Speed" address="036fa2">
+  <table name="Code" address="036c82" />
+ </table>
+ <table name="Cruise Maximum Speed (Meter Cruise Option)" address="036f82">
+  <table name="Code" address="036c82" />
+ </table>
+ <table name="Cruise Minimum Speed (Meter Cruise Option)" address="036fe2">
+  <table name="Code" address="036c82" />
+ </table>
+ <table name="Cruise Maximum Speed (Meter Cruise Option, Alternate)" address="036f62">
+  <table name="Code" address="036c82" />
+ </table>
+ <table name="Cruise Minimum Speed (Meter Cruise Option, Alternate)" address="036fc2">
   <table name="Code" address="036c82" />
  </table>
  <table name="Cruise Cancel Speed" address="036de2">
@@ -2721,8 +2756,11 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
  </table>
  <table name="MAF Sensor Scaling" address="01f070" />
  <table name="MAF Sensor Voltage Floor" address="043112" />
+ <table name="Intake Air Temp Sensor Scaling" address="043538">
+  <table name="Sensor Voltage" address="0242bc" />
+ </table>
  <table name="Intake Air Temp Sensor 2 Scaling" address="043558">
-  <table name="Sensor Voltage" address="0242bc" elements="64" />
+  <table name="Sensor Voltage" address="0242bc" />
  </table>
  <table name="Coolant Temp Sensor Scaling" address="042a3a">
   <table name="Sensor Voltage" address="042a7a" />

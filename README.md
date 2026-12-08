@@ -507,7 +507,7 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 | not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000Z** | 1358 | 231 | yes |
 | not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9J000C** | 1358 | 231 | yes |
 | not confirmed | not confirmed | CVT | not confirmed | **LV9N000A** | 1206 | 222 | yes |
-| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 982 | 297 | yes |
+| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 995 | 297 | yes |
 
 </details>
 
@@ -524,27 +524,27 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 | Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB00A** | 1326 | 250 | yes |
 | Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB01A** | 1326 | 250 | yes |
 | Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB02A** ★ | 1326 | 250 | yes |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F101C** | 1326 | 250 | yes |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F101C** | 1334 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F200C** | 1326 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F300C** | 1326 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F600C** | 1326 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F601C** | 1326 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F602C** ★ | 1326 | 250 | yes |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H100D** | 1300 | 251 | yes |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H100D** | 1309 | 251 | yes |
 | Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H300D** | 1299 | 251 | yes |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H601D** | 1298 | 251 | yes |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H602D** ★ | 1298 | 251 | yes |
-| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J501F** | 1294 | 251 | yes |
-| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J502F** ★ | 1294 | 251 | yes |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H601D** | 1308 | 251 | yes |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H602D** ★ | 1308 | 251 | yes |
+| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J501F** | 1317 | 251 | yes |
+| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J502F** ★ | 1317 | 251 | yes |
 | Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D430B** | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D501B** | 1287 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D900B** | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D901B** | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D902B** ★ | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F301F** | 1295 | 250 | SUBUDS only (see notes) |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F600F** | 1296 | 250 | SUBUDS only (see notes) |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F601F** | 1296 | 250 | SUBUDS only (see notes) |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F602F** ★ | 1296 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F600F** | 1297 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F601F** | 1297 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F602F** ★ | 1297 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G500G** | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G501G** | 1296 | 250 | SUBUDS only (see notes) |
 | Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G502G** ★ | 1296 | 250 | SUBUDS only (see notes) |

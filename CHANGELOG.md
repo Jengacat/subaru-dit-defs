@@ -8,13 +8,15 @@
   2020–2022 Legacy / Outback XT and Outback Wilderness (LG7D900B/901B/902B, LG7F600F/601F/602F,
   LG7G500G/501G/502G, LG7G500H/501H/502H). These include the dealer-update calibrations that Subaru bulletin 09-117-24
   lists, and the 02 revisions, which are newer; ★ moved to those. The lists were ported from the closest supported
-  builds; a few dozen entries whose reading code changed are left out for now. The Ascents get the logging patch, and all 27 are
+  builds, and every entry of those builds is placed (a few dozen are read by code the port did not see; they were
+  placed by hand and checked against the reference builds' code). The Ascents get the logging patch, and all 27 are
   in `DIT_Logger_SUBUDS.xml` with Read Codes and Learning Table Values; the 2022 Ascent and Legacy XT have no cam
   rest positions there, like the 2021 Ascent. AV9D100E (a 2.0 build of unknown model and year) gets definitions with
-  its own trouble-code list, the logging patch and SUBUDS; its 982 tables were each placed from its own code (this
-  build has fewer tables than the 2015 WRX builds, so its list is shorter, and its knock thresholds are rpm-only
-  curves, listed as "Knock Threshold (…, by RPM)"). Checked in an emulator on each ROM's own code; not yet
-  tried on a car.
+  its own trouble-code list, the logging patch and SUBUDS; its 995 tables were each placed from its own code (this
+  build has fewer tables than the 2015 WRX builds, so its list is shorter). Where its tables work differently they
+  have their own names: knock thresholds by rpm only ("Knock Threshold (…, by RPM)"), and cruise maximum and
+  minimum speeds by meter code, with no separate km/h and mph tables. Checked in an emulator on each ROM's own code,
+  including the twelve update-file images, which carry no boot block of their own; not yet tried on a car.
 - **Fix: Ascent and Legacy XT RomRaider sections.** Six to ten 2.0 tables (catalyst heating coolant limits, boost
   feedback activation, overboost limit, the Intelligent-mode TGV torque thresholds, and on the Legacy XT a few more)
   came through from the 2.0 base at 2.0 addresses, which hold other data in these ROMs. They are gone; nothing the

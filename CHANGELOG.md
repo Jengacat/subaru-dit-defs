@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **New: 27 more Ascent and Legacy / Outback XT ROMs (FA24 Early), and AV9D100E.** Every Ascent and Legacy XT
+  calibration I hold now has definitions (RomRaider and EcuFlash): the 2019–2022 Ascent (LT8D510A, LT8D600A,
+  LT8DA00A, LT8DB00A/01A/02A, LT8F101C, LT8F600C/601C/602C, LT8H100D, LT8H601D/602D, LT8J501F/502F) and the
+  2020–2022 Legacy / Outback XT and Outback Wilderness (LG7D900B/901B/902B, LG7F600F/601F/602F,
+  LG7G500G/501G/502G, LG7G500H/501H/502H). These include the dealer-update calibrations that Subaru bulletin 09-117-24
+  lists, and the 02 revisions, which are newer; ★ moved to those. The lists were ported from the closest supported
+  builds; a few dozen entries whose reading code changed are left out for now. The Ascents get the logging patch, and all 27 are
+  in `DIT_Logger_SUBUDS.xml` with Read Codes and Learning Table Values; the 2022 Ascent and Legacy XT have no cam
+  rest positions there, like the 2021 Ascent. AV9D100E (a 2.0 build of unknown model and year) gets definitions with
+  its own trouble-code list, the logging patch and SUBUDS. Checked in an emulator on each ROM's own code; not yet
+  tried on a car.
+- **Fix: Ascent and Legacy XT RomRaider sections.** Six to ten 2.0 tables (catalyst heating coolant limits, boost
+  feedback activation, overboost limit, the Intelligent-mode TGV torque thresholds, and on the Legacy XT a few more)
+  came through from the 2.0 base at 2.0 addresses, which hold other data in these ROMs. They are gone; nothing the
+  Ascent / Legacy XT lists define changed.
+- **RomRaider definitions: table sizes from the base.** A ROM's section no longer repeats the size of a table its
+  base already gives; RomRaider reads the same tables and values as before.
 - **SUBUDS: 2020–2021 Legacy / Outback XT.** The four Legacy / Outback XT ROMs (LG7D430B, LG7D501B, LG7F300F,
   LG7F301F) are now in `DIT_Logger_SUBUDS.xml` (protocol SH725XX). This ECU has no SSM, but it answers the same SUBUDS
   requests as the Ascent, so it gets the Ascent's 75 parameters (stock values, knock, timing, boost and electric

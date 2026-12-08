@@ -11,7 +11,7 @@ build: one zip per tool, each split into a folder per ECU family, plus a Univers
     Universal                            the whole repository layout (READMEs, guide, CAN extras and the above)
   family folders:
     FA20DIT   2014-2021 WRX and WRX S4, 2015-2018 Forester XT / tS, 2015-2017 Legacy / Outback, Levorg 2.0, and the
-              2019-2021 Ascent and Legacy / Outback XT (FA24DIT on the SH72544R ECU: same ECU family and files)
+              2019-2022 Ascent and 2020-2022 Legacy / Outback XT (FA24DIT on the SH72544R ECU: same ECU family and files)
     FB16DIT   2014-2020 Levorg 1.6
     FA24DIT   2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)
     FA20_Early  2013-2015 Forester XT (1.5 MB SH7059 ECU)
@@ -34,7 +34,7 @@ CALID = re.compile(r'_(L[A-Za-z0-9]{7}|A[A-Za-z0-9]{7})_EcuFlash\.xml$')
 
 FAMILIES = [
     ('FA20DIT', '2014–2021 WRX and WRX S4, 2015–2018 Forester XT and tS, 2015–2017 Legacy and Outback, Levorg 2.0, '
-                'and the 2019–2021 Ascent and Legacy / Outback XT (SH72544R ECU; calibration IDs LT8…, LG7…)'),
+                'and the 2019–2022 Ascent and 2020–2022 Legacy / Outback XT (SH72544R ECU; calibration IDs LT8…, LG7…)'),
     ('FB16DIT', '2014–2020 Levorg 1.6'),
     ('FA24DIT', '2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)'),
     ('FA20_Early', '2013–2015 Forester XT (1.5 MB SH7059 ECU; calibration IDs AF5…, AF6A…, LF61…, LF6A…, LF7B…)'),
@@ -104,7 +104,7 @@ WHAT = {
 STEPS = {
     'EcuFlash': """
 Copy the whole folder for your ECU into one folder under your EcuFlash metadata folder: the base file(s) and your
-calibration ID's file must sit together (the 2019–2021 Ascent and Legacy / Outback XT files build on the FA20DIT
+calibration ID's file must sit together (the 2019–2022 Ascent and 2020–2022 Legacy / Outback XT files build on the FA20DIT
 base, which is in the same folder). On the RH850 (FA24DIT) EcuFlash itself only opens a 3 MB copy made with
 `ef_view.py`: see `WRX_2022plus.md`. The 2013–2015 Forester XT (FA20_Early) files use EcuFlash's built-in SH7059
 memory model.
@@ -114,7 +114,7 @@ Before every flash, fix and check the checksum with `checksum/checksum.py fix ed
 """,
     'RomRaider': """
 In RomRaider's Definition Manager, add the `*_RomRaider.xml` from your ECU's folder, and keep its `checksum` folder
-next to it (it holds the checksum plug-in RomRaider uses when it saves). The 2019–2021 Ascent and Legacy / Outback XT
+next to it (it holds the checksum plug-in RomRaider uses when it saves). The 2019–2022 Ascent and 2020–2022 Legacy / Outback XT
 ROMs are in the FA20DIT file.
 
 Before every flash, check the checksum with `checksum/checksum.py verify fixed.bin` (Windows: `checksum.ps1`).
@@ -123,7 +123,7 @@ Before every flash, check the checksum with `checksum/checksum.py verify fixed.b
 - `SUBUDS/DIT_Logger_SUBUDS.xml`: every SH and RH850 ECU, on a stock ROM, with trouble codes and learned values. It
   needs a RomRaider build with the SUBUDS protocol.
 - `FA20DIT/`, `FB16DIT/` and `FA20_Early/`: the stock SSM logger files for RomRaider 1.1.1 (the 1.6 uses the FA20DIT
-  file; `FA24_Early_Logger.xml` is the 2019–2021 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
+  file; `FA24_Early_Logger.xml` is the 2019–2022 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
 - FA24DIT (RH850): SUBUDS only.
 """,
 }
@@ -234,7 +234,7 @@ def cmd_build(version, out):
     total = sum(counts.values())
     notes = ['Beta: keep a stock read of your ECU and read the README\'s known issues first.', '',
              'Download the zip for the tool you use, or Universal for everything. Inside each, pick the folder for '
-             'your ECU: FA20DIT (2014–2021 2.0, and the 2019–2021 Ascent and Legacy / Outback XT), FB16DIT '
+             'your ECU: FA20DIT (2014–2021 2.0, and the 2019–2022 Ascent and 2020–2022 Legacy / Outback XT), FB16DIT '
              '(Levorg 1.6), FA24DIT (2022+ RH850) or FA20_Early (2013–2015 Forester XT). %d ROMs: find your calibration ID in the '
              '[ROM lists](https://github.com/%s#rom-lists) first; a ROM that isn\'t listed isn\'t supported.'
              % (total, REPO), '', '| Contents | Zip |', '|---|---|'] + rows + \

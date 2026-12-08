@@ -11,8 +11,8 @@ own logger protocol, RH850 ([below](#rh850-ecu-subuds)).
 |---|---|---|
 | Any model except the 2019–2022 Ascent and Legacy / Outback XT and the 2013–2015 Forester XT | stock or tuned, no logging patch | `FA20DIT_Logger.xml` |
 | Any model except the 2019–2022 Ascent and Legacy / Outback XT | with the [logging patch](../tools/logpatch/) | `FA20DIT_Logger_LogPatch.xml` |
-| Ascent (2019–2021) | stock or tuned, no logging patch | `FA24_Early_Logger.xml` |
-| Ascent (2019–2021) | with the logging patch | `FA24_Early_Logger_LogPatch.xml` |
+| Ascent (2019–2022) | stock or tuned, no logging patch | `FA24_Early_Logger.xml` |
+| Ascent (2019–2022) | with the logging patch | `FA24_Early_Logger_LogPatch.xml` |
 | Forester XT (2013–2015, FA20 Early) | stock or tuned (there is no logging patch for it) | `FA20_Early_Logger.xml` for SSM and OBD; for everything else, `DIT_Logger_SUBUDS.xml`, protocol **SH725XX** ([below](#logging-without-the-patch-subuds)) |
 | Legacy / Outback XT (2020–2022, FA24 Early) | any, **no patch needed** | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX** ([below](#logging-without-the-patch-subuds)); `FA24_Early_Logger.xml` for its OBD parameters. This ECU has no SSM services, so the SSM parameters and the logging patch don't apply |
 | A ROM marked "yes" in the [README's](../README.md#rom-lists) Logging patch column (256 SH-ECU ROMs: every 2.0 and 1.6 ROM and the twenty Ascents) | any, **no patch needed** | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX**, with a RomRaider build that has the SUBUDS protocols ([below](#logging-without-the-patch-subuds)) |

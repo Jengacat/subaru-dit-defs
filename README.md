@@ -507,7 +507,7 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 | not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000Z** | 1358 | 231 | yes |
 | not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9J000C** | 1358 | 231 | yes |
 | not confirmed | not confirmed | CVT | not confirmed | **LV9N000A** | 1206 | 222 | yes |
-| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 927 | 297 | yes |
+| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 982 | 297 | yes |
 
 </details>
 

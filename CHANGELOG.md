@@ -11,7 +11,9 @@
   builds; a few dozen entries whose reading code changed are left out for now. The Ascents get the logging patch, and all 27 are
   in `DIT_Logger_SUBUDS.xml` with Read Codes and Learning Table Values; the 2022 Ascent and Legacy XT have no cam
   rest positions there, like the 2021 Ascent. AV9D100E (a 2.0 build of unknown model and year) gets definitions with
-  its own trouble-code list, the logging patch and SUBUDS. Checked in an emulator on each ROM's own code; not yet
+  its own trouble-code list, the logging patch and SUBUDS; its 982 tables were each placed from its own code (this
+  build has fewer tables than the 2015 WRX builds, so its list is shorter, and its knock thresholds are rpm-only
+  curves, listed as "Knock Threshold (…, by RPM)"). Checked in an emulator on each ROM's own code; not yet
   tried on a car.
 - **Fix: Ascent and Legacy XT RomRaider sections.** Six to ten 2.0 tables (catalyst heating coolant limits, boost
   feedback activation, overboost limit, the Intelligent-mode TGV torque thresholds, and on the Legacy XT a few more)

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.4-beta (2026-12-08)
 
 - **New: 27 more Ascent and Legacy / Outback XT ROMs (FA24 Early), and AV9D100E.** Every Ascent and Legacy XT
   calibration I hold now has definitions (RomRaider and EcuFlash): the 2019–2022 Ascent (LT8D510A, LT8D600A,

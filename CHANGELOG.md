@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **SUBUDS: 2020–2021 Legacy / Outback XT.** The four Legacy / Outback XT ROMs (LG7D430B, LG7D501B, LG7F300F,
+  LG7F301F) are now in `DIT_Logger_SUBUDS.xml` (protocol SH725XX). This ECU has no SSM, but it answers the same SUBUDS
+  requests as the Ascent, so it gets the Ascent's 75 parameters (stock values, knock, timing, boost and electric
+  wastegate, torque, throttle model, cams, injector pulse), Read Codes, and Learning Table Values (fine learning knock
+  correction, A/F learning, DAM). Each address was matched to the Ascent's through the two builds' code and read back
+  through each ROM's own code in an emulator; not yet tried on a car.
+- **LV9H000D (2015 USA WRX, early build): logging patch and SUBUDS.** The last 2.0 ROM without a logging-patch spec
+  now has one (`tools/logpatch/specs/logpatch_LV9H000D.json`), and it is in `DIT_Logger_SUBUDS.xml` with Read Codes
+  and Learning Table Values. Every supported 2.0 and 1.6 ROM now has both.
 - **2013–2015 Forester XT: learned-value ranges.** This ECU fixes its knock and A/F learning ranges in its software
   rather than the ROM, so `DIT_Logger_SUBUDS.xml` now lists them for each Forester XT ROM. RomRaider builds with the
   newest SUBUDS changes label the Learning Table Values rows and columns with them (rpm and g/rev) instead of

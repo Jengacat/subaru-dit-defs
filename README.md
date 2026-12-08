@@ -110,7 +110,7 @@ all. The **logging patch** fixes that. See the [logger README](logger/README.md)
 The **Ascent** has its own logger files, `logger/FA24_Early_Logger*.xml`. Its SSM table has the same layout, so the stock
 parameters carry over, except wastegate duty: the Ascent drives an electric wastegate, and that slot shows a value
 nothing uses. Its DTC tab lists the Ascent's own codes at each position. The **Legacy / Outback XT (FA24 Early)** run
-the same ECU software, but the Legacy / Outback XT (2020–2021) ECU has no SSM services at all (its diagnostic service table has no SSM init or read, read from all four ROMs), so neither these files nor the logging patch apply there: log it with RomRaider's OBD protocol for now.
+the same ECU software, but the Legacy / Outback XT (2020–2021) ECU has no SSM services at all (its diagnostic service table has no SSM init or read, read from all four ROMs), so only the OBD parameters of these files and none of the logging patch apply there. It logs through SUBUDS instead (below), with the Ascent's parameters.
 
 ### The logging patch
 
@@ -124,7 +124,7 @@ and the checksum is fixed for you. Patch your own (stock or tuned) ROM with the 
 python3 tools/logpatch/make_logpatch.py tools/logpatch/specs/logpatch_LF75404S.json your_rom.bin your_rom_logpatch.bin
 ```
 
-Every supported 2.0 and 1.6 ROM has a spec except LV9H000D (2015 USA WRX, an early build), and so do all five 2019–2021 Ascent ROMs: 239 in all. The **Logging patch** column of the ROM lists says which ("yes"). SUBUDS (below), which needs no patch, covers the same 238 ROMs. The 2020–2021 Legacy / Outback XT has no SSM, so the patch doesn't apply there (see the Ascent's notes below). The tool refuses a ROM of another calibration ID, a ROM whose checksum is already bad, and any slot that is not
+Every supported 2.0 and 1.6 ROM has a spec, and so do all five 2019–2021 Ascent ROMs: 240 in all. The **Logging patch** column of the ROM lists says which ("yes"). SUBUDS (below), which needs no patch, covers the same 240 ROMs and the four 2020–2021 Legacy / Outback XT ROMs. The Legacy / Outback XT has no SSM, so the patch doesn't apply there (see the Ascent's notes below). The tool refuses a ROM of another calibration ID, a ROM whose checksum is already bad, and any slot that is not
 unused. Then log with `logger/FA20DIT_Logger_LogPatch.xml` (24 extra parameters). The patch uses the same slots on
 every ROM with a spec, so one logger file covers all of them. On a 2.0 or 1.6 ROM the patch also lets the DTC tab show
 every trouble code (231, against 157 on a stock ROM); a ROM patched before 2026-11-28 needs patching again for that.
@@ -132,7 +132,7 @@ every trouble code (231, against 157 on a stock ROM); a ROM patched before 2026-
 On the **Ascent**, log with `logger/FA24_Early_Logger_LogPatch.xml` instead. It has the same extra parameters except the WRX wastegate
 pair, and adds the electric wastegate: motor duty, position, position command, the feed-forward position,
 control mode and position sensor voltage, plus boost error and the boost target before its corrections.
-Target boost and boost pressure are the Ascent's own. The Legacy / Outback XT has no logging-patch spec yet.
+Target boost and boost pressure are the Ascent's own. The Legacy / Outback XT can't take the patch (no SSM); SUBUDS logs the same parameters on it.
 
 The SSM files above don't cover the **RH850 ECU** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): it has no SSM
 logging over CAN. It logs through SUBUDS instead (below), with the same `DIT_Logger_SUBUDS.xml` and the logger
@@ -145,10 +145,10 @@ Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subud
 
 **SUBUDS** is a RomRaider logger protocol I added that reads values straight from the ECU's RAM over CAN, using
 diagnostic services the ECU allows without a security unlock. It works on a stock ROM with no reflash, so everything
-the logging patch adds can be logged without it. One logger file, `logger/DIT_Logger_SUBUDS.xml`, covers the 239 SH-ECU ROMs
-that also have a logging-patch spec (every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents), the 20 ROMs of the
-2013–2015 Forester XT and all 35 RH850 ROMs, with one logger protocol per ECU: **SH725XX** for the 2.0, 1.6, Ascent and
-2013–2015 Forester XT, **RH850** for the 2022+ WRX and 2023+ Ascent
+the logging patch adds can be logged without it. One logger file, `logger/DIT_Logger_SUBUDS.xml`, covers the 240 SH-ECU ROMs
+that also have a logging-patch spec (every 2.0 and 1.6 ROM and the five Ascents), the four 2020–2021 Legacy / Outback XT
+ROMs, the 20 ROMs of the 2013–2015 Forester XT and all 35 RH850 ROMs, with one logger protocol per ECU: **SH725XX** for
+the 2.0, 1.6, Ascent, 2020–2021 Legacy / Outback XT and 2013–2015 Forester XT, **RH850** for the 2022+ WRX and 2023+ Ascent
 and Legacy / Outback XT. It needs a RomRaider build with these protocols:
 [my fork of RomRaider](https://github.com/Jengacat/RomRaider/tree/subuds-pr) has them, with Windows and Linux
 builds on the fork's [subuds-protocols-3 release](https://github.com/Jengacat/RomRaider/releases/tag/subuds-protocols-3).
@@ -164,7 +164,7 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 | `logger/` | `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6) and `FA20DIT_Logger_LogPatch.xml` (stock plus the logging-patch parameters). `FA20DIT_Logger_LogPatch_only.xml` holds only the new parameters, for merging into your own logger file. `FA24_Early_Logger*.xml`: the same three for the 2019–2021 Ascent (the Legacy / Outback XT has no SSM). `FA20_Early_Logger.xml`: stock SSM and OBD parameters and trouble codes for the 2013–2015 Forester XT. `DIT_Logger_SUBUDS.xml`: the same parameters without the patch, on the 239 SH-ECU ROMs with a patch spec, the 20 2013–2015 Forester XT ROMs and all 35 RH850 ROMs, for a RomRaider build with the SUBUDS protocols (SH725XX and RH850). |
 | `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 1.5 MB (2013–2015 Forester XT), 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
 | `tools/ef_view.py`, `tools/ef_view.ps1` | RH850 ROMs only (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): make the 3 MB copy of a ROM that EcuFlash can open, and merge the edited copy back with the checksum fixed. |
-| `tools/logpatch/` | The logging patch: `make_logpatch.py` (and `make_logpatch.ps1` for Windows) and a spec for each ROM it covers (239: every 2.0 and 1.6 ROM except LV9H000D, and the five Ascents). |
+| `tools/logpatch/` | The logging patch: `make_logpatch.py` (and `make_logpatch.ps1` for Windows) and a spec for each ROM it covers (240: every 2.0 and 1.6 ROM and the five Ascents). |
 | `docs/guide/` | [The tuning guide](docs/guide/README.md): workflows, how the logic works, appendices and a table reference. |
 | `extras/can/` | The CAN dictionary: every frame the ECU receives and sends, for 100 of the 2.0 and 1.6 ROMs (`FA20DIT_CAN_RAM.csv` lists them), with a DBC for CAN tools and each signal's RAM address per ROM. `FA24_Early_CAN.*`: a first pass for the Ascent, which uses different frame IDs. `FA24DIT_CAN.dbc`: the 2022+ WRX (read from the WRX; not checked on the RH850 Ascent and Legacy / Outback XT). |
 
@@ -173,8 +173,8 @@ It hasn't been run on a car yet. Once it has, the protocol will go to the RomRai
 Open your model for its ROM list. Model years and markets are as the ROMs were supplied to me. For the ROMs I took
 from Subaru's dealer software, model, year and market come from the package names; "(unconfirmed)" and "not
 confirmed" mark the ones I could not check. "Logging patch: yes" means the logging patch has a spec
-for that ROM; SUBUDS logging covers the same ROMs (the RH850 and 2013–2015 Forester XT ROMs log through SUBUDS too,
-see their notes).
+for that ROM; SUBUDS logging covers the same ROMs (the RH850, 2013–2015 Forester XT and 2020–2021 Legacy / Outback XT ROMs log
+through SUBUDS too, see their notes).
 
 ★ marks the newest calibration Subaru released for that car (the one a dealer update installs). Unstarred ROMs
 were later replaced by an update, or are builds that Subaru's update database doesn't cover (mostly JDM).
@@ -197,7 +197,7 @@ were later replaced by an update, or are builds that Subaru's update database do
 | WRX | 2015 | 6MT | USA | **LF75402S** | 1281 | 226 | yes |
 | WRX | 2015 | 6MT | USA | **LF75403S** | 1281 | 226 | yes |
 | WRX | 2015 | 6MT | USA | **LF75404S** ★ | 1281 | 226 | yes |
-| WRX | 2015 | 6MT | USA | **LV9H000D** | 1160 | 222 | not yet |
+| WRX | 2015 | 6MT | USA | **LV9H000D** | 1160 | 222 | yes |
 | WRX (early software) | 2015 | 6MT | not confirmed | **LV9N101F** | 1208 | 222 | yes |
 | WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302F** ★ | 1246 | 222 | yes |
 | WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302I** ★ | 1246 | 222 | yes |
@@ -520,10 +520,10 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F200C** | 1331 | 250 | yes |
 | Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F300C** ★ | 1331 | 250 | yes |
 | Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H300D** ★ | 1304 | 251 | yes |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D430B** | 1304 | 250 | no SSM (see notes) |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D501B** ★ | 1295 | 250 | no SSM (see notes) |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F301F** ★ | 1302 | 250 | no SSM (see notes) |
-| Legacy / Outback XT 2.4 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LG7F300F** | 1302 | 250 | no SSM (see notes) |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D430B** | 1304 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D501B** ★ | 1295 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F301F** ★ | 1302 | 250 | SUBUDS only (see notes) |
+| Legacy / Outback XT 2.4 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LG7F300F** | 1302 | 250 | SUBUDS only (see notes) |
 
 The Ascent and Legacy XT run a later build of the same ECU software, so most tables are the FA20DIT ones. Boost
 control is different: they have an electric wastegate, with its own Boost Control group (target, wastegate
@@ -531,7 +531,8 @@ position, feedback and actuator limits).
 
 **Logging.** The Ascent logs over SSM with `FA24_Early_Logger*.xml`, the logging patch and SUBUDS, like the 2.0. The
 Legacy / Outback XT ECU has no SSM services (its diagnostic service table has no SSM init or read; read in all four
-ROMs), so for now only RomRaider's OBD protocol logs it.
+ROMs), so it logs through SUBUDS (`DIT_Logger_SUBUDS.xml`, protocol SH725XX): the Ascent's 75 parameters, Read Codes
+and Learning Table Values, at each ROM's own addresses. RomRaider's OBD protocol logs the standard OBD-II parameters.
 
 **Use the FA24 Early files, not FA24DIT.** The above models have the FA24DIT engine,
 but their ECU's runs a later build of the FA20DIT software, so their definitions build on the FA20DIT ones. RomRaider

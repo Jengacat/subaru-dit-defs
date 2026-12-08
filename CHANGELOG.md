@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **2013–2015 Forester XT: learned-value ranges.** This ECU fixes its knock and A/F learning ranges in its software
+  rather than the ROM, so `DIT_Logger_SUBUDS.xml` now lists them for each Forester XT ROM. RomRaider builds with the
+  newest SUBUDS changes label the Learning Table Values rows and columns with them (rpm and g/rev) instead of
+  numbers; older builds ignore them.
+
 ## v0.9.3-beta (2026-12-07)
 
 - **New: 2013–2015 Forester XT (FA20 Early, SH7059 ECU).** First definitions for the older 1.5 MB ECU in the

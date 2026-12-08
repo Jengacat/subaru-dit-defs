@@ -150,8 +150,8 @@ These are in the subuds-protocols-3 test build (protocol SH725XX). Not tried on 
 
   Open your ROM in RomRaider's editor first and the rows and columns show its own rpm and load ranges (those settings
   are in the ROM, which the ECU only lets UDS read with security access); otherwise they're numbered. On the
-  2013–2015 Forester XT the ranges are fixed in the ECU software rather than set in the ROM, so they're always
-  numbered. Where each ROM keeps these values was checked by running each of the 259 ROMs' own code. The 2021 Ascent (LT8H300D) shows everything
+  2013–2015 Forester XT the ranges are fixed in the ECU software rather than set in the ROM, so this file lists them
+  and RomRaider builds with the newest SUBUDS changes show them without an open ROM (older builds number them). Where each ROM keeps these values was checked by running each of the 259 ROMs' own code. The 2021 Ascent (LT8H300D) shows everything
   but the cam positions.
 
 For the standard OBD-II parameters, use the regular files.

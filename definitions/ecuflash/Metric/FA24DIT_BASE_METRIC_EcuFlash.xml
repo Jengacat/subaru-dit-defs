@@ -109,14 +109,14 @@
  <scaling name="% fuel removed at 100 % purge rate uint16" units="% fuel removed at 100 % purge rate" toexpr="(x-32768)/655.36" frexpr="x*655.36+32768" format="%0.2f" min="-50" max="49.9985" inc="0.05" storagetype="uint16" endian="little" />
  <scaling name="g/s uint16" units="g/s" toexpr="x/300" frexpr="x*300" format="%0.1f" min="0" max="218.45" inc="0.5" storagetype="uint16" endian="little" />
  <scaling name="% fuel (trim deviation) uint8" units="% fuel (trim deviation)" toexpr="x/2.56" frexpr="x*2.56" format="%0.1f" min="0" max="99.6094" inc="0.4" storagetype="uint8" endian="little" />
- <scaling name="degrees int8" units="degrees" toexpr="x*0.5" frexpr="(x)/0.5" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="int8" endian="little" />
+ <scaling name="degrees uint8" units="degrees" toexpr="(x-32)/2" frexpr="x*2+32" format="%0.1f" min="-16" max="111.5" inc="0.5" storagetype="uint8" endian="little" />
  <scaling name="g/rev uint16" units="g/rev" toexpr="x*0.000060609375" frexpr="x*16499.0977056" format="%0.2f" min="0" max="3.97204" inc="0.05" storagetype="uint16" endian="little" />
  <scaling name="degrees per pass uint16" units="degrees per pass" toexpr="x*0.001953125" frexpr="(x)/0.001953125" format="%0.2f" min="0" max="127.998" inc="0.5" storagetype="uint16" endian="little" />
- <scaling name="degrees uint8" units="degrees" toexpr="(x-32)/2" frexpr="x*2+32" format="%0.1f" min="-16" max="111.5" inc="0.5" storagetype="uint8" endian="little" />
- <scaling name="g/rev uint16 #2" units="g/rev" toexpr="x*0.000060609375" frexpr="x*16499.0977056" format="%0.2f" min="0" max="3.97204" inc="0.05" storagetype="uint16" endian="little" />
  <scaling name="ms uint8" units="ms" toexpr="x*0.1041667" frexpr="x/0.1041667" format="%0.2f" min="0" max="26.5625" inc="0.1" storagetype="uint8" endian="little" />
+ <scaling name="degrees int8" units="degrees" toexpr="x*0.5" frexpr="(x)/0.5" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="int8" endian="little" />
  <scaling name="degrees uint8 #2" units="degrees" toexpr="(x-128)/2" frexpr="x*2+128" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="uint8" endian="little" />
  <scaling name="degrees int16" units="degrees" toexpr="x/10" frexpr="x*10" format="%0.1f" min="-3276.8" max="3276.7" inc="0.5" storagetype="int16" endian="little" />
+ <scaling name="g/rev uint16 #2" units="g/rev" toexpr="x*0.000060609375" frexpr="x*16499.0977056" format="%0.2f" min="0" max="3.97204" inc="0.05" storagetype="uint16" endian="little" />
  <scaling name="% uint16 #3" units="%" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="little" />
  <scaling name="degrees uint8 #3" units="degrees" toexpr="x*0.3515625" frexpr="x/0.3515625" format="%0.2f" min="0" max="89.6484" inc="0.35" storagetype="uint8" endian="little" />
  <scaling name="multiplier uint8 #6" units="multiplier" toexpr="x*0.0078125" frexpr="(x)/0.0078125" format="%0.2f" min="0" max="1.99219" inc="0.01" storagetype="uint8" endian="little" />
@@ -265,9 +265,6 @@
  <scaling name="degrees C (difference) uint16 #2" units="degrees C (difference)" toexpr="x*0.00244140625-40" frexpr="(x+40)/0.00244140625" format="%0.1f" min="-40" max="119.998" inc="0.5" storagetype="uint16" endian="little" />
  <scaling name="g/s uint16 #3" units="g/s" toexpr="x/300" frexpr="x*300" format="%0.1f" min="0" max="218.45" inc="1" storagetype="uint16" endian="little" />
  <scaling name="degrees C (difference) uint16 #3" units="degrees C (difference)" toexpr="x*0.00244140625" frexpr="(x)/0.00244140625" format="%0.1f" min="0" max="159.998" inc="0.5" storagetype="uint16" endian="little" />
- <scaling name="V int16" units="V" toexpr="x/1000" frexpr="x*1000" format="%0.2f" min="-32.768" max="32.767" inc="0.05" storagetype="int16" endian="little" />
- <scaling name="V uint16 #2" units="V" toexpr="x/1000" frexpr="x*1000" format="%0.2f" min="0" max="65.535" inc="0.1" storagetype="uint16" endian="little" />
- <scaling name="% duty uint16 #3" units="% duty" toexpr="x/655.35" frexpr="x*655.35" format="%0.1f" min="0" max="100" inc="1" storagetype="uint16" endian="little" />
  <scaling name="km/h uint16 #2" units="km/h" toexpr="x/128" frexpr="x*128" format="%0.1f" min="0" max="511.992" inc="1" storagetype="uint16" endian="little" />
  <scaling name="code uint8" units="code" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="1" storagetype="uint8" endian="little" />
  <scaling name="km/h int16" units="km/h" toexpr="x/128" frexpr="x*128" format="%0.1f" min="-256" max="255.992" inc="1" storagetype="int16" endian="little" />
@@ -277,10 +274,13 @@
  <scaling name="kPa (MAP - baro) uint16" units="kPa (MAP - baro)" toexpr="(x-12800)/128" frexpr="x*128+12800" format="%0.1f" min="-100" max="411.992" inc="0.5" storagetype="uint16" endian="little" />
  <scaling name="ms per km/h of speed drop uint16" units="ms per km/h of speed drop" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="10" storagetype="uint16" endian="little" />
  <scaling name="Nm uint16 #2" units="Nm" toexpr="(x-10000)/10" frexpr="x*10+10000" format="%0.1f" min="-1000" max="5553.5" inc="1" storagetype="uint16" endian="little" />
+ <scaling name="V int16" units="V" toexpr="x/1000" frexpr="x*1000" format="%0.2f" min="-32.768" max="32.767" inc="0.05" storagetype="int16" endian="little" />
+ <scaling name="V uint16 #2" units="V" toexpr="x/1000" frexpr="x*1000" format="%0.2f" min="0" max="65.535" inc="0.1" storagetype="uint16" endian="little" />
  <scaling name="s uint16 #6" units="s" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="10" storagetype="uint16" endian="little" />
  <scaling name="LIN battery sensor value uint16" units="LIN battery sensor value" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="little" />
  <scaling name="% uint16 #5" units="%" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="0.5" storagetype="uint16" endian="little" />
  <scaling name="Ah uint16" units="Ah" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="0.1" storagetype="uint16" endian="little" />
+ <scaling name="% duty uint16 #3" units="% duty" toexpr="x/655.35" frexpr="x*655.35" format="%0.1f" min="0" max="100" inc="1" storagetype="uint16" endian="little" />
  <scaling name="s uint32" units="s" toexpr="x*0.04" frexpr="x/0.04" format="%0.1f" min="0" max="1.71799e+08" inc="10" storagetype="uint32" endian="little" />
  <scaling name="charge (ECU units) uint32" units="charge (ECU units)" toexpr="x" frexpr="x" format="%0.0f" min="0" max="4.29497e+09" inc="1" storagetype="uint32" endian="little" />
  <scaling name="multiplier uint8 #11" units="multiplier" toexpr="x/51.2" frexpr="x*51.2" format="%0.2f" min="0" max="4.98047" inc="0.02" storagetype="uint8" endian="little" />
@@ -31419,12 +31419,12 @@
   <table name="Engine Speed" type="Y Axis" elements="24" scaling="RPM uint8 #2" />
   <description>Closed-loop fuelling target by engine speed and load (128 = stoichiometric).</description>
  </table>
- <table name="Closed Loop Target Equivalence Ratio A" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="2" scaling="ratio uint16">
+ <table name="Closed Loop Target Equivalence Ratio A" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="4" scaling="ratio uint16">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint8 #2" />
   <description>Closed-loop target equivalence ratio map A by engine speed and load.</description>
  </table>
- <table name="Closed Loop Target Equivalence Ratio B" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="2" scaling="ratio uint16">
+ <table name="Closed Loop Target Equivalence Ratio B" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="4" scaling="ratio uint16">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint8 #2" />
   <description>Closed-loop target equivalence ratio map B by engine speed and load.</description>
@@ -32239,12 +32239,12 @@
  <table name="Warm-Up Enrichment Rate Limit" category="01.05 Fueling - Cranking &amp; Start" type="1D" level="1" scaling="% enrichment per 20 ms uint16">
   <description>Largest change of the warm-up enrichment every 20 ms.</description>
  </table>
- <table name="Injection Timing (TGV Open)" category="01.06 Fueling - Injection Timing" type="3D" level="2" scaling="degrees BTDC uint16">
+ <table name="Injection Timing (TGV Open)" category="01.06 Fueling - Injection Timing" type="3D" level="3" scaling="degrees BTDC uint16">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16 #2" />
   <description>Direct-injection timing (start of injection) for the single-injection running mode, by engine speed and load, used while the accelerator is pressed. Degrees before compression TDC: larger = earlier. Values around 280-360 BTDC are on the intake stroke (360 = the TDC between exhaust and intake). The ECU blends the TGV-open and TGV-closed maps by TGV opening, then applies the matching Injection Timing Correction scaled by its weight. The units follow the FA24 injection-angle code (720 - raw/2), which this ECU's scheduler splits the same way; not yet confirmed on a car. Change in small steps and log knock and fuel trims: injection timing affects mixture preparation, smoke and plug fouling.</description>
  </table>
- <table name="Injection Timing (TGV Closed)" category="01.06 Fueling - Injection Timing" type="3D" level="2" scaling="degrees BTDC uint16">
+ <table name="Injection Timing (TGV Closed)" category="01.06 Fueling - Injection Timing" type="3D" level="3" scaling="degrees BTDC uint16">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16 #2" />
   <description>Direct-injection timing (start of injection) for the single-injection running mode, by engine speed and load, used while the accelerator is pressed. Degrees before compression TDC: larger = earlier. Values around 280-360 BTDC are on the intake stroke (360 = the TDC between exhaust and intake). The ECU blends the TGV-open and TGV-closed maps by TGV opening, then applies the matching Injection Timing Correction scaled by its weight. The units follow the FA24 injection-angle code (720 - raw/2), which this ECU's scheduler splits the same way; not yet confirmed on a car. Change in small steps and log knock and fuel trims: injection timing affects mixture preparation, smoke and plug fouling.</description>
@@ -32342,76 +32342,76 @@
   <table name="RPM Change" type="Y Axis" elements="8" scaling="RPM change per combustion event int16" />
   <description>How long the idle must be steady (pedal released, normal running) before the catalyst-heating readiness flag sets, by rpm change and rpm versus idle target. Its exact role after that is inferred.</description>
  </table>
- <table name="Start Sequence Bypass Flags" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="Switch b7 f04">
+ <table name="Start Sequence Bypass Flags" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="Switch b7 f04">
   <description>Start-sequence switches. Bit 7 (add 128) skips the whole cold-start combustion sequence and holds the combustion mode at Start Sequence Bypass Combustion Mode from key-on, including cranking. Not recommended: Catalyst Heating Coolant Maximum/Minimum are the cleaner way to drop the warm-up phases. On/off switch: select the value and press Increment ( ] ) to flip it.</description>
  </table>
- <table name="Start Sequence Bypass Combustion Mode" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="combustion mode uint8">
+ <table name="Start Sequence Bypass Combustion Mode" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="combustion mode uint8">
   <description>Combustion mode held while bit 7 of Start Sequence Bypass Flags is set.</description>
  </table>
- <table name="Start Sequence Coolant Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Start Sequence Coolant Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>The cold-start sequence (warm-up combustion modes) runs only when coolant is at or below this at the end of cranking; above it the engine goes straight to normal running.</description>
  </table>
- <table name="Start Sequence Coolant Minimum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Start Sequence Coolant Minimum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>The cold-start sequence runs only when coolant is at or above this; below it the engine goes straight to normal running.</description>
  </table>
- <table name="Start Sequence Minimum RPM" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="RPM uint8 #4">
+ <table name="Start Sequence Minimum RPM" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="RPM uint8 #4">
   <description>Engine speed the engine must reach after cranking for the cold-start sequence to start; otherwise it goes straight to normal running.</description>
  </table>
- <table name="Start Sequence Start Coolant Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint16 #2">
+ <table name="Start Sequence Start Coolant Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint16 #2">
   <description>The cold-start sequence runs only when the coolant temperature at start is at or below this; a warmer (hot restart) start goes straight to normal running. Lower it to skip the warm-up phases on more starts.</description>
  </table>
- <table name="Start Sequence Start Coolant Minimum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint16 #2">
+ <table name="Start Sequence Start Coolant Minimum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint16 #2">
   <description>The cold-start sequence runs only when the coolant temperature at start is at or above this.</description>
  </table>
- <table name="Start Sequence Cranking Time Limit" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="s uint16 #3">
+ <table name="Start Sequence Cranking Time Limit" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="s uint16 #3">
   <description>If cranking lasts this long, the cold-start sequence is abandoned and the engine goes to normal running mode.</description>
  </table>
- <table name="Start Sequence Delay" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="raw uint32">
+ <table name="Start Sequence Delay" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="raw uint32">
   <description>The cold-start sequence is not started until an internal time counter reaches this. Units not yet known.</description>
  </table>
- <table name="Start Sequence IAT Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Start Sequence IAT Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>The cold-start sequence runs only when intake air temperature is at or below this.</description>
  </table>
- <table name="Start Sequence IAT Minimum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Start Sequence IAT Minimum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>The cold-start sequence runs only when intake air temperature is at or above this.</description>
  </table>
- <table name="Start Phase Maximum Time" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="s uint16 #3">
+ <table name="Start Phase Maximum Time" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="s uint16 #3">
   <description>Longest time the first warm-up phase (combustion mode 1) may last before the ECU moves to catalyst-heating phase 2.</description>
  </table>
- <table name="Start Phase Torque Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="ft-lb uint16">
+ <table name="Start Phase Torque Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="ft-lb uint16">
   <description>The first warm-up phase ends (moves to catalyst-heating phase 2) when engine torque reaches this.</description>
  </table>
- <table name="Start Phase Pedal Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="% uint16 #2">
+ <table name="Start Phase Pedal Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="% uint16 #2">
   <description>The first warm-up phase ends when the accelerator reaches this.</description>
  </table>
- <table name="Start Phase Load Minimum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="g/rev uint8 #2">
+ <table name="Start Phase Load Minimum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="g/rev uint8 #2">
   <description>The first warm-up phase ends when load (whole %) is below this.</description>
  </table>
- <table name="Start Phase Load Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="g/rev uint8 #2">
+ <table name="Start Phase Load Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="g/rev uint8 #2">
   <description>The first warm-up phase ends when load (whole %) is above this.</description>
  </table>
- <table name="Catalyst Heating Coolant Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Catalyst Heating Coolant Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>Highest coolant temperature at which stratified catalyst heating (combustion mode 2) is allowed; outside the window the ECU goes to phase 2 (mode 3). Set below Catalyst Heating Coolant Minimum to never enter mode 2 (mode 2 is also blocked while Catalyst Heating Minimum RPM is above the rev limit).</description>
  </table>
- <table name="Catalyst Heating Coolant Minimum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="degrees C uint8 #2">
+ <table name="Catalyst Heating Coolant Minimum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="degrees C uint8 #2">
   <description>Lowest coolant temperature at which stratified catalyst heating (combustion mode 2) is allowed.</description>
  </table>
- <table name="Catalyst Heating Minimum RPM" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="RPM uint8 #4">
+ <table name="Catalyst Heating Minimum RPM" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="RPM uint8 #4">
   <description>Engine speed needed to enter and stay in stratified catalyst heating (combustion mode 2). Set above the rev limit, mode 2 is never entered and the start goes from mode 1 to catalyst-heating phase 2 (mode 3).</description>
  </table>
- <table name="Catalyst Heating Spark Torque Share Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="% torque from spark uint8">
+ <table name="Catalyst Heating Spark Torque Share Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="% torque from spark uint8">
   <description>Stratified catalyst heating (mode 2) is entered only while the requested spark torque share is at or below this, i.e. with a large retard requested.</description>
  </table>
- <table name="Catalyst Heating Vehicle Speed Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="km/h uint8">
+ <table name="Catalyst Heating Vehicle Speed Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="km/h uint8">
   <description>Stratified catalyst heating (mode 2) only while vehicle speed is at or below this.</description>
  </table>
- <table name="Catalyst Heating Torque Maximum" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="ft-lb uint16">
+ <table name="Catalyst Heating Torque Maximum" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="ft-lb uint16">
   <description>Stratified catalyst heating (mode 2) only while engine torque is below this; it ends once torque reaches it.</description>
  </table>
- <table name="Catalyst Heating Maximum Time" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="s uint16 #3">
+ <table name="Catalyst Heating Maximum Time" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="s uint16 #3">
   <description>Longest time stratified catalyst heating (mode 2) may last before phase 2.</description>
  </table>
- <table name="Catalyst Heating Accumulated Limit" category="01.07 Fueling - Catalyst Heating &amp; Start Sequence" type="1D" level="1" scaling="raw uint16">
+ <table name="Catalyst Heating Accumulated Limit" category="01.07 Fueling - Start Sequence &amp; Catalyst Heating" type="1D" level="1" scaling="raw uint16">
   <description>Mode 2 ends when an internal accumulated value reaches this.</description>
  </table>
  <table name="Decel Fuel Cut Resume RPM Adder (Coolant)" category="01.08 Fueling - Decel Fuel Cut" type="2D" level="3" scaling="RPM uint8 #3">
@@ -32491,82 +32491,75 @@
   <table name="Fuel Correction" type="Y Axis" elements="4" scaling="% fuel uint16" />
   <description>How fast a purge cut is released at idle (pedal released).</description>
  </table>
- <table name="Base Timing (Pedal Released)" category="02 Ignition Timing - Base Timing" type="3D" level="2" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16 #2" />
- </table>
- <table name="Base Timing Alternate 1" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
-  <description>Alternate base timing map 1; not selected in normal running.</description>
- </table>
- <table name="Base Timing Alternate 2" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
-  <description>Alternate base timing map 2; not selected in normal running.</description>
- </table>
- <table name="Base Timing Alternate 3" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
-  <description>Alternate base timing map 3; not selected in normal running.</description>
- </table>
- <table name="Base Timing Alternate 4" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
-  <description>Alternate base timing map 4; not selected in normal running.</description>
- </table>
- <table name="Base Timing Advance Rate (mode change)" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees per pass uint16">
-  <table name="Target Torque" type="X Axis" elements="30" scaling="ft-lb uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
-  <description>Limit on how fast base timing may advance per pass (the highest value means no limit).</description>
- </table>
- <table name="Base Timing Advance Rate" category="02 Ignition Timing - Base Timing" type="3D" level="1" scaling="degrees per pass uint16">
-  <table name="Target Torque" type="X Axis" elements="30" scaling="ft-lb uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
-  <description>Limit on how fast base timing may advance per pass (the highest value means no limit).</description>
- </table>
- <table name="Maximum Ignition Timing" category="02 Ignition Timing - Base Timing" type="1D" level="3" scaling="degrees int8">
-  <description>Upper limit on fired ignition timing.</description>
- </table>
  <table name="Primary Ignition (TGV Closed, AVCS Active)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees uint8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
  </table>
  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees uint8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
  </table>
  <table name="Primary Ignition (TGV Open, AVCS Active)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees uint8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
  </table>
  <table name="Primary Ignition (TGV Open, AVCS Inactive)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees uint8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
  </table>
  <table name="Base Timing (EGR Active, TGV Open)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees BTDC int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are open (part-throttle cruising). The ECU fires the lower of this map and Primary Ignition plus EGR advance, knock correction advance and fine learning, so raising cells adds timing only where this map is the lower one. The ECU blends the four base maps: TGV open against TGV closed by TGV opening, then the EGR-off pair against the EGR-active pair by the current EGR rate relative to its maximum (all EGR-active at full EGR). Edit matching cells in all four to change timing regardless of EGR and TGV state.</description>
  </table>
  <table name="Base Timing (EGR Active, TGV Closed)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees BTDC int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are closed. The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning (then feedback knock correction and retards apply), so raising cells adds timing only where this map is the lower one. One of four base maps selected by EGR and TGV state; that the switching module is EGR is inferred.</description>
  </table>
  <table name="Base Timing (EGR Off, TGV Open)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees BTDC int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Base (upper-limit) ignition timing map for pedal pressed, EGR off and TGVs open, which covers wide-open throttle and high rpm. The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning.</description>
  </table>
  <table name="Base Timing (EGR Off, TGV Closed)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="4" scaling="degrees BTDC int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is off (or only a few percent) and the TGVs are closed (typically cold or light-load running). The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning, so raising cells adds timing only where this map is the lower one.</description>
+ </table>
+ <table name="Base Timing Alternate 1" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees int8">
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
+  <description>Alternate base timing map 1; not selected in normal running.</description>
+ </table>
+ <table name="Base Timing Alternate 2" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees int8">
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
+  <description>Alternate base timing map 2; not selected in normal running.</description>
+ </table>
+ <table name="Base Timing Alternate 3" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees int8">
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
+  <description>Alternate base timing map 3; not selected in normal running.</description>
+ </table>
+ <table name="Base Timing Alternate 4" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees int8">
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
+  <description>Alternate base timing map 4; not selected in normal running.</description>
+ </table>
+ <table name="Base Timing Advance Rate (mode change)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees per pass uint16">
+  <table name="Target Torque" type="X Axis" elements="30" scaling="ft-lb uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
+  <description>Limit on how fast base timing may advance per pass (the highest value means no limit).</description>
+ </table>
+ <table name="Base Timing Advance Rate" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="3D" level="1" scaling="degrees per pass uint16">
+  <table name="Target Torque" type="X Axis" elements="30" scaling="ft-lb uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
+  <description>Limit on how fast base timing may advance per pass (the highest value means no limit).</description>
  </table>
  <table name="Minimum Ignition Timing (Coolant)" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="2D" level="2" scaling="degrees BTDC int8">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees C uint16" />
@@ -32580,6 +32573,9 @@
  <table name="Minimum Ignition Timing" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="1D" level="2" scaling="degrees BTDC int8">
   <description>Lowest timing the ECU will ever fire when Minimum Ignition Timing (Coolant) does not apply. Final timing is never allowed below this.</description>
  </table>
+ <table name="Maximum Ignition Timing" category="02.01 Ignition Timing - Base &amp; Primary Timing" type="1D" level="3" scaling="degrees int8">
+  <description>Upper limit on fired ignition timing.</description>
+ </table>
  <table name="Timing Request Enrichment Retard" category="02.02 Ignition Timing - Timing Compensations" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Speed" type="X Axis" elements="22" scaling="RPM uint16" />
   <table name="Engine Load" type="Y Axis" elements="20" scaling="g/rev uint8" />
@@ -32590,12 +32586,12 @@
   <description>Timing added to base timing on a cold engine, by coolant temperature, for the TGV-closed side, blended with the TGV Open table by how far the TGVs are open. Active above about 800 rpm. Keep consistent with Base Timing Coolant Compensation (TGV Open).</description>
  </table>
  <table name="Intake Temperature Timing Compensation Reference Temperature" category="02.02 Ignition Timing - Timing Compensations" type="3D" level="2" scaling="degrees C uint8 #2">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Intake temperature timing compensation: Reference Temperature by engine speed and load.</description>
  </table>
  <table name="Intake Temperature Timing Compensation Weight" category="02.02 Ignition Timing - Timing Compensations" type="3D" level="2" scaling="multiplier uint8 #5">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Intake temperature timing compensation: Weight by engine speed and load.</description>
  </table>
@@ -32614,22 +32610,22 @@
   <description>Percentage (by rpm and load) of Base Timing Coolant Compensation (TGV Open) actually applied. Lower values reduce the cold-engine timing correction in that area.</description>
  </table>
  <table name="Knock Correction Advance Max A (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>First part of the knock correction advance (timing added as DAM rises), by rpm and load, for TGVs closed; blended with the TGV Open table and scaled by KCA DAM Curve A. It is added to the Primary Ignition request, not to the Base Timing map: the ECU fires the lower of Base Timing and Primary + knock advance + fine learning, so raising it adds timing only where that sum is still below Base Timing.</description>
  </table>
  <table name="Knock Correction Advance Max A (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>First part of the knock correction advance (timing added as DAM rises), by rpm and load, for TGVs open; blended with the TGV Closed table and scaled by KCA DAM Curve A. It is added to the Primary Ignition request, not to the Base Timing map: the ECU fires the lower of Base Timing and Primary + knock advance + fine learning, so raising it adds timing only where that sum is still below Base Timing.</description>
  </table>
  <table name="Knock Correction Advance Max B (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>Second part of the knock correction advance, by rpm and load, for TGVs closed. Like part A it raises the Primary Ignition side of the timing limit and can never push fired timing above the Base Timing map.</description>
  </table>
  <table name="Knock Correction Advance Max B (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>Second part of the knock correction advance, by rpm and load, for TGVs open. The total available advance is Max A plus Max B; it raises the Primary Ignition side of the timing limit and can never push fired timing above the Base Timing map.</description>
  </table>
@@ -32709,16 +32705,16 @@
  <table name="FLKC Range Boundary RPM 3" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="RPM uint16">
   <description>One of the six rpm boundaries that split fine learning knock correction (FLKC) into rpm ranges. Keep them in increasing order.</description>
  </table>
- <table name="FLKC Range Boundary Load 1" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16 #2">
+ <table name="FLKC Range Boundary Load 1" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16">
   <description>One of the four load boundaries that split fine learning knock correction (FLKC) into load ranges; each learning cell covers one rpm range by one load range. Moving it changes which conditions share a learned correction. Keep them in increasing order.</description>
  </table>
- <table name="FLKC Range Boundary Load 2" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16 #2">
+ <table name="FLKC Range Boundary Load 2" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16">
   <description>One of the four load boundaries that split fine learning knock correction (FLKC) into load ranges; each learning cell covers one rpm range by one load range. Moving it changes which conditions share a learned correction. Keep them in increasing order.</description>
  </table>
- <table name="FLKC Range Boundary Load 3" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16 #2">
+ <table name="FLKC Range Boundary Load 3" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16">
   <description>One of the four load boundaries that split fine learning knock correction (FLKC) into load ranges; each learning cell covers one rpm range by one load range. Moving it changes which conditions share a learned correction. Keep them in increasing order.</description>
  </table>
- <table name="FLKC Range Boundary Load 4" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16 #2">
+ <table name="FLKC Range Boundary Load 4" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="g/rev uint16">
   <description>One of the four load boundaries that split fine learning knock correction (FLKC) into load ranges; each learning cell covers one rpm range by one load range. Moving it changes which conditions share a learned correction. Keep them in increasing order.</description>
  </table>
  <table name="Knock Event Fine Learning Correction Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #3">
@@ -33035,22 +33031,22 @@
   <description>Knock signal processing for cylinder 4, channel 8 (likely): fixed background step used on the window change opposite to the one that uses Knock Background Window Step.</description>
  </table>
  <table name="Primary Ignition (Second Set, TGV Closed, AVCS Active)" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="1" scaling="degrees uint8 #6">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Second primary ignition set (TGV Closed, AVCS Active), selected by a flag; not selected in normal running.</description>
  </table>
  <table name="Primary Ignition (Second Set, TGV Closed, AVCS Inactive)" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="1" scaling="degrees uint8 #6">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Second primary ignition set (TGV Closed, AVCS Inactive), selected by a flag; not selected in normal running.</description>
  </table>
  <table name="Primary Ignition (Second Set, TGV Open, AVCS Active)" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="1" scaling="degrees uint8 #6">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Second primary ignition set (TGV Open, AVCS Active), selected by a flag; not selected in normal running.</description>
  </table>
  <table name="Primary Ignition (Second Set, TGV Open, AVCS Inactive)" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="1" scaling="degrees uint8 #6">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Second primary ignition set (TGV Open, AVCS Inactive), selected by a flag; not selected in normal running.</description>
  </table>
@@ -33063,42 +33059,42 @@
   <description>Turns a torque or efficiency shortfall back into spark retard on base timing. Besides torque reduction, it is how the ECU pulls fired timing down to Primary Ignition (or the closed-pedal target) plus knock correction advance where that is below Base Timing, so it must stay the inverse of Ignition Efficiency vs Retard; don't edit one without the other. Not used in the rev/overboost-cut states. It holds the same data as Catalyst Heating Spark Retard (Phase 2): editing one edits the other.</description>
  </table>
  <table name="Timing Advance Term A (EGR Timing Advance) 1" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees uint8 #5">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Timing advance term 1 by engine speed and load in the EGR timing path.</description>
  </table>
  <table name="Timing Advance Term A (EGR Timing Advance) 2" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees uint8 #5">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Timing advance term 2 by engine speed and load in the EGR timing path.</description>
  </table>
  <table name="Timing Advance Term A (EGR Timing Advance) 3" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees uint8 #5">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Timing advance term 3 by engine speed and load in the EGR timing path.</description>
  </table>
  <table name="Timing Advance Term A (EGR Timing Advance) 4" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees uint8 #5">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16 #2" />
   <description>Timing advance term 4 by engine speed and load in the EGR timing path.</description>
  </table>
  <table name="Ignition Timing Per-Cylinder Trim 1" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16 #2" />
   <description>Per-cylinder ignition trim map 1 (the cylinder each map belongs to is not yet known).</description>
  </table>
  <table name="Ignition Timing Per-Cylinder Trim 2" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16 #2" />
   <description>Per-cylinder ignition trim map 2 (the cylinder each map belongs to is not yet known).</description>
  </table>
  <table name="Ignition Timing Per-Cylinder Trim 3" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16 #2" />
   <description>Per-cylinder ignition trim map 3 (the cylinder each map belongs to is not yet known).</description>
  </table>
  <table name="Ignition Timing Per-Cylinder Trim 4" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="3D" level="2" scaling="degrees int8">
-  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16" />
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16 #2" />
   <description>Per-cylinder ignition trim map 4 (the cylinder each map belongs to is not yet known).</description>
  </table>
@@ -33697,7 +33693,7 @@
   <description>Scales post-start timing retard B by Torque (255 = full).</description>
  </table>
  <table name="Post-Start Timing Retard Load Factor" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="2D" level="1" scaling="multiplier uint8 #5">
-  <table name="Engine Load" type="Y Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Load" type="Y Axis" elements="16" scaling="g/rev uint16 #2" />
   <description>Scales the post-start timing retard by engine load (255 = full).</description>
  </table>
  <table name="Surge Damping Phase Factor RPM Split" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="1D" level="2" scaling="RPM uint16 #2">
@@ -33783,6 +33779,10 @@
   <table name="Engine Speed" type="X Axis" elements="10" scaling="RPM uint16 #2" />
   <table name="Surge Damping Input" type="Y Axis" elements="8" scaling="% per 20 ms uint16 #2" />
   <description>Manual transmission, gear 6: timing correction (negative = retard) by the size of the throttle-flow change after a throttle step, scaled by the surge phase, coolant and mode factors. Appears to damp driveline surge (shuffle) by retarding while rpm swings up. This version also has an axis for Engine speed. The ECU reads this copy instead of Surge Damping Timing Curve (Gear 6) while the drive mode (SI-Drive) is 2, Sport (position inferred from the FA20 platform, as for the requested torque maps). Edit this copy to change Sport only, or both this copy and Surge Damping Timing Curve (Gear 6) to keep the modes alike.</description>
+ </table>
+ <table name="Base Timing (Pedal Released)" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="3D" level="2" scaling="degrees int8">
+  <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint16 #2" />
+  <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16 #2" />
  </table>
  <table name="Ignition Timing Cap (Pedal Released, TGV Open)" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="3D" level="2" scaling="degrees BTDC int8">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8" />
@@ -35840,17 +35840,17 @@
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Intake cam target by engine speed and load with the TGVs Open (crank degrees). Blended with the other TGV state by TGV opening.</description>
  </table>
- <table name="Intake Cam Target (TGV Open, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Intake Cam Target (TGV Open, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Intake cam target used at altitude with the TGVs Open, blended in by barometric pressure (Cam Target Barometric Blend).</description>
  </table>
- <table name="Intake Cam Target (TGV Open, High Pedal)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Intake Cam Target (TGV Open, High Pedal)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Intake cam target with the TGVs open while a high-pedal flag is set.</description>
  </table>
- <table name="Intake Cam Target (TGV Open, High Pedal, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Intake Cam Target (TGV Open, High Pedal, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Altitude version of Intake Cam Target (TGV Open, High Pedal).</description>
@@ -35860,7 +35860,7 @@
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Intake cam target by engine speed and load with the TGVs Closed (crank degrees). Blended with the other TGV state by TGV opening.</description>
  </table>
- <table name="Intake Cam Target (TGV Closed, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Intake Cam Target (TGV Closed, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16 #2" />
   <description>Intake cam target used at altitude with the TGVs Closed, blended in by barometric pressure (Cam Target Barometric Blend).</description>
@@ -35874,17 +35874,17 @@
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Exhaust cam target (degrees of retard from rest) by engine speed and load with the TGVs Open. The ECU blends the TGV-open and TGV-closed targets by TGV opening, adds the coolant offset, and blends each with its Altitude version by Cam Target Barometric Blend.</description>
  </table>
- <table name="Exhaust Cam Target (TGV Open, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Exhaust Cam Target (TGV Open, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Exhaust cam target, TGVs open, Altitude version: High Pedal replaces the normal TGV-open target while the high-pedal flag is set; Altitude versions are blended in by Cam Target Barometric Blend.</description>
  </table>
- <table name="Exhaust Cam Target (TGV Open, High Pedal)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Exhaust Cam Target (TGV Open, High Pedal)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Exhaust cam target, TGVs open, High Pedal version: High Pedal replaces the normal TGV-open target while the high-pedal flag is set; Altitude versions are blended in by Cam Target Barometric Blend.</description>
  </table>
- <table name="Exhaust Cam Target (TGV Open, High Pedal, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Exhaust Cam Target (TGV Open, High Pedal, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Exhaust cam target, TGVs open, High Pedal, Altitude version: High Pedal replaces the normal TGV-open target while the high-pedal flag is set; Altitude versions are blended in by Cam Target Barometric Blend.</description>
@@ -35894,7 +35894,7 @@
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Exhaust cam target (degrees of retard from rest) by engine speed and load with the TGVs Closed. The ECU blends the TGV-open and TGV-closed targets by TGV opening, adds the coolant offset, and blends each with its Altitude version by Cam Target Barometric Blend.</description>
  </table>
- <table name="Exhaust Cam Target (TGV Closed, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="degrees int16 #3">
+ <table name="Exhaust Cam Target (TGV Closed, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="degrees int16 #3">
   <table name="Engine Load" type="X Axis" elements="30" scaling="g/rev uint8 #2" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16 #2" />
   <description>Altitude version of Exhaust Cam Target (TGV Closed), blended in by Cam Target Barometric Blend.</description>
@@ -36689,26 +36689,6 @@
  <table name="TGV Hold Combustion Mode" category="08.02 EGR &amp; TGV - TGV" type="1D" level="1" scaling="combustion mode uint8">
   <description>Combustion mode in which TGV closing is held off (0 = cranking).</description>
  </table>
- <table name="Charging Feedback Proportional" category="09 Vehicle Functions - Radiator Fan, Charging &amp; A/C" type="2D" level="1" scaling="V int16">
-  <table name="Charging Voltage Error" type="Y Axis" elements="17" scaling="V int16" />
-  <description>Charging voltage feedback proportional term by voltage error.</description>
- </table>
- <table name="Alternator Command from Target Voltage" category="09 Vehicle Functions - Radiator Fan, Charging &amp; A/C" type="2D" level="1" scaling="% duty (alternator inferred) uint16">
-  <table name="Target Voltage" type="Y Axis" elements="16" scaling="V uint16 #2" />
-  <description>Alternator command by target charging voltage.</description>
- </table>
- <table name="Radiator Fan Duty (Coolant, CAN Value Low)" category="09 Vehicle Functions - Radiator Fan, Charging &amp; A/C" type="2D" level="2" scaling="% duty uint16 #3">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
-  <description>Radiator fan duty by coolant, used while a CAN-received value is low (below its latch threshold) and no override flag is set. Above the threshold Radiator Fan Duty (Coolant) is used instead.</description>
- </table>
- <table name="Radiator Fan Duty (Coolant, CAN Value Low, Alternate)" category="09 Vehicle Functions - Radiator Fan, Charging &amp; A/C" type="2D" level="1" scaling="% duty uint16 #3">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
-  <description>Used instead of Radiator Fan Duty (Coolant, CAN Value Low) when a second, unidentified flag is set.</description>
- </table>
- <table name="Radiator Fan Duty (Coolant, Alternate Flag)" category="09 Vehicle Functions - Radiator Fan, Charging &amp; A/C" type="2D" level="1" scaling="raw uint16">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
-  <description>Radiator fan duty by coolant that replaces the other coolant duty tables while an unidentified flag is set.</description>
- </table>
  <table name="Cruise Cancel Speed" category="09.01 Vehicle Functions - Cruise Control" type="2D" level="2" scaling="km/h uint16 #2">
   <table name="Market Code" type="Y Axis" elements="16" scaling="code uint8" />
   <description>Speed below which cruise control cancels (and the set speed is cleared), by meter (market) code.</description>
@@ -36824,6 +36804,14 @@
   <table name="Torque" type="Y Axis" elements="16" scaling="Nm uint16 #2" />
   <description>Correction, by the gap between the stability control (VDC) torque request and actual engine torque, that sets how tightly the ECU limits target torque during a VDC torque reduction (VDC meaning inferred).</description>
  </table>
+ <table name="Charging Feedback Proportional" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="V int16">
+  <table name="Charging Voltage Error" type="Y Axis" elements="17" scaling="V int16" />
+  <description>Charging voltage feedback proportional term by voltage error.</description>
+ </table>
+ <table name="Alternator Command from Target Voltage" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty (alternator inferred) uint16">
+  <table name="Target Voltage" type="Y Axis" elements="16" scaling="V uint16 #2" />
+  <description>Alternator command by target charging voltage.</description>
+ </table>
  <table name="Charge Control Delay After Start (SOC, Battery Sensor)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="3D" level="1" scaling="s uint16 #6">
   <table name="LIN Battery Sensor Value" type="X Axis" elements="3" scaling="LIN battery sensor value uint16" />
   <table name="Battery State of Charge" type="Y Axis" elements="3" scaling="% uint16 #5" />
@@ -36840,6 +36828,18 @@
  <table name="Radiator Fan Duty (Coolant)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
   <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16" />
   <description>Radiator fan duty by coolant used while a CAN-received value is high (above its latch threshold), and as the fallback; below the threshold the CAN Value Low tables are used.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, CAN Value Low)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
+  <description>Radiator fan duty by coolant, used while a CAN-received value is low (below its latch threshold) and no override flag is set. Above the threshold Radiator Fan Duty (Coolant) is used instead.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, CAN Value Low, Alternate)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
+  <description>Used instead of Radiator Fan Duty (Coolant, CAN Value Low) when a second, unidentified flag is set.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, Alternate Flag)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="raw uint16">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees C uint16 #2" />
+  <description>Radiator fan duty by coolant that replaces the other coolant duty tables while an unidentified flag is set.</description>
  </table>
  <table name="Battery Charged SOC Threshold" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="1D" level="3" scaling="% uint16 #5">
   <description>Above this state of charge, early in each charge cycle, the ECU decides the battery is charged and switches to the Battery Charged target voltage. Raising it makes the charge cut happen less often.</description>

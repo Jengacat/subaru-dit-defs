@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Fix: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT folders.** v0.9.5-beta renamed three folders, but these
+  definitions kept the old names for part of their tables, so each of those folders appeared twice. Start Sequence &
+  Catalyst Heating, Base & Primary Timing and Charging & Radiator Fan are now single folders here too, and Base Timing
+  (Pedal Released) sits under Idle & Closed-Pedal Timing like the other pedal-released timing tables.
+- **2022+ WRX, 2023+ Ascent and Legacy / Outback XT: levels match the other definitions.** Every intake and exhaust
+  cam target (high-pedal and altitude versions included) and Closed Loop Target Equivalence Ratio A / B are now at the
+  beginner level; Injection Timing (TGV Open / Closed) is at the intermediate level.
+
 ## v0.9.5-beta (2026-12-09)
 
 - **Primary Ignition maps moved to Ignition Timing → Base & Primary Timing, at the beginner level.** The four Primary Ignition

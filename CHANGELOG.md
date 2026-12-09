@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.5-beta (2026-12-09)
 
 - **Primary Ignition maps moved to Ignition Timing → Base & Primary Timing, at the beginner level.** The four Primary Ignition
   tables (TGV open / closed, AVCS active / inactive) were under Torque & Throttle → Torque Model and only visible at

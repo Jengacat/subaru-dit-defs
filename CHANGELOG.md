@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.9.6.1-beta (2026-12-09)
+## v0.9.5.1-beta (2026-12-09)
 
 - **Fix: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT folders.** v0.9.5-beta renamed three folders, but these
   definitions kept the old names for part of their tables, so each of those folders appeared twice. Start Sequence &

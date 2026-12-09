@@ -33,9 +33,9 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | Table | Level | What it does |
 | --- | --- | --- |
 | **Closed Loop Target (TGVs Open, EGR Off)** | Beginner | Closed-loop lambda target with the TGVs open and little or no EGR. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
-| **Closed Loop Target (TGVs Closed, EGR Active)** | Intermediate | Closed-loop lambda target with the TGVs closed and EGR flowing. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
-| **Closed Loop Target (TGVs Closed, EGR Off)** | Intermediate | Closed-loop lambda target with the TGVs closed and EGR closed or nearly closed. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
-| **Closed Loop Target (TGVs Open, EGR Active)** | Intermediate | Closed-loop lambda target with the TGVs open and EGR flowing. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
+| **Closed Loop Target (TGVs Closed, EGR Active)** | Beginner | Closed-loop lambda target with the TGVs closed and EGR flowing. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
+| **Closed Loop Target (TGVs Closed, EGR Off)** | Beginner | Closed-loop lambda target with the TGVs closed and EGR closed or nearly closed. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
+| **Closed Loop Target (TGVs Open, EGR Active)** | Beginner | Closed-loop lambda target with the TGVs open and EGR flowing. Picked by TGV state and estimated EGR flow, then limited by the Closed Loop Target Lean Limit tables. Targets richer than lambda 0.80 drop the ECU into open loop (Closed Loop Minimum Target). |
 
 ## Fueling / Transient Fueling
 
@@ -54,6 +54,13 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | Table | Level | What it does |
 | --- | --- | --- |
 | **Cranking Fuel (First Attempt)** | Intermediate | Main cranking fuel pulse by coolant, for a normal first cranking attempt. Raise for more fuel while cranking. Raw units: change it proportionally. |
+
+## Fueling / Injection Timing
+
+| Table | Level | What it does |
+| --- | --- | --- |
+| **Injection Timing (Single Injection)** | Intermediate | Main injection angle in normal running (degrees BTDC of compression TDC, larger = earlier), by rpm and load, with one injection per cycle. Replaced by Injection Timing (High Pedal) at high pedal. |
+| **Injection Timing (High Pedal)** | Intermediate | Injection angle used instead of Injection Timing (Single Injection) and its additive while the pedal is at 90 % or more (released below 85 %). |
 
 ## Fueling / Decel Fuel Cut
 
@@ -76,7 +83,7 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Decel Fuel Cut Staging Time (Gear 6, A/C On)** | Intermediate | Decel fuel cut staging for gear 6 (and above) with the A/C engaged (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
 | **Decel Fuel Cut Staging Time (Neutral)** | Intermediate | Decel fuel cut staging used with the neutral switch on, by vehicle speed: all cylinders are cut at once after this time, instead of the gear tables. |
 
-## Ignition Timing / Base Timing
+## Ignition Timing / Base & Primary Timing
 
 | Table | Level | What it does |
 | --- | --- | --- |
@@ -84,6 +91,10 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Base Timing (EGR Off, TGV Closed)** | Beginner | Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is off (or only a few percent) and the TGVs are closed (typically cold or light-load running). The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning, so raising cells adds timing only where this map is the lower one. |
 | **Base Timing (EGR Active, TGV Open)** | Beginner | Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are open (part-throttle cruising). The ECU fires the lower of this map and Primary Ignition plus EGR advance, knock correction advance and fine learning, so raising cells adds timing only where this map is the lower one. One of four base maps selected by EGR and TGV state. |
 | **Base Timing (EGR Active, TGV Closed)** | Beginner | Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are closed. The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning (then feedback knock correction and retards apply), so raising cells adds timing only where this map is the lower one. One of four base maps selected by EGR and TGV state; that the switching module is EGR is inferred. |
+| **Primary Ignition (TGV Open, AVCS Active)** | Beginner | Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map. |
+| **Primary Ignition (TGV Closed, AVCS Active)** | Beginner | Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map. |
+| **Primary Ignition (TGV Open, AVCS Inactive)** | Beginner | Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map. |
+| **Primary Ignition (TGV Closed, AVCS Inactive)** | Beginner | Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map. |
 
 ## Ignition Timing / Timing Compensations
 
@@ -96,6 +107,7 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Base Timing Coolant Compensation (TGV Open)** | Intermediate | Timing added to base timing on a cold engine, by coolant temperature, for the TGV-open side; scaled by Base Timing Coolant Compensation Weight (TGV Open) and blended with the TGV Closed table by how far the TGVs are open. Active above about 800 rpm. |
 | **Base Timing Coolant Compensation (TGV Closed)** | Intermediate | Timing added to base timing on a cold engine, by coolant temperature, for the TGV-closed side, blended with the TGV Open table by how far the TGVs are open. Active above about 800 rpm. Keep consistent with Base Timing Coolant Compensation (TGV Open). |
 | **Base Timing Coolant Compensation Weight (TGV Open)** | Intermediate | Percentage (by rpm and load) of Base Timing Coolant Compensation (TGV Open) actually applied. Lower values reduce the cold-engine timing correction in that area. |
+| **Base Timing Coolant Compensation Weight (TGV Closed)** | Intermediate | Share of the TGV-closed coolant timing compensation that applies, by engine speed and load. |
 
 ## Ignition Timing / Knock Control
 
@@ -107,37 +119,51 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Knock Correction Advance Max B (TGV Closed)** | Beginner | Second part of the knock correction advance, by rpm and load, for TGVs closed. Like part A it raises the Primary Ignition side of the timing limit and can never push fired timing above the Base Timing map. |
 | **KCA DAM Curve A** | Intermediate | How much of Knock Correction Advance Max A is applied at each DAM value (0 = none, 1.0 = all). The resulting advance raises the Primary Ignition side of the timing limit, so it reaches the spark only where Primary + advance is below Base Timing. |
 | **KCA DAM Curve B** | Intermediate | How much of Knock Correction Advance Max B is applied at each DAM value. Like part A it acts on the Primary Ignition side of the timing limit, never above Base Timing; keep the axis increasing. |
+| **DAM Initial Value** | Intermediate | The DAM the ECU starts from after a reset of the learned values (battery disconnect or a scan-tool reset). |
+| **DAM Step Gain (FLKC Cell)** | Intermediate | How strongly each fine-knock-learning step moves DAM, per FLKC learning cell (index = 5 x rpm range + load range, 0-34; index 0 is the lowest rpm and load cell). Larger values make DAM move faster when the ECU learns knock in that cell; 0 means that cell never moves DAM. Purpose is inferred. |
 | **FBKC Maximum Retard** | Intermediate | Largest amount of timing feedback knock correction can pull. The live knock retard never goes below minus this value, and it applies to all cylinders at once. Raising it allows more protective retard. |
-| **FBKC Retard Step (Knock, State 0x0E)** | Intermediate | Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the main knock case. Applied once per combustion event, to all cylinders (there is no per-cylinder knock retard). |
-| **FBKC Retard Step (Knock, State 7)** | Intermediate | Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the second main-knock case (an extra internal condition is set). Applied once per combustion event. |
-| **FBKC Recovery Step** | Intermediate | Timing given back by feedback knock correction per combustion event in the non-knock states other than normal knock-free running: when rpm is outside the FBKC window (for example below FBKC Window RPM Minimum), in the closed-pedal / low-load state, and in a few other special states. Inside the window, after knock stops the correction is held for 100 knock-free events and then recovered by FBKC Recovery Step (State 0x0F), not by this value. |
-| **FBKC Recovery Step (State 0x0F)** | Intermediate | Timing given back by feedback knock correction per combustion event after a long knock-free stretch (about 100 events since the last knock). Larger values recover faster. |
+| **FBKC Retard Step (Knock)** | Intermediate | Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the main knock case. Applied once per combustion event, to all cylinders (there is no per-cylinder knock retard). |
+| **FBKC Retard Step (Knock, Alternate)** | Intermediate | Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the second main-knock case (an extra internal condition is set). Applied once per combustion event. |
+| **FBKC Recovery Step** | Intermediate | Timing given back by feedback knock correction per combustion event in the non-knock states other than normal knock-free running: when rpm is outside the FBKC window (for example below FBKC Window RPM Minimum), in the closed-pedal / low-load state, and in a few other special states. Inside the window, after knock stops the correction is held for 100 knock-free events and then recovered by FBKC Recovery Step (Knock-Free), not by this value. |
+| **FBKC Recovery Step (Knock-Free)** | Intermediate | Timing given back by feedback knock correction per combustion event after a long knock-free stretch (about 100 events since the last knock). Larger values recover faster. |
 | **FBKC Window RPM Maximum** | Intermediate | Upper rpm limit for feedback knock correction. Above it the current knock retard is held: no new retard and no recovery. Raise this if you raise the rev limit. |
 | **FBKC Window RPM Minimum** | Intermediate | Lower rpm limit for feedback knock correction: below it no new knock retard is taken, and any existing knock retard is given back by FBKC Recovery Step each combustion event. |
-| **DAM Step Gain (FLKC Cell)** | Intermediate | How strongly each fine-knock-learning step moves DAM, per FLKC learning cell (index = 5 x rpm range + load range, 0-34; index 0 is the lowest rpm and load cell). Larger values make DAM move faster when the ECU learns knock in that cell; 0 means that cell never moves DAM. Purpose is inferred. |
 
 ## Boost Control / Boost Targets
 
 | Table | Level | What it does |
 | --- | --- | --- |
 | **Target Boost** | Beginner | Boost target in absolute pressure, by rpm and the ECU's target torque (the driver's request after the torque limits). Corrected for barometric pressure and intake temperature, then the wastegate control chases it. Raise with Boost Limit. |
+| **Target Boost (Electronic Wastegate)** | Beginner | *Only in some ROMs.* Boost target by engine speed and target torque. This is the main boost target table. |
 | **Boost Limit** | Beginner | Boost ceiling by rpm that the torque/throttle model uses as its full-load manifold pressure: the model's target MAP is (torque request / full-load reference torque) x this, and it also scales the throttle-area input. It is not an overboost cut (see Overboost Limit). Raise it together with Target Boost so the model's full-load pressure matches the boost you run. |
+| **Overboost Limit** | Beginner | Overboost limit by rpm, compensated for baro and intake temperature like the boost target. Boost 26.7 kPa over it for 2 s sets the overboost flag, and 33 kPa over it starts the overboost cut (throttle cap, then a full fuel cut once the flag is set). Raise it when raising boost targets. Note: the boost-control pressure reading stops at about 269 kPa absolute, so an Overboost Limit above about 236 kPa absolute (269 minus the 33 kPa cut margin) can never trigger the overboost cut. |
+| **Overboost Margin** | Intermediate | How far above Overboost Limit boost must be before overboost time is counted toward the overboost flag, which makes the overboost cut a full fuel cut. |
+| **Overboost Delay** | Intermediate | How long boost must stay above Overboost Limit plus Overboost Margin before the overboost flag sets and the overboost cut becomes a full fuel cut. |
+| **Target Boost IAT Multiplier** | Beginner | *Only in some ROMs.* Multiplies the boost target by intake air temperature (1.00 = no change). |
+| **Target Boost Baro Multiplier** | Beginner | *Only in some ROMs.* Multiplies the boost target by engine speed and barometric pressure (1.00 = no change). |
+| **Target Boost IAT Compensation** | Beginner | Multiplier on Target Boost and Boost Limit by intake air temperature (1.0 = no change). |
+| **Target Boost Baro Compensation** | Beginner | Multiplier on Target Boost (and Boost Limit) by rpm and barometric pressure (1.0 = no change). |
+| **Target Boost Cap (Electronic Wastegate)** | Intermediate | *Only in some ROMs.* Upper limit on the final boost target. The highest value means no cap. |
 
 ## Boost Control / Wastegate Duty
 
 | Table | Level | What it does |
 | --- | --- | --- |
 | **Wastegate Duty Initial** | Beginner | Base (feed-forward) wastegate duty by rpm and target torque, before boost feedback is added. Higher duty = more boost. It is scaled by the wastegate duty baro and IAT compensations and the total is capped by Wastegate Duty Maximum. Faults force 0 % duty. |
+| **Wastegate Position Feed-Forward** | Beginner | *Only in some ROMs.* Base wastegate position by engine speed and boost target, before feedback. 0% is closed on its seat; larger is more open. |
 | **Wastegate Duty Maximum** | Beginner | Ceiling on wastegate duty (Initial plus feedback) by rpm and target torque, scaled by the same baro and IAT compensations. Also stops the boost integral from growing once duty reaches it. Raise it if feedback runs out of authority. |
+| **Wastegate Position IAT Compensation** | Intermediate | *Only in some ROMs.* Scales the feed-forward opening by engine speed and intake air temperature (1.00 = no change). |
+| **Wastegate Duty IAT Compensation** | Intermediate | Multiplier on Wastegate Duty Initial and Maximum by intake air temperature (1.0 = no change). |
+| **Wastegate Duty Baro Compensation** | Intermediate | Multiplier on Wastegate Duty Initial and Maximum by rpm and barometric pressure (1.0 = no change). Edit together with Wastegate Duty IAT Compensation, which it is combined with. |
+| **Wastegate Position Baro Compensation** | Intermediate | *Only in some ROMs.* Scales the feed-forward opening by engine speed and barometric pressure (1.00 = no change). |
+| **Wastegate Open Below RPM** | Intermediate | *Only in some ROMs.* Below this engine speed (by coolant temperature) the wastegate is held open. |
 
 ## Boost Control / Boost Feedback & Compensations
 
 | Table | Level | What it does |
 | --- | --- | --- |
-| **Target Boost IAT Compensation** | Beginner | Multiplier on Target Boost and Boost Limit by intake air temperature (1.0 = no change). |
-| **Target Boost Baro Compensation** | Beginner | Multiplier on Target Boost (and Boost Limit) by rpm and barometric pressure (1.0 = no change). |
-| **Wastegate Duty IAT Compensation** | Intermediate | Multiplier on Wastegate Duty Initial and Maximum by intake air temperature (1.0 = no change). |
-| **Wastegate Duty Baro Compensation** | Intermediate | Multiplier on Wastegate Duty Initial and Maximum by rpm and barometric pressure (1.0 = no change). Edit together with Wastegate Duty IAT Compensation, which it is combined with. |
+| **Boost Proportional (Wastegate Position)** | Beginner | *Only in some ROMs.* Wastegate position change in proportion to boost error (target minus actual). Negative closes the wastegate. |
+| **Boost Integral Step (Wastegate Position)** | Beginner | *Only in some ROMs.* Amount the boost integral changes each pass, by engine speed and boost error. |
 | **Boost Proportional** | Intermediate | Proportional wastegate duty added by boost error (target minus actual; positive = under target), scaled by Boost Proportional IAT Gain. Larger values react harder to error. Zero while boost feedback is inactive. |
 | **Boost Integral Step (Positive Error)** | Intermediate | How fast the boost integral adds duty when boost is under target, by boost error; added every 20 ms, scaled by Boost Integral Positive IAT Gain. Only grows above Boost Integral Positive Error Deadband and while duty is below Wastegate Duty Maximum; capped by Boost Integral Maximum. |
 | **Boost Integral Step (Negative Error)** | Intermediate | How fast the boost integral removes duty when boost is over target, by boost error; applied every 20 ms while duty is at least 5 %, scaled by Boost Integral Negative IAT Gain. Floored at Boost Integral Minimum. |
@@ -168,14 +194,13 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Rev Limit Reset Maximum MAP** | Beginner | The rev-limit fuel cut and state cannot end while manifold pressure is at or above this, even below their reset rpm. Raise it if you want the cut to release on rpm alone at high boost. |
 | **Maximum Torque (IAT)** | Beginner | Maximum target torque by rpm and intake air temperature. The ECU uses the lowest of this, Maximum Torque (DAM) and other limits, and the result drives the boost target. |
 | **Maximum Torque (DAM)** | Beginner | Maximum target torque by DAM (knock learning) and rpm, in the same lowest-wins limit as Maximum Torque (IAT). Losing DAM lowers the torque target and so the boost target. |
-| **Overboost Limit** | Beginner | Overboost limit by rpm, compensated for baro and intake temperature like the boost target. Boost 26.7 kPa over it for 2 s sets the overboost flag, and 33 kPa over it starts the overboost cut (throttle cap, then a full fuel cut once the flag is set). Raise it when raising boost targets. Note: the boost-control pressure reading stops at about 269 kPa absolute, so an Overboost Limit above about 236 kPa absolute (269 minus the 33 kPa cut margin) can never trigger the overboost cut. |
+| **Maximum Torque (Knock Event)** | Intermediate | *Only in some ROMs.* Torque ceiling while the knock-event detector has tripped, by engine speed. |
 | **Rev/Boost Limit Torque (Base)** | Intermediate | Throttle-side torque cap by rpm used only during the rev or overboost cut when neither stage applies. It does not limit torque in normal driving, so raising it gives no extra power. |
 | **Rev/Boost Limit Torque (Stage 1)** | Intermediate | Throttle-side torque cap while the rev limiter is cutting fuel, or during an overboost cut above 256 kPa absolute: the throttle closes toward it. |
 | **Rev/Boost Limit Torque Stage 1 MAP** | Intermediate | During a rev or overboost cut, manifold pressure above which the stage 1 throttle cap is used. It does not start a cut by itself. |
 | **Rev/Boost Limit Torque Stage 1 Reset MAP** | Intermediate | Stage 1 throttle cap stays on while manifold pressure is above this. |
 | **Rev/Boost Limit Torque Stage 2 Hold MAP** | Intermediate | Stage 2 throttle cap stays on while manifold pressure is above this. |
-| **Overboost Margin** | Intermediate | How far above Overboost Limit boost must be before overboost time is counted toward the overboost flag, which makes the overboost cut a full fuel cut. |
-| **Overboost Delay** | Intermediate | How long boost must stay above Overboost Limit plus Overboost Margin before the overboost flag sets and the overboost cut becomes a full fuel cut. |
+| **Park/Neutral RPM Limit (AT/CVT)** | Intermediate | Automatic/CVT only: with the selector in P or N, cylinders are cut once the engine reaches this speed, so a parked car cannot be revved past it. The cut stays on until the engine drops by the hysteresis. It does nothing on a manual-coded ECU. Separate from the normal rev limit. |
 | **Vehicle Speed Limit** | Intermediate | Vehicle speed limiter. It needs this speed, Vehicle Speed Limit Minimum RPM and Vehicle Speed Limit Full Cut Speed to act, and then cuts fuel to all cylinders without closing the throttle. |
 | **Vehicle Speed Limit Minimum RPM** | Intermediate | The speed limiter only starts at or above this engine speed. |
 | **Vehicle Speed Limit Full Cut Speed** | Intermediate | Speed at which the active speed limiter cuts fuel to all cylinders; without it the limiter does nothing. |
@@ -200,27 +225,34 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Throttle Opening from Target Torque (TGV Open, EGR)** | Beginner | This is where part-throttle feel is set: the commanded throttle opening is essentially this map (by rpm and target torque) plus the idle air. Used with the TGVs open and EGR active (blended by TGV position and EGR amount). Edit together with Throttle Opening from Target Torque (TGV Open, EGR, Monitor). |
 | **Throttle Opening from Target Torque (TGV Open, EGR, Monitor)** | Beginner | Throttle-monitor copy of Throttle Opening from Target Torque (TGV Open, EGR). Make the same edit here as on the main table, or expect a plausibility fault (inferred). |
 
+## Airflow & Engine Model / Airflow / Load Model
+
+| Table | Level | What it does |
+| --- | --- | --- |
+| **Volumetric Efficiency (TGV Closed)** | Intermediate | Volumetric efficiency by rpm and manifold pressure; feeds the ECU's air-mass model that defines engine load. The ECU blends the TGV Closed and TGV Open tables by actual TGV position. This is the TGVs-closed side. Retune when changing intake, cams or head flow. |
+| **Volumetric Efficiency (TGV Open)** | Intermediate | Volumetric efficiency by rpm and manifold pressure; feeds the ECU's air-mass model that defines engine load. The ECU blends the TGV Closed and TGV Open tables by actual TGV position. This is the TGVs-open side. Retune when changing intake, cams or head flow. |
+
 ## AVCS (Cam Timing) / Intake Targets
 
 | Table | Level | What it does |
 | --- | --- | --- |
-| **Intake Cam Target 1A (TGV Open, Normal, Altitude)** | Intermediate | Intake cam advance target (degrees from the fully retarded rest position) by rpm and load for normal driving with the TGVs open, used at altitude (blended in by AVCS Barometric Blend; near sea level the 1B table is used instead). Higher = earlier intake valve timing. The normal vs high-pedal split is inferred from the switching conditions. |
-| **Intake Cam Target 1B (TGV Open, Normal, Sea Level)** | Intermediate | Main intake cam advance target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level: above light part throttle, above about 5200 rpm, or cold. Higher = earlier intake timing. At light part throttle the TGVs close and Intake Cam Target 3B is used instead. Normal vs high-pedal split is inferred. |
-| **Intake Cam Target 2A (TGV Open, High Pedal, Altitude)** | Intermediate | Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions. |
-| **Intake Cam Target 2B (TGV Open, High Pedal, Sea Level)** | Intermediate | Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. This, not 1B, sets wide-open-throttle intake timing near sea level. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions. |
-| **Intake Cam Target 3A (TGV Closed, Altitude)** | Intermediate | Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle), at altitude. Higher = earlier intake timing. Near sea level Intake Cam Target 3B is used instead. |
-| **Intake Cam Target 3B (TGV Closed, Sea Level)** | Intermediate | Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle, cruising) near sea level. Higher = earlier intake timing. This is the table that sets light-load intake timing on most cars. |
+| **Intake Cam Target 1A (TGV Open, Normal, Altitude)** | Beginner | Intake cam advance target (degrees from the fully retarded rest position) by rpm and load for normal driving with the TGVs open, used at altitude (blended in by AVCS Barometric Blend; near sea level the 1B table is used instead). Higher = earlier intake valve timing. The normal vs high-pedal split is inferred from the switching conditions. |
+| **Intake Cam Target 1B (TGV Open, Normal, Sea Level)** | Beginner | Main intake cam advance target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level: above light part throttle, above about 5200 rpm, or cold. Higher = earlier intake timing. At light part throttle the TGVs close and Intake Cam Target 3B is used instead. Normal vs high-pedal split is inferred. |
+| **Intake Cam Target 2A (TGV Open, High Pedal, Altitude)** | Beginner | Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions. |
+| **Intake Cam Target 2B (TGV Open, High Pedal, Sea Level)** | Beginner | Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. This, not 1B, sets wide-open-throttle intake timing near sea level. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions. |
+| **Intake Cam Target 3A (TGV Closed, Altitude)** | Beginner | Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle), at altitude. Higher = earlier intake timing. Near sea level Intake Cam Target 3B is used instead. |
+| **Intake Cam Target 3B (TGV Closed, Sea Level)** | Beginner | Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle, cruising) near sea level. Higher = earlier intake timing. This is the table that sets light-load intake timing on most cars. |
 
 ## AVCS (Cam Timing) / Exhaust Targets
 
 | Table | Level | What it does |
 | --- | --- | --- |
-| **Exhaust Cam Target 1A (TGV Open, Normal, Altitude)** | Intermediate | Exhaust cam retard target (degrees from the fully advanced rest position) by rpm and load for normal driving with the TGVs open, at altitude (near sea level 1B is used). Higher = later exhaust closing and more overlap. The normal vs high-pedal split is inferred. |
-| **Exhaust Cam Target 1B (TGV Open, Normal, Sea Level)** | Intermediate | Main exhaust cam retard target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level. Higher = later exhaust closing and more valve overlap. At light part throttle the TGVs close and Exhaust Cam Target 3B is used instead. Normal vs high-pedal split is inferred. |
-| **Exhaust Cam Target 2A (TGV Open, High Pedal, Altitude)** | Intermediate | Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = more overlap. The high-pedal meaning is inferred from the switching conditions. |
-| **Exhaust Cam Target 2B (TGV Open, High Pedal, Sea Level)** | Intermediate | Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. Higher = more overlap. High-pedal meaning inferred. |
-| **Exhaust Cam Target 3A (TGV Closed, Altitude)** | Intermediate | Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle), at altitude. Higher = more overlap. Near sea level Exhaust Cam Target 3B is used instead. |
-| **Exhaust Cam Target 3B (TGV Closed, Sea Level)** | Intermediate | Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle, cruising) near sea level. Higher = later exhaust closing and more overlap (internal EGR). |
+| **Exhaust Cam Target 1A (TGV Open, Normal, Altitude)** | Beginner | Exhaust cam retard target (degrees from the fully advanced rest position) by rpm and load for normal driving with the TGVs open, at altitude (near sea level 1B is used). Higher = later exhaust closing and more overlap. The normal vs high-pedal split is inferred. |
+| **Exhaust Cam Target 1B (TGV Open, Normal, Sea Level)** | Beginner | Main exhaust cam retard target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level. Higher = later exhaust closing and more valve overlap. At light part throttle the TGVs close and Exhaust Cam Target 3B is used instead. Normal vs high-pedal split is inferred. |
+| **Exhaust Cam Target 2A (TGV Open, High Pedal, Altitude)** | Beginner | Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = more overlap. The high-pedal meaning is inferred from the switching conditions. |
+| **Exhaust Cam Target 2B (TGV Open, High Pedal, Sea Level)** | Beginner | Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. Higher = more overlap. High-pedal meaning inferred. |
+| **Exhaust Cam Target 3A (TGV Closed, Altitude)** | Beginner | Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle), at altitude. Higher = more overlap. Near sea level Exhaust Cam Target 3B is used instead. |
+| **Exhaust Cam Target 3B (TGV Closed, Sea Level)** | Beginner | Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle, cruising) near sea level. Higher = later exhaust closing and more overlap (internal EGR). |
 
 ## Idle / Idle Speed Targets
 
@@ -233,3 +265,17 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Idle Speed Target (Warm-Up Drive-Off, Mode 7)** | Intermediate | Idle speed target by coolant once the car has driven off after a cold start but the engine is still warming up (until coolant is above about 75 degC); then idle returns to Mode 5. Used on manual cars. |
 | **Idle Speed Target (Warm-Up Drive-Off, AT/CVT, Mode 8)** | Intermediate | Automatic/CVT version of Idle Speed Target (Warm-Up Drive-Off, Mode 7): idle speed by coolant once the car has moved off before the engine is warm. Never used on a manual car. |
 | **Idle Speed Target (In Drive, AT/CVT)** | Intermediate | Idle speed target by coolant while an automatic/CVT car idles in Drive with the brake on (pedal released, slow). Never used on a manual car (inferred). |
+
+## EGR & TGV / EGR
+
+| Table | Level | What it does |
+| --- | --- | --- |
+| **EGR Enable** | Beginner | Master switch for EGR. Clearing it is expected to keep EGR off, so the EGR-off variants of base timing, closed loop target and throttle tables become the live ones (inferred). |
+
+## Vehicle Functions / Charging & Radiator Fan
+
+| Table | Level | What it does |
+| --- | --- | --- |
+| **Charging Target Voltage (Normal)** | Intermediate | The charging voltage the ECU aims for in normal running. |
+| **Charging Target Voltage (Battery Charged)** | Intermediate | The charging voltage used once the ECU decides the battery is charged. Setting it to the normal target keeps the alternator charging. |
+| **Battery Charged SOC Threshold** | Intermediate | Above this state of charge, early in each charge cycle, the ECU decides the battery is charged and switches to the Battery Charged target voltage. Raising it makes the charge cut happen less often. |

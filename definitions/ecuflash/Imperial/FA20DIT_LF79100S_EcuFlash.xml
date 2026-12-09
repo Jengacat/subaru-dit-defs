@@ -183,6 +183,12 @@
   <table name="Coolant Temp" address="049dba" />
   <description>AT/CVT version of Target Rail Pressure (Combustion Mode 1, Fallback).</description>
  </table>
+ <table name="P0087 Rail Pressure Low Limit" address="062bcc">
+  <table name="Engine Speed" address="062bec" />
+ </table>
+ <table name="P0087 Rail Pressure Deviation Limit" address="062bc8" />
+ <table name="P0088 Rail Pressure High Limit" address="062bb8" />
+ <table name="P0088 Rail Pressure Deviation Limit" address="062bca" />
  <table name="Primary Open Loop Fueling" address="0191d0">
   <table name="Engine Load" address="01205c" />
   <table name="Engine Speed" address="012070" />
@@ -282,6 +288,7 @@
  <table name="Additional Enrichment Throttle Threshold" address="0141e4">
   <table name="Engine Speed" address="0141c4" />
  </table>
+ <table name="Open Loop Fueling: Use Alternate Map" address="037c0e" />
  <table name="Closed Loop Target (TGVs Open, EGR Off)" address="036766">
   <table name="Engine Load" address="056804" />
   <table name="Engine Speed" address="0567f4" />
@@ -468,19 +475,19 @@
  <table name="TGV Transition Enrichment Coolant Multiplier" address="014bc8">
   <table name="Coolant Temp" address="0142c8" />
  </table>
- <table name="Event Fuel Adder Initial Hold (A7E2 bit0 Clear)" address="01761c">
+ <table name="Event Fuel Adder Initial Hold (AT/CVT, Modes 6/8)" address="01761c">
   <table name="Coolant Temp" address="016ffc" />
   <table name="Engine Speed" address="016fdc" />
  </table>
- <table name="Event Fuel Adder Initial Hold (A7E2 bit0 Set)" address="01741c">
+ <table name="Event Fuel Adder Initial Hold" address="01741c">
   <table name="Coolant Temp" address="016ffc" />
   <table name="Engine Speed" address="016fdc" />
  </table>
- <table name="Event Fuel Adder Decay Step (A7E2 bit0 Clear)" address="017a1c">
+ <table name="Event Fuel Adder Decay Step (AT/CVT, Modes 6/8)" address="017a1c">
   <table name="Coolant Temp" address="016ffc" />
   <table name="Engine Speed" address="016fdc" />
  </table>
- <table name="Event Fuel Adder Decay Step (A7E2 bit0 Set)" address="01781c">
+ <table name="Event Fuel Adder Decay Step" address="01781c">
   <table name="Coolant Temp" address="016ffc" />
   <table name="Engine Speed" address="016fdc" />
  </table>
@@ -864,7 +871,7 @@
   <table name="Coolant Temp" address="0123a0" />
   <table name="Engine Speed" address="012390" />
  </table>
- <table name="Start Injection Angle (Fuel Mode 0)" address="012164">
+ <table name="Start Injection Angle (Cranking Phase)" address="012164">
   <table name="Coolant Temp" address="040e04" />
   <table name="Engine Speed" address="01215c" />
  </table>
@@ -921,6 +928,9 @@
   <table name="Engine Load" address="0180f4" />
   <table name="Engine Speed" address="0180e4" />
  </table>
+ <table name="Multi-Injection Allowed During High-Pedal Latch 1" address="031cf5" />
+ <table name="Multi-Injection Allowed During High-Pedal Latch 2" address="031cf5" />
+ <table name="Multi-Injection Allowed During High-Pedal Latch 3" address="031cf5" />
  <table name="Catalyst Heating Spark Retard" address="021dbe">
   <table name="Requested Spark Torque Share" address="021dc6" />
  </table>
@@ -1015,6 +1025,66 @@
   <table name="RPM Difference" address="031d0a" />
   <table name="RPM Change" address="031cfa" />
  </table>
+ <table name="Start Spark Target Base (Mode 1)" address="031f4a">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Engine Speed" address="03248c" />
+ </table>
+ <table name="Start Spark Target Base (Mode 1, AT/CVT)" address="03204a">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Engine Speed" address="03248c" />
+ </table>
+ <table name="Start Spark Target Base (Mode 1, AT/CVT, Warm-Up Fallback)" address="032bf4">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Engine Speed" address="03248c" />
+ </table>
+ <table name="Start Spark Target Torque Adder (Mode 1)" address="03214a">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Torque Fraction" address="03249c" />
+ </table>
+ <table name="Start Spark Target Run-Time Adder (Mode 1)" address="03224a">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Count" address="0324c4" />
+ </table>
+ <table name="Start Spark Target Run-Time Adder (Mode 1, AT/CVT)" address="03234a">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Count" address="0324c4" />
+ </table>
+ <table name="Start Spark Target Run-Time Adder (Mode 1, AT/CVT, Warm-Up Fallback)" address="033134">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Count" address="0324c4" />
+ </table>
+ <table name="Start Spark Target Re-Entry Adder (Mode 1)" address="0327a8">
+  <table name="Coolant Temp" address="040e04" />
+  <table name="Count" address="032788" />
+ </table>
+ <table name="Start Spark Target Re-Entry Adder (Mode 1, AT/CVT)" address="0328c8">
+  <table name="Coolant Temp" address="040e04" />
+  <table name="Count" address="0328a8" />
+ </table>
+ <table name="Start Spark Target Re-Entry Adder (Mode 1, AT/CVT, Warm-Up Fallback)" address="032f34">
+  <table name="Coolant Temp" address="040e04" />
+  <table name="Count" address="032f14" />
+ </table>
+ <table name="Start Spark Target Base (Mode 1, Warm-Up Fallback)" address="032af4">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Engine Speed" address="03248c" />
+  <description>Warm-up fallback copy of Start Spark Target Base (Mode 1) for the manual car.</description>
+ </table>
+ <table name="Start Spark Target Torque Adder (Mode 1, Warm-Up Fallback)" address="032cf4">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Torque Fraction" address="03249c" />
+  <description>Warm-up fallback copy of Start Spark Target Torque Adder (Mode 1) for the manual car.</description>
+ </table>
+ <table name="Start Spark Target Run-Time Adder (Mode 1, Warm-Up Fallback)" address="033034">
+  <table name="Coolant Temp" address="0324a4" />
+  <table name="Count" address="0324c4" />
+  <description>Warm-up fallback copy of Start Spark Target Run-Time Adder (Mode 1) for the manual car.</description>
+ </table>
+ <table name="Start Spark Target Re-Entry Adder (Mode 1, Warm-Up Fallback)" address="032e14">
+  <table name="Coolant Temp" address="040e04" />
+  <table name="Count" address="032df4" />
+  <description>Warm-up fallback copy of Start Spark Target Re-Entry Adder (Mode 1) for the manual car.</description>
+ </table>
  <table name="Decel Fuel Cut Delay" address="02438c">
   <table name="Engine Speed" address="02437c" />
   <table name="Temperature" address="024384" />
@@ -1096,7 +1166,7 @@
  <table name="Purge Rate Limit (Idle)" address="02ba56">
   <table name="Purge Vapour Concentration" address="02ba46" />
  </table>
- <table name="Purge Rate Limit (Idle, Input Bit Clear)" address="02ba5e">
+ <table name="Purge Rate Limit (Idle, Input Off)" address="02ba5e">
   <table name="Purge Vapour Concentration" address="02ba46" />
  </table>
  <table name="Purge Rate Limit Coolant Multiplier" address="02ba8e">
@@ -1209,90 +1279,6 @@
   <table name="Engine Load" address="03a308" />
   <table name="Engine Speed" address="03a2f2" />
  </table>
- <table name="Timing Request Enrichment Retard" address="038282">
-  <table name="Engine Speed" address="03825e" />
-  <table name="Engine Load" address="03825a" />
- </table>
- <table name="Base Timing Coolant Compensation (Alternate, Below 5000 RPM)" address="040bb7">
-  <table name="Coolant Temp" address="040e04" />
- </table>
- <table name="Base Timing Coolant Compensation (Alternate, Above 5000 RPM)" address="040bc7">
-  <table name="Coolant Temp" address="040e04" />
- </table>
- <table name="Filtered RPM Rate Timing Term" address="03836c">
-  <table name="Filtered RPM Change" address="038362" />
- </table>
- <table name="Knock Correction Advance Max A (TGV Open)" address="022940">
-  <table name="Engine Load" address="0227a6" />
-  <table name="Engine Speed" address="0227c6" />
- </table>
- <table name="Knock Correction Advance Max A (TGV Closed)" address="0227f0">
-  <table name="Engine Load" address="0227a6" />
-  <table name="Engine Speed" address="02277c" />
- </table>
- <table name="DAM Initial Value" address="02277a" />
- <table name="DAM Step" address="022bd8" />
- <table name="DAM Step-Up Knock-Free Events" address="022b7c" />
- <table name="Knock Correction Advance Max B (TGV Open)" address="02fb2a">
-  <table name="Engine Load" address="02f9ba" />
-  <table name="Engine Speed" address="02f990" />
- </table>
- <table name="Knock Correction Advance Max B (TGV Closed)" address="02f9da">
-  <table name="Engine Load" address="02f970" />
-  <table name="Engine Speed" address="02f946" />
- </table>
- <table name="KCA DAM Curve A" address="02fc9c">
-  <table name="Dynamic Advance Multiplier" address="02fc7a" />
- </table>
- <table name="KCA DAM Curve B" address="02fcad">
-  <table name="Dynamic Advance Multiplier" address="02fc8b" />
- </table>
- <table name="FBKC Maximum Retard" address="022763" />
- <table name="FBKC Retard Step (Knock, State 0x0E)" address="022764" />
- <table name="FBKC Retard Step (Knock, State 7)" address="022765" />
- <table name="FBKC Recovery Step" address="022761" />
- <table name="FBKC Recovery Step (State 0x0F)" address="022760" />
- <table name="FBKC Window RPM Maximum" address="02276a" />
- <table name="FBKC Window RPM Minimum" address="022774" />
- <table name="DAM Step Gain (FLKC Cell)" address="022b36">
-  <table name="FLKC Cell" address="022b12" />
- </table>
- <table name="FLKC Advance Learning Inhibit Zones" address="02f0fa">
-  <table name="Knock Zone" address="02f11d" />
- </table>
- <table name="FLKC Range Boundary Load 1" address="022730" />
- <table name="FLKC Range Boundary Load 2" address="022732" />
- <table name="FLKC Range Boundary Load 3" address="022734" />
- <table name="FLKC Range Boundary Load 4" address="022736" />
- <table name="FLKC Range Boundary RPM 1" address="02273a" />
- <table name="Knock Event Detector: Low Timing" address="03dfbf" />
- <table name="Knock Event Detector: Knocking Cylinders" address="03dfc0" />
- <table name="Knock Event Low Timing Passes" address="030ccf" />
- <table name="Knock Event Low Timing Hysteresis" address="030cd0" />
- <table name="Knock Event Cylinder Count Limit (Feedback)" address="030cd1" />
- <table name="Knock Event Feedback Correction Threshold" address="030cd2" />
- <table name="Knock Event Feedback Correction Hysteresis" address="030cd3" />
- <table name="Knock Event Cylinder Count Limit (Fine Learning)" address="030cd4" />
- <table name="Knock Event Fine Learning Correction Threshold" address="030cd5" />
- <table name="FLKC Range Boundary RPM 2" address="02273c" />
- <table name="Knock Event Fine Learning Correction Hysteresis" address="030cd6" />
- <table name="Knock Event Low Timing Floor" address="030d18">
-  <table name="Engine Load" address="030cf8" />
-  <table name="Engine Speed" address="030cd8" />
- </table>
- <table name="Knock Event Low Timing Floor (DAM Adder)" address="030e18">
-  <table name="Engine Load" address="030cf8" />
-  <table name="Engine Speed" address="030cd8" />
- </table>
- <table name="Knock Event Low Timing DAM Factor" address="030f18">
-  <table name="Dynamic Advance Multiplier" address="030d08" />
- </table>
- <table name="FLKC Range Boundary RPM 3" address="02273e" />
- <table name="FLKC Range Boundary RPM 4" address="022740" />
- <table name="FLKC Range Boundary RPM 5" address="022742" />
- <table name="FLKC Range Boundary RPM 6" address="022744" />
- <table name="FLKC Range Load Hysteresis" address="022738" />
- <table name="FLKC Range RPM Hysteresis" address="022746" />
  <table name="Base Timing DAM Blend (DAM 0)" address="039fd4">
   <table name="Engine Load" address="0230f8" />
   <table name="Engine Speed" address="0230cc" />
@@ -1309,10 +1295,18 @@
   <table name="Engine Load" address="0230f8" />
   <table name="Engine Speed" address="0230cc" />
  </table>
- <table name="FBKC Retard Step (Secondary Knock, State 0x0D)" address="022767" />
- <table name="FBKC Retard Step (Secondary Knock, State 6)" address="022766" />
- <table name="FLKC Counted-Cell Learned Value Threshold" address="022b92">
-  <table name="Dynamic Advance Multiplier" address="022b8a" />
+ <table name="Timing Request Enrichment Retard" address="038282">
+  <table name="Engine Speed" address="03825e" />
+  <table name="Engine Load" address="03825a" />
+ </table>
+ <table name="Base Timing Coolant Compensation (Alternate, Below 5000 RPM)" address="040bb7">
+  <table name="Coolant Temp" address="040e04" />
+ </table>
+ <table name="Base Timing Coolant Compensation (Alternate, Above 5000 RPM)" address="040bc7">
+  <table name="Coolant Temp" address="040e04" />
+ </table>
+ <table name="Filtered RPM Rate Timing Term" address="03836c">
+  <table name="Filtered RPM Change" address="038362" />
  </table>
  <table name="Base Timing DAM Blend Alternate (DAM 0)" address="03bd6a">
   <table name="Engine Load" address="0230f8" />
@@ -1321,6 +1315,82 @@
  <table name="Base Timing DAM Blend Alternate (DAM 1)" address="03beca">
   <table name="Engine Load" address="0230f8" />
   <table name="Engine Speed" address="0230cc" />
+ </table>
+ <table name="Knock Correction Advance Max A (TGV Open)" address="022940">
+  <table name="Engine Load" address="0227a6" />
+  <table name="Engine Speed" address="0227c6" />
+ </table>
+ <table name="Knock Correction Advance Max A (TGV Closed)" address="0227f0">
+  <table name="Engine Load" address="0227a6" />
+  <table name="Engine Speed" address="02277c" />
+ </table>
+ <table name="Knock Correction Advance Max B (TGV Open)" address="02fb2a">
+  <table name="Engine Load" address="02f9ba" />
+  <table name="Engine Speed" address="02f990" />
+ </table>
+ <table name="Knock Correction Advance Max B (TGV Closed)" address="02f9da">
+  <table name="Engine Load" address="02f970" />
+  <table name="Engine Speed" address="02f946" />
+ </table>
+ <table name="KCA DAM Curve A" address="02fc9c">
+  <table name="Dynamic Advance Multiplier" address="02fc7a" />
+ </table>
+ <table name="KCA DAM Curve B" address="02fcad">
+  <table name="Dynamic Advance Multiplier" address="02fc8b" />
+ </table>
+ <table name="DAM Initial Value" address="02277a" />
+ <table name="DAM Step" address="022bd8" />
+ <table name="DAM Step-Up Knock-Free Events" address="022b7c" />
+ <table name="DAM Step Gain (FLKC Cell)" address="022b36">
+  <table name="FLKC Cell" address="022b12" />
+ </table>
+ <table name="FBKC Maximum Retard" address="022763" />
+ <table name="FBKC Retard Step (Knock)" address="022764" />
+ <table name="FBKC Retard Step (Knock, Alternate)" address="022765" />
+ <table name="FBKC Recovery Step" address="022761" />
+ <table name="FBKC Recovery Step (Knock-Free)" address="022760" />
+ <table name="FBKC Window RPM Maximum" address="02276a" />
+ <table name="FBKC Window RPM Minimum" address="022774" />
+ <table name="FLKC Advance Learning Inhibit Zones" address="02f0fa">
+  <table name="Knock Zone" address="02f11d" />
+ </table>
+ <table name="FLKC Range Boundary Load 1" address="022730" />
+ <table name="FLKC Range Boundary Load 2" address="022732" />
+ <table name="FLKC Range Boundary Load 3" address="022734" />
+ <table name="FLKC Range Boundary Load 4" address="022736" />
+ <table name="FLKC Range Boundary RPM 1" address="02273a" />
+ <table name="FLKC Range Boundary RPM 2" address="02273c" />
+ <table name="FLKC Range Boundary RPM 3" address="02273e" />
+ <table name="FLKC Range Boundary RPM 4" address="022740" />
+ <table name="FLKC Range Boundary RPM 5" address="022742" />
+ <table name="FLKC Range Boundary RPM 6" address="022744" />
+ <table name="FLKC Range Load Hysteresis" address="022738" />
+ <table name="FLKC Range RPM Hysteresis" address="022746" />
+ <table name="Knock Event Detector: Low Timing" address="03dfbf" />
+ <table name="Knock Event Detector: Knocking Cylinders" address="03dfc0" />
+ <table name="Knock Event Low Timing Passes" address="030ccf" />
+ <table name="Knock Event Low Timing Hysteresis" address="030cd0" />
+ <table name="Knock Event Cylinder Count Limit (Feedback)" address="030cd1" />
+ <table name="Knock Event Feedback Correction Threshold" address="030cd2" />
+ <table name="Knock Event Feedback Correction Hysteresis" address="030cd3" />
+ <table name="Knock Event Cylinder Count Limit (Fine Learning)" address="030cd4" />
+ <table name="Knock Event Fine Learning Correction Threshold" address="030cd5" />
+ <table name="Knock Event Fine Learning Correction Hysteresis" address="030cd6" />
+ <table name="Knock Event Low Timing Floor" address="030d18">
+  <table name="Engine Load" address="030cf8" />
+  <table name="Engine Speed" address="030cd8" />
+ </table>
+ <table name="Knock Event Low Timing Floor (DAM Adder)" address="030e18">
+  <table name="Engine Load" address="030cf8" />
+  <table name="Engine Speed" address="030cd8" />
+ </table>
+ <table name="Knock Event Low Timing DAM Factor" address="030f18">
+  <table name="Dynamic Advance Multiplier" address="030d08" />
+ </table>
+ <table name="FBKC Retard Step (Secondary Knock)" address="022767" />
+ <table name="FBKC Retard Step (Secondary Knock, Alternate)" address="022766" />
+ <table name="FLKC Counted-Cell Learned Value Threshold" address="022b92">
+  <table name="Dynamic Advance Multiplier" address="022b8a" />
  </table>
  <table name="Knock Threshold (Event 1, Full Window)" address="02f546">
   <table name="Engine Load" address="021e79" />
@@ -1689,6 +1759,9 @@
  <table name="Torque Reduction Spark Retard" address="038248">
   <table name="Requested Spark Torque Share" address="038228" />
  </table>
+ <table name="Ignition Efficiency vs Retard" address="02afac">
+  <table name="Timing Retard" address="02af9c" />
+ </table>
  <table name="Ignition Timing Per-Cylinder Trim Enable" address="040bdb" />
  <table name="Ignition Timing Per-Cylinder Trim (Cylinder 1)" address="040bfc">
   <table name="Engine Load" address="040bec" />
@@ -1714,6 +1787,7 @@
   <table name="Engine Load" address="0105fe" />
   <table name="Engine Speed" address="0105de" />
  </table>
+ <table name="Base Timing: Pedal-Released Tables Enable" address="01071e" />
  <table name="Ignition Timing Cap (Pedal Released, TGV Closed)" address="03c28a">
   <table name="Engine Load" address="03c6e0" />
   <table name="Engine Speed" address="03c6c0" />
@@ -1737,72 +1811,22 @@
  <table name="Post-Start Closed-Pedal Timing Advance (Coolant at Start)" address="039dd0">
   <table name="Coolant Temp at Start" address="0398b4" />
  </table>
- <table name="Start Spark Target Base (Mode 1)" address="031f4a">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Engine Speed" address="03248c" />
- </table>
- <table name="Start Spark Target Base (Mode 1, AT/CVT)" address="03204a">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Engine Speed" address="03248c" />
- </table>
- <table name="Start Spark Target Base (Mode 1, AT/CVT, Warm-Up Fallback)" address="032bf4">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Engine Speed" address="03248c" />
- </table>
- <table name="Start Spark Target Torque Adder (Mode 1)" address="03214a">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Torque Fraction" address="03249c" />
- </table>
- <table name="Start Spark Target Run-Time Adder (Mode 1)" address="03224a">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Count" address="0324c4" />
- </table>
- <table name="Start Spark Target Run-Time Adder (Mode 1, AT/CVT)" address="03234a">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Count" address="0324c4" />
- </table>
- <table name="Start Spark Target Run-Time Adder (Mode 1, AT/CVT, Warm-Up Fallback)" address="033134">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Count" address="0324c4" />
- </table>
- <table name="Start Spark Target Re-Entry Adder (Mode 1)" address="0327a8">
-  <table name="Coolant Temp" address="040e04" />
-  <table name="Count" address="032788" />
- </table>
- <table name="Start Spark Target Re-Entry Adder (Mode 1, AT/CVT)" address="0328c8">
-  <table name="Coolant Temp" address="040e04" />
-  <table name="Count" address="0328a8" />
- </table>
- <table name="Start Spark Target Re-Entry Adder (Mode 1, AT/CVT, Warm-Up Fallback)" address="032f34">
-  <table name="Coolant Temp" address="040e04" />
-  <table name="Count" address="032f14" />
- </table>
- <table name="Start Spark Target Base (Mode 1, Warm-Up Fallback)" address="032af4">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Engine Speed" address="03248c" />
-  <description>Warm-up fallback copy of Start Spark Target Base (Mode 1) for the manual car.</description>
- </table>
- <table name="Start Spark Target Torque Adder (Mode 1, Warm-Up Fallback)" address="032cf4">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Torque Fraction" address="03249c" />
-  <description>Warm-up fallback copy of Start Spark Target Torque Adder (Mode 1) for the manual car.</description>
- </table>
- <table name="Start Spark Target Run-Time Adder (Mode 1, Warm-Up Fallback)" address="033034">
-  <table name="Coolant Temp" address="0324a4" />
-  <table name="Count" address="0324c4" />
-  <description>Warm-up fallback copy of Start Spark Target Run-Time Adder (Mode 1) for the manual car.</description>
- </table>
- <table name="Start Spark Target Re-Entry Adder (Mode 1, Warm-Up Fallback)" address="032e14">
-  <table name="Coolant Temp" address="040e04" />
-  <table name="Count" address="032df4" />
-  <description>Warm-up fallback copy of Start Spark Target Re-Entry Adder (Mode 1) for the manual car.</description>
- </table>
  <table name="Target Boost" address="031868">
   <table name="Target Torque" address="03140e" />
   <table name="Engine Speed" address="031b58" />
  </table>
  <table name="Boost Limit" address="031b10">
   <table name="Engine Speed" address="031b58" />
+ </table>
+ <table name="Overboost Limit" address="031bd2">
+  <table name="Engine Speed" address="031be6" />
+ </table>
+ <table name="Overboost Margin" address="0243e4" />
+ <table name="Overboost Delay" address="0243e8" />
+ <table name="Target Boost IAT Compensation" address="031431" />
+ <table name="Target Boost Baro Compensation" address="031ac8">
+  <table name="Barometric Pressure" address="031442" />
+  <table name="Engine Speed" address="031b46" />
  </table>
  <table name="Wastegate Duty Initial" address="031456">
   <table name="Target Torque" address="031314" />
@@ -1811,11 +1835,6 @@
  <table name="Wastegate Duty Maximum" address="031632">
   <table name="Target Torque" address="031314" />
   <table name="Engine Speed" address="031b24" />
- </table>
- <table name="Target Boost IAT Compensation" address="031431" />
- <table name="Target Boost Baro Compensation" address="031ac8">
-  <table name="Barometric Pressure" address="031442" />
-  <table name="Engine Speed" address="031b46" />
  </table>
  <table name="Wastegate Duty IAT Compensation" address="031330" />
  <table name="Wastegate Duty Baro Compensation" address="03180e">
@@ -2174,10 +2193,13 @@
   <table name="Engine Speed" address="0290b8" />
   <table name="Gear" address="0290b2" />
  </table>
+ <table name="Target Torque Rise: Enable Path B" address="02a800" />
  <table name="Rev Limit RPM" address="0243ce" />
  <table name="Rev Limit Reset RPM" address="0243d0" />
  <table name="Rev Limit Full Cut RPM" address="02431c" />
  <table name="Rev Limit Full Cut Reset RPM" address="02431a" />
+ <table name="Rev Limit Full Cut Speed Threshold" address="0243da" />
+ <table name="Rev Limit Full Cut Speed Threshold Hysteresis" address="0243db" />
  <table name="Rev Limit Stage 1 RPM" address="024318" />
  <table name="Rev Limit Stage 2 RPM (Stage 1 Hold)" address="024316" />
  <table name="Rev Limit Reset Maximum MAP" address="0243e2" />
@@ -2193,9 +2215,6 @@
   <table name="Accelerator Pedal" address="02a142" />
   <table name="Engine Speed" address="02a118" />
  </table>
- <table name="Overboost Limit" address="031bd2">
-  <table name="Engine Speed" address="031be6" />
- </table>
  <table name="Rev/Boost Limit Torque (Base)" address="024360">
   <table name="Engine Speed" address="02431e" />
  </table>
@@ -2209,8 +2228,6 @@
  <table name="Rev/Boost Limit Torque Stage 1 Reset MAP" address="024376" />
  <table name="Rev/Boost Limit Torque Stage 2 Hold MAP" address="0243d4" />
  <table name="Rev/Boost Limit Torque Caps Enable" address="02ade6" />
- <table name="Overboost Margin" address="0243e4" />
- <table name="Overboost Delay" address="0243e8" />
  <table name="Overboost Flag Reset Margin" address="0243e6" />
  <table name="Overboost Cut Margin (Limit State)" address="0243d6" />
  <table name="Overboost Cut Hysteresis (Limit State)" address="0243d8" />
@@ -2230,7 +2247,6 @@
  <table name="Vehicle Speed Limit (Pedal, Drive Mode 3, Intelligent)" address="062b1e">
   <table name="Speed" address="062b22" />
  </table>
- <table name="Rev Limit Full Cut Speed Threshold" address="0243da" />
  <table name="Vehicle Speed Limit (Pedal, VDC Flag)" address="062b42">
   <table name="Speed" address="062b46" />
  </table>
@@ -2242,7 +2258,6 @@
  <table name="Vehicle Speed Limit (Pedal) Speed Signal Fault RPM Limit" address="062b06">
   <table name="Engine Speed" address="062b0a" />
  </table>
- <table name="Rev Limit Full Cut Speed Threshold Hysteresis" address="0243db" />
  <table name="Vehicle Speed Limit (Pedal, VDC Flag) Speed Signal Fault RPM Limit" address="062b12">
   <table name="Engine Speed" address="062b16" />
  </table>
@@ -2251,6 +2266,18 @@
  <table name="Fail-Safe Rev Limit (Unused Fault Flag)" address="0107d4" />
  <table name="Fail-Safe Rev Limit Hysteresis" address="0107cc" />
  <table name="Fail-Safe Rev Limit Minimum Above Idle Target" address="0107ce" />
+ <table name="Throttle Limit (Fuel Pressure Fault)" address="01078c">
+  <table name="Engine Speed" address="02b894" />
+ </table>
+ <table name="Throttle Limit (Injector Circuit Fault)" address="0107ac">
+  <table name="Engine Speed" address="02b894" />
+ </table>
+ <table name="Throttle Limit (Rail Pressure Deviation)" address="02b8b4">
+  <table name="Engine Speed" address="02b894" />
+ </table>
+ <table name="Throttle Limit (Unused Mode)" address="01076c">
+  <table name="Engine Speed" address="02b894" />
+ </table>
  <table name="Limit-State Spark: Normal Target in Speed Limit" address="02aaaa" />
  <table name="Limit-State Spark: Normal Target in Rev/Overboost Cut" address="02aaaa" />
  <table name="External Torque Limit Baro Factor" address="0273c4">
@@ -2362,15 +2389,6 @@
   <table name="Throttle Area" address="051cc0" />
   <table name="Engine Speed" address="051c90" />
  </table>
- <table name="Idle Air Request Limit (Coolant)" address="023664">
-  <table name="Coolant Temp" address="040e04" />
- </table>
- <table name="Idle Air Request to Throttle Area" address="023644">
-  <table name="Idle Air" address="023624" />
- </table>
- <table name="Idle Air Request to Throttle Area (Monitor)" address="04fd0c">
-  <table name="Idle Air" address="04fcec" />
- </table>
  <table name="Start Throttle Opening Add (Coolant)" address="02b8dc">
   <table name="Coolant Temp" address="040e04" />
  </table>
@@ -2378,15 +2396,6 @@
   <table name="Coolant Temp" address="053920" />
  </table>
  <table name="Throttle Torque Request Cap" address="01076a" />
- <table name="Throttle Limit (Rail Pressure Deviation)" address="02b8b4">
-  <table name="Engine Speed" address="02b894" />
- </table>
- <table name="Throttle Limit (Fuel Pressure Fault)" address="01078c">
-  <table name="Engine Speed" address="02b894" />
- </table>
- <table name="Throttle Limit (Injector Circuit Fault)" address="0107ac">
-  <table name="Engine Speed" address="02b894" />
- </table>
  <table name="Throttle Offset Step IAT Factor" address="011adc">
   <table name="Intake Air Temp" address="011abe" />
  </table>
@@ -2404,9 +2413,6 @@
  </table>
  <table name="Throttle Air Spark Compensation Limit" address="0107e8">
   <table name="Ignition Timing" address="0107d8" />
- </table>
- <table name="Throttle Limit (Unused Mode)" address="01076c">
-  <table name="Engine Speed" address="02b894" />
  </table>
  <table name="Throttle Command Rate Term" address="02a7b6">
   <table name="Throttle Command Change" address="02a7c6" />
@@ -2468,9 +2474,6 @@
  </table>
  <table name="Full-Load Reference Torque IAT Factor" address="010732">
   <table name="Intake Air Temp" address="010722" />
- </table>
- <table name="Ignition Efficiency vs Retard" address="02afac">
-  <table name="Timing Retard" address="02af9c" />
  </table>
  <table name="Air Quantity for Torque" address="02b62e">
   <table name="Torque" address="02b60e" />
@@ -2678,6 +2681,7 @@
  <table name="Manifold Model Start Correction MAF Gain" address="033efa">
   <table name="Coolant Temp" address="040e24" />
  </table>
+ <table name="VE: Use AVCS-Not-Ready Table" address="03491c" />
  <table name="Volumetric Efficiency (AVCS Not Ready)" address="033b04">
   <table name="Manifold Pressure" address="033564" />
   <table name="Engine Speed" address="033538" />
@@ -3333,7 +3337,7 @@
  <table name="Idle RPM-Drop Recovery Air (Drop Continuing)" address="02d608">
   <table name="RPM Change" address="02d668" />
  </table>
- <table name="Idle Air Target-Change Feed-Forward (AT/CVT, State 0/5)" address="02d2a6">
+ <table name="Idle Air Target-Change Feed-Forward (AT/CVT, Modes 6/8)" address="02d2a6">
   <table name="RPM Difference" address="02d294" />
  </table>
  <table name="Idle Air Target-Change Feed-Forward" address="02d282">
@@ -3353,6 +3357,15 @@
  </table>
  <table name="Idle Air from Throttle Area (Torque Request)" address="02d426">
   <table name="Throttle Area" address="02d446" />
+ </table>
+ <table name="Idle Air Request Limit (Coolant)" address="023664">
+  <table name="Coolant Temp" address="040e04" />
+ </table>
+ <table name="Idle Air Request to Throttle Area" address="023644">
+  <table name="Idle Air" address="023624" />
+ </table>
+ <table name="Idle Air Request to Throttle Area (Monitor)" address="04fd0c">
+  <table name="Idle Air" address="04fcec" />
  </table>
  <table name="Idle Base Air (Cold Idle, Mode 4)" address="02c1fa">
   <description>Base idle air by coolant for the cold-idle mode 4.</description>
@@ -3439,6 +3452,7 @@
  <table name="Idle Learn Bias" address="02d3ae">
   <table name="Drive History" address="02d3a2" />
  </table>
+ <table name="EGR Enable" address="037c0a" />
  <table name="EGR Target Rate (TGV Open)" address="034bba">
   <table name="Engine Load" address="03499a" />
   <table name="Engine Speed" address="03497a" />
@@ -3477,6 +3491,10 @@
   <table name="Engine Load" address="021d5a" />
   <table name="Engine Speed" address="021d2e" />
  </table>
+ <table name="EGR Timing Advance (TGV Open)" address="038f30">
+  <table name="Engine Load" address="021d5a" />
+  <table name="Engine Speed" address="021d2e" />
+ </table>
  <table name="EGR Timing Advance DAM Term (TGV Closed)" address="02aace">
   <table name="Engine Load" address="021d5a" />
   <table name="Engine Speed" address="021d2e" />
@@ -3487,10 +3505,6 @@
  </table>
  <table name="EGR Timing Advance DAM Term Weight" address="02aaba">
   <table name="Dynamic Advance Multiplier" address="02aab0" />
- </table>
- <table name="EGR Timing Advance (TGV Open)" address="038f30">
-  <table name="Engine Load" address="021d5a" />
-  <table name="Engine Speed" address="021d2e" />
  </table>
  <table name="EGR Coolant Timing Adjustment (TGV Closed)" address="0390b0">
   <table name="Engine Load" address="021d5a" />
@@ -3699,11 +3713,11 @@
   <table name="Speed" address="04b39a" />
   <table name="Acceleration" address="04b380" />
  </table>
- <table name="Cruise Speed Error Gain (State 0x23)" address="04b428">
+ <table name="Cruise Speed Error Gain (Accelerate Tap)" address="04b428">
   <table name="Speed" address="04b362" />
   <table name="Acceleration" address="04b348" />
  </table>
- <table name="Cruise Speed Error Gain (State 0xB0)" address="04b734">
+ <table name="Cruise Speed Error Gain (Coast Tap)" address="04b734">
   <table name="Speed" address="04b3d2" />
   <table name="Acceleration" address="04b3b8" />
  </table>
@@ -3711,7 +3725,7 @@
   <table name="Speed" address="04b40a" />
   <table name="Acceleration" address="04b3f0" />
  </table>
- <table name="Cruise Speed Error Gain (State 0x40)" address="04c3c0">
+ <table name="Cruise Speed Error Gain (Accelerate)" address="04c3c0">
   <table name="Speed" address="04c3a2" />
   <table name="Acceleration" address="04c388" />
  </table>
@@ -3741,7 +3755,7 @@
  <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" address="03e6cc">
   <table name="Speed" address="03e6be" />
  </table>
- <table name="Cruise Speed Error Gain (State 0xC0)" address="04c202">
+ <table name="Cruise Speed Error Gain (Coast)" address="04c202">
   <table name="Speed" address="04c1e4" />
   <table name="Acceleration" address="04c1ca" />
  </table>
@@ -3818,7 +3832,7 @@
  <table name="Charge Cycle Length" address="042230" />
  <table name="Adaptive Charging Time Limit" address="04222c" />
  <table name="Adaptive Charging Charge Limit" address="04223c" />
- <table name="Radiator Fan Duty (Coolant, Flag A807 Set)" address="03cdb0">
+ <table name="Radiator Fan Duty (Coolant, Driving Condition)" address="03cdb0">
   <table name="Coolant Temp" address="03cdd4" />
  </table>
  <table name="Adaptive Charging Target Current" address="04237c">
@@ -3945,12 +3959,6 @@
  <table name="Barometric Sensor Multiplier" address="031064" />
  <table name="Barometric Sensor Offset" address="031066" />
  <table name="Barometric Sensor Enable" address="0235ad" />
- <table name="P0088 Rail Pressure High Limit" address="062bb8" />
- <table name="P0087 Rail Pressure Deviation Limit" address="062bc8" />
- <table name="P0088 Rail Pressure Deviation Limit" address="062bca" />
- <table name="P0087 Rail Pressure Low Limit" address="062bcc">
-  <table name="Engine Speed" address="062bec" />
- </table>
  <table name="Cold Start Timing Monitor Band (Coolant)" address="05649a">
   <table name="Coolant Temp" address="056232" />
  </table>
@@ -3970,16 +3978,8 @@
   <table name="Engine Load" address="04e1a2" />
   <table name="Engine Speed" address="04e182" />
  </table>
- <table name="EGR Enable" address="037c0a" />
  <table name="Transmission Coding: Automatic/CVT" address="037c08" />
  <table name="Transmission Coding: From Input Port" address="037c0a" />
- <table name="Target Torque Rise: Enable Path B" address="02a800" />
- <table name="Open Loop Fueling: Use Alternate Map" address="037c0e" />
- <table name="VE: Use AVCS-Not-Ready Table" address="03491c" />
- <table name="Base Timing: Pedal-Released Tables Enable" address="01071e" />
- <table name="Multi-Injection Allowed During High-Pedal Latch 1" address="031cf5" />
- <table name="Multi-Injection Allowed During High-Pedal Latch 2" address="031cf5" />
- <table name="Multi-Injection Allowed During High-Pedal Latch 3" address="031cf5" />
  <table name="(P000A) Intake Camshaft Position Slow Response (Bank 1)" address="4cac4" />
  <table name="(P000A) Intake Camshaft Position Slow Response (Bank 1) [Fail-Safe]" address="63344" />
  <table name="(P000B) Exhaust Camshaft Position Slow Response (Bank 1)" address="4cac4" />

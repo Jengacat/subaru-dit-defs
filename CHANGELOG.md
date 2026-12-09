@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Primary Ignition maps moved to Ignition Timing → Base Timing, at the beginner level.** The four Primary Ignition
+- **Primary Ignition maps moved to Ignition Timing → Base & Primary Timing, at the beginner level.** The four Primary Ignition
   tables (TGV open / closed, AVCS active / inactive) were under Torque & Throttle → Torque Model and only visible at
   the higher user levels. They are the knock-limited side of the timing: the ECU fires the lower of Base Timing (with
   its compensations) and Primary Ignition plus the knock correction advance and fine learning. In stock, Primary
@@ -10,6 +10,36 @@
   wide-open-throttle timing. They now sit right after the four Base Timing maps, visible at every user level, in the
   2.0, 1.6, Ascent and Legacy / Outback XT definitions (RomRaider and EcuFlash). Atlas calls these
   "Ignition → Primary".
+- **Folders and user levels reorganized.** The same layout applies to every definition (2.0, 1.6, Ascent and
+  Legacy / Outback XT, 2014–2015 Forester XT, 2022+ WRX; RomRaider and EcuFlash):
+  - Calibration switches now sit with the tables they switch, not in a separate switches folder. EGR Enable is under
+    EGR, visible at the beginner level. The pedal-released timing, alternate open-loop map, AVCS-not-ready VE,
+    multi-injection and target-torque switches sit next to their tables.
+  - Trouble-code limits sit with their system: P0087 / P0088 with rail pressure, P0244 with the wastegate.
+  - Overboost Limit / Margin / Delay and the target-boost IAT and baro compensations are in Boost Targets. The
+    wastegate-duty compensations are in Wastegate Duty.
+  - Ignition Efficiency vs Retard sits next to Torque Reduction Spark Retard. The Base Timing DAM Blend tables are
+    in Timing Compensations. The start spark targets are with the start sequence.
+  - The knock torque cap settings sit with the knock torque cap maps, and the fault throttle limits sit with the
+    fail-safe rev limits. Idle-air request tables are in Idle Airflow.
+  - Renamed folders: Base & Primary Timing, Start Sequence & Catalyst Heating, Charging & Radiator Fan. Tables inside
+    a folder are in a tidier order.
+  - Levels: all intake and exhaust cam targets and all four Closed Loop Target maps are now at the beginner level.
+    Injection Timing (Single Injection / High Pedal) and Volumetric Efficiency are now at the intermediate level.
+- **Clearer names for 31 tables.** These names carried internal state numbers or flags. They now say when the table
+  is used:
+  - Knock: FBKC Retard Step (Knock), (Knock, Alternate), (Secondary Knock), (Secondary Knock, Alternate), and
+    FBKC Recovery Step (Knock-Free).
+  - Cruise: Cruise Speed Error Gain (Accelerate Tap), (Coast Tap), (Accelerate), (Coast).
+  - Misfire: Misfire Threshold A / B and their coolant multipliers, (Transmission Signal A) and (Transmission
+    Signal B).
+  - Fueling: Event Fuel Adder Initial Hold and Decay Step, each in a plain version and an (AT/CVT, Modes 6/8)
+    version, plus Start Injection Angle (Cranking Phase) and Purge Rate Limit (Idle, Input Off).
+  - Idle: Idle Air Target-Change Feed-Forward (AT/CVT, Modes 6/8).
+  - Radiator fan: Radiator Fan Duty (Coolant, Driving Condition).
+  - Cams: Intake / Exhaust Cam Target Ceiling (Oil Temp Low / Mid / High).
+  The tables and values are unchanged; only names, folders and levels moved. A tune saved by table name in another
+  tool will need these tables picked again.
 
 ## v0.9.4-beta (2026-12-08)
 

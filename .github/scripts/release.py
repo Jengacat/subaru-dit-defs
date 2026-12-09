@@ -15,8 +15,8 @@ build: one zip per tool, each split into a folder per ECU family, plus a Univers
     FB16DIT   2014-2020 Levorg 1.6
     FA24DIT   2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)
     FA20_Early  2013-2015 Forester XT (1.5 MB SH7059 ECU)
-The logging patch (tools/logpatch, its specs and the *_LogPatch logger files) is not packed in any zip: it stays in
-the repository only. Only files tracked by git are packed, so nothing local can leak into a zip.
+Only files tracked by git are packed, so nothing local can leak into a zip. The retired logging patch (tools/logpatch
+and the *_LogPatch logger files, removed after v0.9.5.1-beta) is kept out of the zips should it ever come back.
 notes.md is the zip table followed by the version's CHANGELOG section.
 """
 import fnmatch
@@ -29,7 +29,7 @@ import zipfile
 REPO = 'Jengacat/subaru-dit-defs'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 HEADING = re.compile(r'^## (v\d+\.\d+\.\d+[\w.-]*) \((\d{4}-\d{2}-\d{2})\)\s*$', re.M)
-NO_PATCH = ['tools/logpatch/*', 'logger/*_LogPatch*']          # repository only, never in a zip
+NO_PATCH = ['tools/logpatch/*', 'logger/*_LogPatch*']          # the retired logging patch: never in a zip
 CALID = re.compile(r'_(L[A-Za-z0-9]{7}|A[A-Za-z0-9]{7})_EcuFlash\.xml$')
 
 FAMILIES = [

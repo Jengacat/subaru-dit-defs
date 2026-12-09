@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **SUBUDS is in RomRaider.** The SUBUDS logger protocol is part of RomRaider since **1.2.0** (released 2026-12-09), so
+  `logger/DIT_Logger_SUBUDS.xml` works with a stock RomRaider download. No more test builds from my fork; if you used
+  one, switch to 1.2.0, which has everything they had. The READMEs, the logger guide and the tuning guide now point
+  there.
+- **The logging patch is retired.** SUBUDS logs the same extra values (and every trouble code and the learning tables)
+  on a stock or tuned ROM without changing it, so the patch is gone: `tools/logpatch/` (the patch tool and its 256
+  specs) and the four `*_LogPatch*` logger files are removed, and the ROM lists lose their Logging patch column (every
+  ROM in them logs through SUBUDS). A ROM you already patched runs as before and logs with SUBUDS and the stock files
+  like any other. If you still need the patch, it's in v0.9.5.1-beta.
+
 ## v0.9.5.1-beta (2026-12-09)
 
 - **Fix: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT folders.** v0.9.5-beta renamed three folders, but these

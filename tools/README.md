@@ -5,7 +5,6 @@
 | `checksum.py` | Verify or fix the ROM checksum, for 1.5 MB (2013–2015 Forester XT), 2 MB (2015–2018), 2.5 MB (2019–2021) and 4032 KB (2022+ WRX) ROMs. Python 3, no extra packages. |
 | `checksum.ps1` | The same in PowerShell, for Windows without Python (Windows PowerShell 5.1 or later). |
 | `ef_view.py`, `ef_view.ps1` | 2022+ WRX only: the 3 MB copy of a ROM that EcuFlash can open, and merging the edited copy back (checksum fixed). |
-| [`logpatch/`](logpatch/) | The logging patch: adds 24 loggable parameters to a ROM (Python or PowerShell 5.1). |
 
 ## Checksum
 

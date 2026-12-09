@@ -2193,6 +2193,50 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    </table>
    <description>Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are closed. The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning (then feedback knock correction and retards apply), so raising cells adds timing only where this map is the lower one. One of four base maps selected by EGR and TGV state; that the switching module is EGR is inferred.</description>
   </table>
+  <table type="3D" name="Primary Ignition (TGV Open, AVCS Active)" category="Ignition Timing//Base Timing" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="1" storageaddress="0x02e1fe">
+   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
+    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
+  </table>
+  <table type="3D" name="Primary Ignition (TGV Closed, AVCS Active)" category="Ignition Timing//Base Timing" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="1" storageaddress="0x02df3e">
+   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
+    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
+  </table>
+  <table type="3D" name="Primary Ignition (TGV Open, AVCS Inactive)" category="Ignition Timing//Base Timing" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="1" storageaddress="0x02e35e">
+   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
+    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
+  </table>
+  <table type="3D" name="Primary Ignition (TGV Closed, AVCS Inactive)" category="Ignition Timing//Base Timing" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="1" storageaddress="0x02e09e">
+   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
+    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
+  </table>
   <table type="2D" name="Minimum Ignition Timing (Coolant)" category="Ignition Timing//Base Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x02dbaa">
    <scaling units="degrees BTDC" expression="x/2" to_byte="x*2" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
    <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x035da0" logparam="P2">
@@ -6035,50 +6079,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Limits, by requested amount and coolant, how much the throttle model may add air to make up for retarded spark (TGVs not closed). Large compensation is cut more when cold. Leave alone unless you know the model. On 2017+ ROMs edit the "(Alt)" version instead.</description>
-  </table>
-  <table type="3D" name="Primary Ignition (TGV Closed, AVCS Active)" category="Torque &amp; Throttle//Torque Model" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="4" storageaddress="0x02df3e">
-   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
-   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
-    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
-    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
-  </table>
-  <table type="3D" name="Primary Ignition (TGV Closed, AVCS Inactive)" category="Torque &amp; Throttle//Torque Model" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="4" storageaddress="0x02e09e">
-   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
-   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
-    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
-    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
-  </table>
-  <table type="3D" name="Primary Ignition (TGV Open, AVCS Active)" category="Torque &amp; Throttle//Torque Model" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="4" storageaddress="0x02e1fe">
-   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
-   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
-    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
-    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
-  </table>
-  <table type="3D" name="Primary Ignition (TGV Open, AVCS Inactive)" category="Torque &amp; Throttle//Torque Model" storagetype="uint8" endian="big" sizex="16" sizey="22" userlevel="4" storageaddress="0x02e35e">
-   <scaling units="degrees" expression="(x-32)/2" to_byte="x*2+32" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
-   <table type="X Axis" name="Engine Load" storagetype="uint16" endian="big" storageaddress="0x02df1e">
-    <scaling category="Default" units="g/rev" expression="x/256*0.010344" to_byte="x/0.010344*256" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
-    <scaling category="%" units="%" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x02def2" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
   </table>
   <table type="3D" name="Volumetric Efficiency (TGV Closed)" category="Airflow &amp; Engine Model//Airflow / Load Model" storagetype="uint16" endian="big" sizex="16" sizey="22" userlevel="3" storageaddress="0x029144">
    <scaling units="VE %" expression="x/327.68" to_byte="x*327.68" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
@@ -20816,6 +20816,22 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024f5a">
    <table type="Y Axis" storageaddress="0x024f4a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03015a">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe9a">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0302ba">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02fffa">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02fb06">
    <table type="Y Axis" storageaddress="0x038600" />
   </table>
@@ -22387,22 +22403,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x02432c">
    <table type="X Axis" storageaddress="0x02431c" />
    <table type="Y Axis" storageaddress="0x02430c" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe9a">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02fffa">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03015a">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0302ba">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02b3d4">
    <table type="X Axis" storageaddress="0x02b3b4" />
@@ -26272,6 +26272,22 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bb8a">
    <table type="Y Axis" storageaddress="0x02bb7a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038122">
    <table type="Y Axis" storageaddress="0x040e44" />
   </table>
@@ -27686,22 +27702,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
   <table name="Spark Air Compensation Limiter Baro Factor" storageaddress="0x011b08">
    <table type="X Axis" storageaddress="0x011b88" />
    <table type="Y Axis" storageaddress="0x011af8" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0335c4">
    <table type="X Axis" storageaddress="0x0335a4" />
@@ -31045,6 +31045,22 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bb8a">
    <table type="Y Axis" storageaddress="0x02bb7a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038122">
    <table type="Y Axis" storageaddress="0x040e44" />
   </table>
@@ -32683,22 +32699,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0335c4">
    <table type="X Axis" storageaddress="0x0335a4" />
@@ -36238,6 +36238,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bd42">
    <table type="Y Axis" storageaddress="0x02bd32" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038516">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -37888,22 +37904,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0337a8">
    <table type="X Axis" storageaddress="0x033788" />
@@ -41704,6 +41704,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bd42">
    <table type="Y Axis" storageaddress="0x02bd32" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038516">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -43310,22 +43326,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0337a8">
    <table type="X Axis" storageaddress="0x033788" />
@@ -47162,6 +47162,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d242">
    <table type="Y Axis" storageaddress="0x02d232" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03a1a6">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -48881,22 +48897,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035420">
    <table type="X Axis" storageaddress="0x035400" />
@@ -52757,6 +52757,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d242">
    <table type="Y Axis" storageaddress="0x02d232" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03a1a6">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -54432,22 +54448,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035420">
    <table type="X Axis" storageaddress="0x035400" />
@@ -58277,6 +58277,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d4a2">
    <table type="Y Axis" storageaddress="0x02d492" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03bcb6">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -59996,22 +60012,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035920">
    <table type="X Axis" storageaddress="0x035900" />
@@ -63882,6 +63882,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d4a2">
    <table type="Y Axis" storageaddress="0x02d492" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03bcb6">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -65579,22 +65595,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035920">
    <table type="X Axis" storageaddress="0x035900" />
@@ -68969,6 +68969,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x031c72">
    <table type="Y Axis" storageaddress="0x031c62" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03fbd2">
+   <table type="X Axis" storageaddress="0x03f8f2" />
+   <table type="Y Axis" storageaddress="0x03f8c6" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03f912">
+   <table type="X Axis" storageaddress="0x03f8f2" />
+   <table type="Y Axis" storageaddress="0x03f8c6" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03fd32">
+   <table type="X Axis" storageaddress="0x03f8f2" />
+   <table type="Y Axis" storageaddress="0x03f8c6" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03fa72">
+   <table type="X Axis" storageaddress="0x03f8f2" />
+   <table type="Y Axis" storageaddress="0x03f8c6" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03f57e">
    <table type="Y Axis" storageaddress="0x04949c" />
   </table>
@@ -70375,22 +70391,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Spark Air Compensation Limiter Baro Factor" storageaddress="0x011b08">
    <table type="X Axis" storageaddress="0x011b88" />
    <table type="Y Axis" storageaddress="0x011af8" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03f912">
-   <table type="X Axis" storageaddress="0x03f8f2" />
-   <table type="Y Axis" storageaddress="0x03f8c6" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03fa72">
-   <table type="X Axis" storageaddress="0x03f8f2" />
-   <table type="Y Axis" storageaddress="0x03f8c6" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03fbd2">
-   <table type="X Axis" storageaddress="0x03f8f2" />
-   <table type="Y Axis" storageaddress="0x03f8c6" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03fd32">
-   <table type="X Axis" storageaddress="0x03f8f2" />
-   <table type="Y Axis" storageaddress="0x03f8c6" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x03a60c">
    <table type="X Axis" storageaddress="0x03a5ec" />
@@ -73429,6 +73429,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bd42">
    <table type="Y Axis" storageaddress="0x02bd32" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
+   <table type="X Axis" storageaddress="0x03888a" />
+   <table type="Y Axis" storageaddress="0x03885e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038516">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -75079,22 +75095,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0388aa">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038a0a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038b6a">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038cca">
-   <table type="X Axis" storageaddress="0x03888a" />
-   <table type="Y Axis" storageaddress="0x03885e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0337a8">
    <table type="X Axis" storageaddress="0x033788" />
@@ -78950,6 +78950,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d242">
    <table type="Y Axis" storageaddress="0x02d232" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
+   <table type="X Axis" storageaddress="0x03a51a" />
+   <table type="Y Axis" storageaddress="0x03a4ee" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03a1a6">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -80669,22 +80685,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03a53a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03a69a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03a7fa">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03a95a">
-   <table type="X Axis" storageaddress="0x03a51a" />
-   <table type="Y Axis" storageaddress="0x03a4ee" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035420">
    <table type="X Axis" storageaddress="0x035400" />
@@ -84467,6 +84467,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bb8a">
    <table type="Y Axis" storageaddress="0x02bb7a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038736">
+   <table type="X Axis" storageaddress="0x038456" />
+   <table type="Y Axis" storageaddress="0x03842a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x038476">
+   <table type="X Axis" storageaddress="0x038456" />
+   <table type="Y Axis" storageaddress="0x03842a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038896">
+   <table type="X Axis" storageaddress="0x038456" />
+   <table type="Y Axis" storageaddress="0x03842a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x0385d6">
+   <table type="X Axis" storageaddress="0x038456" />
+   <table type="Y Axis" storageaddress="0x03842a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x0380e2">
    <table type="Y Axis" storageaddress="0x040e04" />
   </table>
@@ -86045,22 +86061,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x038476">
-   <table type="X Axis" storageaddress="0x038456" />
-   <table type="Y Axis" storageaddress="0x03842a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x0385d6">
-   <table type="X Axis" storageaddress="0x038456" />
-   <table type="Y Axis" storageaddress="0x03842a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038736">
-   <table type="X Axis" storageaddress="0x038456" />
-   <table type="Y Axis" storageaddress="0x03842a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x038896">
-   <table type="X Axis" storageaddress="0x038456" />
-   <table type="Y Axis" storageaddress="0x03842a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x033584">
    <table type="X Axis" storageaddress="0x033564" />
@@ -89662,6 +89662,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02d4a2">
    <table type="Y Axis" storageaddress="0x02d492" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
+   <table type="X Axis" storageaddress="0x03c02a" />
+   <table type="Y Axis" storageaddress="0x03bffe" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03bcb6">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -91381,22 +91397,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03c04a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03c1aa">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03c30a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03c46a">
-   <table type="X Axis" storageaddress="0x03c02a" />
-   <table type="Y Axis" storageaddress="0x03bffe" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x035920">
    <table type="X Axis" storageaddress="0x035900" />
@@ -95195,6 +95195,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024f5a">
    <table type="Y Axis" storageaddress="0x024f4a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03015a">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe9a">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0302ba">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02fffa">
+   <table type="X Axis" storageaddress="0x02fe7a" />
+   <table type="Y Axis" storageaddress="0x02fe4e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02fb06">
    <table type="Y Axis" storageaddress="0x038600" />
   </table>
@@ -96766,22 +96782,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x02432c">
    <table type="X Axis" storageaddress="0x02431c" />
    <table type="Y Axis" storageaddress="0x02430c" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe9a">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02fffa">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03015a">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0302ba">
-   <table type="X Axis" storageaddress="0x02fe7a" />
-   <table type="Y Axis" storageaddress="0x02fe4e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02b3d4">
    <table type="X Axis" storageaddress="0x02b3b4" />
@@ -100316,6 +100316,22 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x02bb8a">
    <table type="Y Axis" storageaddress="0x02bb7a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
+   <table type="X Axis" storageaddress="0x038496" />
+   <table type="Y Axis" storageaddress="0x03846a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x038122">
    <table type="Y Axis" storageaddress="0x040e44" />
   </table>
@@ -101730,22 +101746,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
   <table name="Spark Air Compensation Limiter Baro Factor" storageaddress="0x011b08">
    <table type="X Axis" storageaddress="0x011b88" />
    <table type="Y Axis" storageaddress="0x011af8" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x0384b6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x038616">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x038776">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x0388d6">
-   <table type="X Axis" storageaddress="0x038496" />
-   <table type="Y Axis" storageaddress="0x03846a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x0335c4">
    <table type="X Axis" storageaddress="0x0335a4" />
@@ -104421,6 +104421,22 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    <table type="X Axis" storageaddress="0x035668" />
    <table type="Y Axis" storageaddress="0x035663" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02e1be">
+   <table type="X Axis" storageaddress="0x02dede" />
+   <table type="Y Axis" storageaddress="0x02deb2" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02defe">
+   <table type="X Axis" storageaddress="0x02dede" />
+   <table type="Y Axis" storageaddress="0x02deb2" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02e31e">
+   <table type="X Axis" storageaddress="0x02dede" />
+   <table type="Y Axis" storageaddress="0x02deb2" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02e05e">
+   <table type="X Axis" storageaddress="0x02dede" />
+   <table type="Y Axis" storageaddress="0x02deb2" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02db6a">
    <table type="Y Axis" storageaddress="0x035d60" />
   </table>
@@ -105338,22 +105354,6 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
     <scaling units="multiplier" expression="x/8192" to_byte="x*8192" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
    </table>
    <description>Version of Spark Air Compensation Limiter used while the TGVs are closed. On 2017+ ROMs edit the "(Alt)" version instead.</description>
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02defe">
-   <table type="X Axis" storageaddress="0x02dede" />
-   <table type="Y Axis" storageaddress="0x02deb2" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02e05e">
-   <table type="X Axis" storageaddress="0x02dede" />
-   <table type="Y Axis" storageaddress="0x02deb2" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02e1be">
-   <table type="X Axis" storageaddress="0x02dede" />
-   <table type="Y Axis" storageaddress="0x02deb2" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02e31e">
-   <table type="X Axis" storageaddress="0x02dede" />
-   <table type="Y Axis" storageaddress="0x02deb2" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x029104">
    <table type="X Axis" storageaddress="0x0290e4" />
@@ -108089,6 +108089,22 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x023d86">
    <table type="Y Axis" storageaddress="0x023d76" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02ecea">
+   <table type="X Axis" storageaddress="0x02ea0a" />
+   <table type="Y Axis" storageaddress="0x02e9de" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02ea2a">
+   <table type="X Axis" storageaddress="0x02ea0a" />
+   <table type="Y Axis" storageaddress="0x02e9de" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02ee4a">
+   <table type="X Axis" storageaddress="0x02ea0a" />
+   <table type="Y Axis" storageaddress="0x02e9de" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02eb8a">
+   <table type="X Axis" storageaddress="0x02ea0a" />
+   <table type="Y Axis" storageaddress="0x02e9de" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02e696">
    <table type="Y Axis" storageaddress="0x03718c" />
   </table>
@@ -109531,22 +109547,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x023158">
    <table type="X Axis" storageaddress="0x023148" />
    <table type="Y Axis" storageaddress="0x023138" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02ea2a">
-   <table type="X Axis" storageaddress="0x02ea0a" />
-   <table type="Y Axis" storageaddress="0x02e9de" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02eb8a">
-   <table type="X Axis" storageaddress="0x02ea0a" />
-   <table type="Y Axis" storageaddress="0x02e9de" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02ecea">
-   <table type="X Axis" storageaddress="0x02ea0a" />
-   <table type="Y Axis" storageaddress="0x02e9de" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02ee4a">
-   <table type="X Axis" storageaddress="0x02ea0a" />
-   <table type="Y Axis" storageaddress="0x02e9de" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x029f68">
    <table type="X Axis" storageaddress="0x029f48" />
@@ -112788,6 +112788,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024122">
    <table type="Y Axis" storageaddress="0x024112" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02f086">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02edc6">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02f1e6">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ef26">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02ea32">
    <table type="Y Axis" storageaddress="0x037528" />
   </table>
@@ -114230,22 +114246,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x0234f4">
    <table type="X Axis" storageaddress="0x0234e4" />
    <table type="Y Axis" storageaddress="0x0234d4" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02edc6">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ef26">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02f086">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02f1e6">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02a304">
    <table type="X Axis" storageaddress="0x02a2e4" />
@@ -117487,6 +117487,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024f5a">
    <table type="Y Axis" storageaddress="0x024f4a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03011a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe5a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03027a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ffba">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02fac6">
    <table type="Y Axis" storageaddress="0x0385c0" />
   </table>
@@ -118998,22 +119014,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x02432c">
    <table type="X Axis" storageaddress="0x02431c" />
    <table type="Y Axis" storageaddress="0x02430c" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe5a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ffba">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03011a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03027a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02b394">
    <table type="X Axis" storageaddress="0x02b374" />
@@ -121916,6 +121916,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x031c72">
    <table type="Y Axis" storageaddress="0x031c62" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03fbce">
+   <table type="X Axis" storageaddress="0x03f8ee" />
+   <table type="Y Axis" storageaddress="0x03f8c2" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03f90e">
+   <table type="X Axis" storageaddress="0x03f8ee" />
+   <table type="Y Axis" storageaddress="0x03f8c2" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03fd2e">
+   <table type="X Axis" storageaddress="0x03f8ee" />
+   <table type="Y Axis" storageaddress="0x03f8c2" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03fa6e">
+   <table type="X Axis" storageaddress="0x03f8ee" />
+   <table type="Y Axis" storageaddress="0x03f8c2" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x03f57a">
    <table type="Y Axis" storageaddress="0x049498" />
   </table>
@@ -123322,22 +123338,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Spark Air Compensation Limiter Baro Factor" storageaddress="0x011b08">
    <table type="X Axis" storageaddress="0x011b88" />
    <table type="Y Axis" storageaddress="0x011af8" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x03f90e">
-   <table type="X Axis" storageaddress="0x03f8ee" />
-   <table type="Y Axis" storageaddress="0x03f8c2" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x03fa6e">
-   <table type="X Axis" storageaddress="0x03f8ee" />
-   <table type="Y Axis" storageaddress="0x03f8c2" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03fbce">
-   <table type="X Axis" storageaddress="0x03f8ee" />
-   <table type="Y Axis" storageaddress="0x03f8c2" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03fd2e">
-   <table type="X Axis" storageaddress="0x03f8ee" />
-   <table type="Y Axis" storageaddress="0x03f8c2" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x03a608">
    <table type="X Axis" storageaddress="0x03a5e8" />
@@ -126313,6 +126313,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024122">
    <table type="Y Axis" storageaddress="0x024112" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02f086">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02edc6">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02f1e6">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ef26">
+   <table type="X Axis" storageaddress="0x02eda6" />
+   <table type="Y Axis" storageaddress="0x02ed7a" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02ea32">
    <table type="Y Axis" storageaddress="0x037528" />
   </table>
@@ -127755,22 +127771,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x0234f4">
    <table type="X Axis" storageaddress="0x0234e4" />
    <table type="Y Axis" storageaddress="0x0234d4" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02edc6">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ef26">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x02f086">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x02f1e6">
-   <table type="X Axis" storageaddress="0x02eda6" />
-   <table type="Y Axis" storageaddress="0x02ed7a" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02a304">
    <table type="X Axis" storageaddress="0x02a2e4" />
@@ -131012,6 +131012,22 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Purge Injector Minimum Pulse Margin" storageaddress="0x024f5a">
    <table type="Y Axis" storageaddress="0x024f4a" />
   </table>
+  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03011a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe5a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03027a">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
+  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ffba">
+   <table type="X Axis" storageaddress="0x02fe3a" />
+   <table type="Y Axis" storageaddress="0x02fe0e" />
+  </table>
   <table name="Minimum Ignition Timing (Coolant)" storageaddress="0x02fac6">
    <table type="Y Axis" storageaddress="0x0385c0" />
   </table>
@@ -132523,22 +132539,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Spark Air Compensation Limiter" storageaddress="0x02432c">
    <table type="X Axis" storageaddress="0x02431c" />
    <table type="Y Axis" storageaddress="0x02430c" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Active)" storageaddress="0x02fe5a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Closed, AVCS Inactive)" storageaddress="0x02ffba">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Active)" storageaddress="0x03011a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
-  </table>
-  <table name="Primary Ignition (TGV Open, AVCS Inactive)" storageaddress="0x03027a">
-   <table type="X Axis" storageaddress="0x02fe3a" />
-   <table type="Y Axis" storageaddress="0x02fe0e" />
   </table>
   <table name="Volumetric Efficiency (TGV Closed)" storageaddress="0x02b394">
    <table type="X Axis" storageaddress="0x02b374" />

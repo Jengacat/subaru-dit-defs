@@ -102,12 +102,13 @@
  <scaling name="% fuel (trim deviation) uint8" units="% fuel (trim deviation)" toexpr="x/2.56" frexpr="x*2.56" format="%0.1f" min="0" max="99.6094" inc="0.4" storagetype="uint8" endian="big" />
  <scaling name="microseconds uint8" units="microseconds" toexpr="x*8" frexpr="x/8" format="%0.0f" min="0" max="2040" inc="8" storagetype="uint8" endian="big" />
  <scaling name="g/rev uint16" units="g/rev" toexpr="x*0.00005050390625" frexpr="x*19800.4486039" format="%0.2f" min="0" max="3.30977" inc="0.05" storagetype="uint16" endian="big" />
+ <scaling name="degrees uint8" units="degrees" toexpr="(x-32)/2" frexpr="x*2+32" format="%0.1f" min="-16" max="111.5" inc="0.5" storagetype="uint8" endian="big" />
  <scaling name="ms uint8" units="ms" toexpr="x*0.1041667" frexpr="x/0.1041667" format="%0.2f" min="0" max="26.5625" inc="0.1" storagetype="uint8" endian="big" />
  <scaling name="degrees int8" units="degrees" toexpr="x/2" frexpr="x*2" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="int8" endian="big" />
- <scaling name="degrees uint8" units="degrees" toexpr="(x-128)/2" frexpr="x*2+128" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="uint8" endian="big" />
+ <scaling name="degrees uint8 #2" units="degrees" toexpr="(x-128)/2" frexpr="x*2+128" format="%0.1f" min="-64" max="63.5" inc="0.5" storagetype="uint8" endian="big" />
  <scaling name="degrees int16 #2" units="degrees" toexpr="x*100/512" frexpr="x*512/100" format="%0.1f" min="-6400" max="6399.8" inc="0.2" storagetype="int16" endian="big" />
  <scaling name="RPM per pass int16" units="RPM per pass" toexpr="x/5.12" frexpr="x*5.12" format="%0.1f" min="-6400" max="6399.8" inc="1" storagetype="int16" endian="big" />
- <scaling name="degrees uint8 #2" units="degrees" toexpr="x*0.3515625" frexpr="x/0.3515625" format="%0.2f" min="0" max="89.6484" inc="0.35" storagetype="uint8" endian="big" />
+ <scaling name="degrees uint8 #3" units="degrees" toexpr="x*0.3515625" frexpr="x/0.3515625" format="%0.2f" min="0" max="89.6484" inc="0.35" storagetype="uint8" endian="big" />
  <scaling name="DAM uint8" units="DAM" toexpr="x/16" frexpr="x*16" format="%0.3f" min="0" max="1" inc="0.0625" storagetype="uint8" endian="big" />
  <scaling name="DAM uint8 #2" units="DAM" toexpr="x/256" frexpr="x*256" format="%0.4f" min="0" max="0.996094" inc="0.0039" storagetype="uint8" endian="big" />
  <scaling name="count uint16" units="count" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big" />
@@ -134,7 +135,6 @@
  <scaling name="combustion mode uint8" units="combustion mode" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="1" storagetype="uint8" endian="big" />
  <scaling name="% (32768  100) uint16" units="% (32768 = 100)" toexpr="x/327.68" frexpr="x*327.68" format="%0.1f" min="0" max="199.997" inc="0.5" storagetype="uint16" endian="big" />
  <scaling name="degrees retard uint16" units="degrees retard" toexpr="x/512" frexpr="x*512" format="%0.1f" min="0" max="127.998" inc="0.5" storagetype="uint16" endian="big" />
- <scaling name="degrees uint8 #3" units="degrees" toexpr="(x-32)/2" frexpr="x*2+32" format="%0.1f" min="-16" max="111.5" inc="0.5" storagetype="uint8" endian="big" />
  <scaling name="multiplier int8" units="multiplier" toexpr="x/128" frexpr="x*128" format="%0.2f" min="-1" max="0.992188" inc="0.01" storagetype="int8" endian="big" />
  <scaling name="RPM uint8 #4" units="RPM" toexpr="x*12.5" frexpr="x/12.5" format="%0.0f" min="0" max="3187.5" inc="1" storagetype="uint8" endian="big" />
  <scaling name="% of full-load torque uint8" units="% of full-load torque" toexpr="x/2.56" frexpr="x*2.56" format="%0.1f" min="0" max="99.6094" inc="0.4" storagetype="uint8" endian="big" />
@@ -79137,6 +79137,26 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Base (upper-limit) ignition timing map used while the pedal is pressed, EGR is active and the TGVs are closed. The ECU fires the lower of this map and Primary Ignition plus knock correction advance and fine learning (then feedback knock correction and retards apply), so raising cells adds timing only where this map is the lower one. One of four base maps selected by EGR and TGV state; that the switching module is EGR is inferred.</description>
  </table>
+ <table name="Primary Ignition (TGV Open, AVCS Active)" category="02.01 Ignition Timing - Base Timing" type="3D" level="4" scaling="degrees uint8">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
+  <description>Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
+ </table>
+ <table name="Primary Ignition (TGV Closed, AVCS Active)" category="02.01 Ignition Timing - Base Timing" type="3D" level="4" scaling="degrees uint8">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
+  <description>Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
+ </table>
+ <table name="Primary Ignition (TGV Open, AVCS Inactive)" category="02.01 Ignition Timing - Base Timing" type="3D" level="4" scaling="degrees uint8">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
+  <description>Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
+ </table>
+ <table name="Primary Ignition (TGV Closed, AVCS Inactive)" category="02.01 Ignition Timing - Base Timing" type="3D" level="4" scaling="degrees uint8">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
+  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
+  <description>Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
+ </table>
  <table name="Minimum Ignition Timing (Coolant)" category="02.01 Ignition Timing - Base Timing" type="2D" level="2" scaling="degrees BTDC int8">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees F uint16" />
   <description>Lowest timing the ECU will fire, by coolant temperature, used with the pedal pressed and the throttle between about 3 % and 46 % open; otherwise Minimum Ignition Timing applies. Lowering it allows more retard.</description>
@@ -79185,7 +79205,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint8 #2" />
   <description>Share of the TGV-closed coolant timing compensation that applies, by engine speed and load.</description>
  </table>
- <table name="Timing Request Enrichment Retard" category="02.02 Ignition Timing - Timing Compensations" type="3D" level="2" scaling="degrees uint8">
+ <table name="Timing Request Enrichment Retard" category="02.02 Ignition Timing - Timing Compensations" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Speed" type="X Axis" elements="9" scaling="RPM uint16" />
   <table name="Engine Load" type="Y Axis" elements="3" scaling="g/rev uint8" />
   <description>Retard ramped into the timing request while open-loop power enrichment is active, by load and rpm. The ECU fires the lower of Base Timing and request + knock advance.</description>
@@ -79202,12 +79222,12 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Filtered RPM Change" type="Y Axis" elements="5" scaling="RPM per pass int16" />
   <description>Timing added or removed according to how fast engine speed is changing, which looks like an rpm-oscillation (surge) damper.</description>
  </table>
- <table name="Knock Correction Advance Max A (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #2">
+ <table name="Knock Correction Advance Max A (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>First part of the knock correction advance (timing added as DAM rises), by rpm and load, for TGVs open; blended with the TGV Closed table and scaled by KCA DAM Curve A. It is added to the Primary Ignition request, not to the Base Timing map: the ECU fires the lower of Base Timing and Primary + knock advance + fine learning, so raising it adds timing only where that sum is still below Base Timing.</description>
  </table>
- <table name="Knock Correction Advance Max A (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #2">
+ <table name="Knock Correction Advance Max A (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>First part of the knock correction advance (timing added as DAM rises), by rpm and load, for TGVs closed; blended with the TGV Open table and scaled by KCA DAM Curve A. It is added to the Primary Ignition request, not to the Base Timing map: the ECU fires the lower of Base Timing and Primary + knock advance + fine learning, so raising it adds timing only where that sum is still below Base Timing.</description>
@@ -79221,12 +79241,12 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  <table name="DAM Step-Up Knock-Free Events" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="count uint16">
   <description>Combustion events without knock needed before DAM may step up.</description>
  </table>
- <table name="Knock Correction Advance Max B (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #2">
+ <table name="Knock Correction Advance Max B (TGV Open)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>Second part of the knock correction advance, by rpm and load, for TGVs open. The total available advance is Max A plus Max B; it raises the Primary Ignition side of the timing limit and can never push fired timing above the Base Timing map.</description>
  </table>
- <table name="Knock Correction Advance Max B (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #2">
+ <table name="Knock Correction Advance Max B (TGV Closed)" category="02.03 Ignition Timing - Knock Control" type="3D" level="4" scaling="degrees uint8 #3">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>Second part of the knock correction advance, by rpm and load, for TGVs closed. Like part A it raises the Primary Ignition side of the timing limit and can never push fired timing above the Base Timing map.</description>
@@ -79239,19 +79259,19 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Dynamic Advance Multiplier" type="Y Axis" elements="17" scaling="DAM uint8" />
   <description>How much of Knock Correction Advance Max B is applied at each DAM value. Like part A it acts on the Primary Ignition side of the timing limit, never above Base Timing; keep the axis increasing.</description>
  </table>
- <table name="FBKC Maximum Retard" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #2">
+ <table name="FBKC Maximum Retard" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Largest amount of timing feedback knock correction can pull. The live knock retard never goes below minus this value, and it applies to all cylinders at once. Raising it allows more protective retard.</description>
  </table>
- <table name="FBKC Retard Step (Knock, State 0x0E)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #2">
+ <table name="FBKC Retard Step (Knock, State 0x0E)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the main knock case. Applied once per combustion event, to all cylinders (there is no per-cylinder knock retard).</description>
  </table>
- <table name="FBKC Retard Step (Knock, State 7)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #2">
+ <table name="FBKC Retard Step (Knock, State 7)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Timing pulled by feedback knock correction for each knock event detected above Knock Threshold, in the second main-knock case (an extra internal condition is set). Applied once per combustion event.</description>
  </table>
- <table name="FBKC Recovery Step" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #2">
+ <table name="FBKC Recovery Step" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Timing given back by feedback knock correction per combustion event in the non-knock states other than normal knock-free running: when rpm is outside the FBKC window (for example below FBKC Window RPM Minimum), in the closed-pedal / low-load state, and in a few other special states. Inside the window, after knock stops the correction is held for 100 knock-free events and then recovered by FBKC Recovery Step (State 0x0F), not by this value.</description>
  </table>
- <table name="FBKC Recovery Step (State 0x0F)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #2">
+ <table name="FBKC Recovery Step (State 0x0F)" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Timing given back by feedback knock correction per combustion event after a long knock-free stretch (about 100 events since the last knock). Larger values recover faster.</description>
  </table>
  <table name="FBKC Window RPM Maximum" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="RPM uint16">
@@ -79304,7 +79324,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  <table name="Knock Event Feedback Correction Threshold" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees int8 #2">
   <description>Knocking cylinders are summed while feedback knock correction is at or below this.</description>
  </table>
- <table name="Knock Event Feedback Correction Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #2">
+ <table name="Knock Event Feedback Correction Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #3">
   <description>Once summing, feedback knock correction must recover this far above the threshold to stop.</description>
  </table>
  <table name="Knock Event Cylinder Count Limit (Fine Learning)" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="count uint8">
@@ -79316,7 +79336,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  <table name="FLKC Range Boundary RPM 2" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="RPM uint16">
   <description>One of the six rpm boundaries that split fine learning knock correction (FLKC) into rpm ranges. Keep them in increasing order.</description>
  </table>
- <table name="Knock Event Fine Learning Correction Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #2">
+ <table name="Knock Event Fine Learning Correction Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #3">
   <description>Once summing, fine learning knock correction must recover this far above the threshold to stop.</description>
  </table>
  <table name="Knock Event Low Timing Floor" category="02.03 Ignition Timing - Knock Control" type="3D" level="1" scaling="degrees BTDC int8">
@@ -79391,30 +79411,30 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
  <table name="FLKC Range RPM Hysteresis" category="02.03 Ignition Timing - Knock Control" type="1D" level="2" scaling="RPM uint16">
   <description>Rpm hysteresis used when switching between fine learning knock correction rpm ranges, to stop flicking between cells at a boundary.</description>
  </table>
- <table name="Base Timing DAM Blend (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Timing offset added to base timing only at high pedal, blended by DAM with Base Timing DAM Blend (DAM 1); this table applies at DAM 0. 32 = no change, 0.5-degree steps. Not the knock correction advance (renamed from Knock Correction Advance DAM 0/1).</description>
  </table>
- <table name="Base Timing DAM Blend (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Timing offset added to base timing only at high pedal, blended by DAM with Base Timing DAM Blend (DAM 0); this table applies at DAM 1. 32 = no change, 0.5-degree steps. Not the knock correction advance (renamed from Knock Correction Advance DAM 0/1).</description>
  </table>
- <table name="Base Timing DAM Blend B (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend B (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Timing offset added to base timing in a high-pedal, enrichment-limited condition in one combustion mode, blended with Base Timing DAM Blend B (DAM 1) by DAM; this table applies at DAM 0. 32 = no change, 0.5-degree steps.</description>
  </table>
- <table name="Base Timing DAM Blend B (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend B (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="2" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Timing offset added to base timing in a high-pedal, enrichment-limited condition in one combustion mode, blended with Base Timing DAM Blend B (DAM 0) by DAM; this table applies at DAM 1. 32 = no change, 0.5-degree steps.</description>
  </table>
- <table name="FBKC Retard Step (Secondary Knock, State 0x0D)" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #2">
+ <table name="FBKC Retard Step (Secondary Knock, State 0x0D)" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #3">
   <description>Timing pulled per event by feedback knock correction when the secondary knock detector fires.</description>
  </table>
- <table name="FBKC Retard Step (Secondary Knock, State 6)" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #2">
+ <table name="FBKC Retard Step (Secondary Knock, State 6)" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees uint8 #3">
   <description>Timing pulled per event by feedback knock correction when the secondary knock detector fires (variant with an extra internal condition set).</description>
  </table>
  <table name="FLKC Counted-Cell Learned Value Threshold" category="02.03 Ignition Timing - Knock Control" type="2D" level="1" scaling="degrees (FLKC) int16">
@@ -79589,14 +79609,14 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   </table>
   <description>Knock intensity (sum of the three strongest knock-channel ratios to their background, 3.0 = all at background) (by rpm) above which a knock event in slot 4 counts as knock and triggers feedback knock retard; used while the nominal (short) knock window is in use. Higher = less sensitive. Which cylinder slot 4 is has not been mapped.</description>
  </table>
- <table name="Base Timing DAM Blend Alternate (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="1" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend Alternate (DAM 0)" category="02.03 Ignition Timing - Knock Control" type="3D" level="1" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Alternate DAM-blended timing offset (DAM 0 side) for base timing. 32 = no change.
 
 Weighted (16 - DAM)/16.</description>
  </table>
- <table name="Base Timing DAM Blend Alternate (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="1" scaling="degrees uint8 #3">
+ <table name="Base Timing DAM Blend Alternate (DAM 1)" category="02.03 Ignition Timing - Knock Control" type="3D" level="1" scaling="degrees uint8">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Alternate DAM-blended timing offset (DAM 1 side) for base timing. 32 = no change.
@@ -80006,7 +80026,7 @@ Weighted DAM/16.</description>
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #3" />
   <description>Limits how fast the timing request may climb back to the closed-pedal target just after the pedal is released, by rpm. Lower values give a softer return.</description>
  </table>
- <table name="Decel Fuel Cut Resume Timing Retard" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="2D" level="2" scaling="degrees uint8">
+ <table name="Decel Fuel Cut Resume Timing Retard" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="2D" level="2" scaling="degrees uint8 #2">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees F uint16" />
   <description>Short timing retard by coolant temperature, applied for a few combustion events when fuel comes back after decel fuel cut because rpm fell to the resume point with the pedal still closed; then ramped out. Softens the fuel-return bump. 128 = no change.</description>
  </table>
@@ -80212,11 +80232,11 @@ B0CC &gt;&gt; 8 is subtracted from the final timing sum while the A/C Cut Timing
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16" />
   <description>Maximum timing allowed with the pedal fully released (idle and deceleration), by rpm and load, TGV-open side; blended with Ignition Timing Cap (Pedal Released, TGV Closed) by how far the TGVs are open. Never limits timing with the pedal pressed.</description>
  </table>
- <table name="Closed-Pedal Timing Target" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="2D" level="2" scaling="degrees uint8 #3">
+ <table name="Closed-Pedal Timing Target" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="2D" level="2" scaling="degrees uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #2" />
   <description>Ignition timing target by rpm with the pedal released (idle and coasting) on this manual car; coolant, intake-air and post-start corrections are added. The ECU fires the lower of this and the Pedal Released Base Timing map; it is also fired directly during a scan-tool timing check.</description>
  </table>
- <table name="Closed-Pedal Timing Target (AT Drive Range)" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="2D" level="2" scaling="degrees uint8 #3">
+ <table name="Closed-Pedal Timing Target (AT Drive Range)" category="02.06 Ignition Timing - Idle &amp; Closed-Pedal Timing" type="2D" level="2" scaling="degrees uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #2" />
   <description>AT version of Closed-Pedal Timing Target, used with the pedal released while the transmission is probably in a drive range.</description>
  </table>
@@ -81582,26 +81602,6 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Barometric Pressure" type="X Axis" elements="8" scaling="psia uint16" />
   <table name="Multiplier" type="Y Axis" elements="8" scaling="multiplier uint16 #5" />
   <description>Barometric-pressure factor on Spark Air Compensation Limiter (later software versions).</description>
- </table>
- <table name="Primary Ignition (TGV Closed, AVCS Active)" category="04.04 Torque &amp; Throttle - Torque Model" type="3D" level="1" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
-  <description>Knock-limited ignition timing by rpm and load for TGVs closed while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
- </table>
- <table name="Primary Ignition (TGV Closed, AVCS Inactive)" category="04.04 Torque &amp; Throttle - Torque Model" type="3D" level="1" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
-  <description>Knock-limited ignition timing by rpm and load for TGVs closed while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
- </table>
- <table name="Primary Ignition (TGV Open, AVCS Active)" category="04.04 Torque &amp; Throttle - Torque Model" type="3D" level="1" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
-  <description>Knock-limited ignition timing by rpm and load for TGVs open while the cams are under AVCS control. With the knock correction advance and fine learning added it forms one side of the timing limit: the ECU fires the lower of this sum and the Base Timing map.</description>
- </table>
- <table name="Primary Ignition (TGV Open, AVCS Inactive)" category="04.04 Torque &amp; Throttle - Torque Model" type="3D" level="1" scaling="degrees uint8 #3">
-  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
-  <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
-  <description>Knock-limited ignition timing by rpm and load for TGVs open while AVCS is not controlling (start-up, hold or fault), blended in when AVCS drops out. With knock correction advance and fine learning added it forms one side of the timing limit; the ECU fires the lower of this sum and the Base Timing map.</description>
  </table>
  <table name="Volumetric Efficiency (TGV Closed)" category="05.01 Airflow &amp; Engine Model - Airflow / Load Model" type="3D" level="2" scaling="VE % uint16">
   <table name="Manifold Pressure" type="X Axis" elements="16" scaling="psia uint16 #2" />
@@ -83542,17 +83542,17 @@ Unit: rpm x 5.12.</description>
  <table name="EGR Active Threshold Hysteresis" category="08.01 EGR &amp; TGV - EGR" type="1D" level="2" scaling="% EGR uint8 #2">
   <description>How far below EGR Active Threshold the target EGR rate must fall before EGR counts as inactive again.</description>
  </table>
- <table name="EGR Timing Advance (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8">
+ <table name="EGR Timing Advance (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Extra timing advance requested while EGR is active with the TGVs closed, by rpm and load, scaled by how much EGR is flowing. It is added to the Primary Ignition request, so it reaches the spark only where that request (plus knock advance) is below the Base Timing (EGR Active) map, never above it.</description>
  </table>
- <table name="EGR Timing Advance DAM Term (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8">
+ <table name="EGR Timing Advance DAM Term (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Extra EGR timing advance that is weighted in by DAM, TGVs closed.</description>
  </table>
- <table name="EGR Timing Advance DAM Term (TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8">
+ <table name="EGR Timing Advance DAM Term (TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Extra EGR timing advance that is weighted in by DAM, TGVs open.</description>
@@ -83561,12 +83561,12 @@ Unit: rpm x 5.12.</description>
   <table name="Dynamic Advance Multiplier" type="Y Axis" elements="10" scaling="DAM uint8" />
   <description>How much of the DAM term applies, by DAM (128 = all of it; 0 = off, as on the 2.0 WRX).</description>
  </table>
- <table name="EGR Timing Advance (TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8">
+ <table name="EGR Timing Advance (TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Extra timing advance requested while EGR is active with the TGVs open, by rpm and load, scaled by how much EGR is flowing. It is added to the Primary Ignition request, so it reaches the spark only where that request (plus knock advance) is below the Base Timing (EGR Active) map, never above it.</description>
  </table>
- <table name="EGR Coolant Timing Adjustment (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8">
+ <table name="EGR Coolant Timing Adjustment (TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="2" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Timing adjustment by rpm and load while EGR is active and the TGVs are closed, scaled by EGR Coolant Timing Adjustment Coolant Multiplier so it acts only on a cooler engine. It is added to both base timing and the timing request, so it moves the fired timing directly.</description>
@@ -83672,22 +83672,22 @@ Unit: rpm x 5.12.</description>
   <table name="Pressure" type="Y Axis" elements="8" scaling="psia uint16 #2" />
   <description>How long, by manifold pressure, the EGR tip-out cap is held after a pedal tip-out.</description>
  </table>
- <table name="EGR Timing Advance (Multi-Injection, TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8">
+ <table name="EGR Timing Advance (Multi-Injection, TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Multi-injection copy of EGR Timing Advance (TGV Closed).</description>
  </table>
- <table name="EGR Timing Advance (Multi-Injection, TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8">
+ <table name="EGR Timing Advance (Multi-Injection, TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>Multi-injection copy of EGR Timing Advance (TGV Open).</description>
  </table>
- <table name="EGR Timing Advance DAM Term (Multi-Injection, TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8">
+ <table name="EGR Timing Advance DAM Term (Multi-Injection, TGV Closed)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>As the EGR DAM term, with multiple injection.</description>
  </table>
- <table name="EGR Timing Advance DAM Term (Multi-Injection, TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8">
+ <table name="EGR Timing Advance DAM Term (Multi-Injection, TGV Open)" category="08.01 EGR &amp; TGV - EGR" type="3D" level="1" scaling="degrees uint8 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint16" />
   <table name="Engine Speed" type="Y Axis" elements="22" scaling="RPM uint16" />
   <description>As the EGR DAM term, with multiple injection.</description>

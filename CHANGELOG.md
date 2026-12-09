@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Primary Ignition maps moved to Ignition Timing → Base Timing, at the beginner level.** The four Primary Ignition
+  tables (TGV open / closed, AVCS active / inactive) were under Torque & Throttle → Torque Model and only visible at
+  the higher user levels. They are the knock-limited side of the timing: the ECU fires the lower of Base Timing (with
+  its compensations) and Primary Ignition plus the knock correction advance and fine learning. In stock, Primary
+  Ignition is the lower side at high load, so Primary Ignition together with Knock Correction Advance Max is what sets
+  wide-open-throttle timing. They now sit right after the four Base Timing maps, visible at every user level, in the
+  2.0, 1.6, Ascent and Legacy / Outback XT definitions (RomRaider and EcuFlash). Atlas calls these
+  "Ignition → Primary".
+
 ## v0.9.4-beta (2026-12-08)
 
 - **New: 27 more Ascent and Legacy / Outback XT ROMs (FA24 Early), and AV9D100E.** Every Ascent and Legacy XT

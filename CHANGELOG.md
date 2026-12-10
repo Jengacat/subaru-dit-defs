@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.6-beta (2026-12-09)
 
 - **SUBUDS is in RomRaider.** The SUBUDS logger protocol is part of RomRaider since **1.2.0** (released 2026-12-09), so
   `logger/DIT_Logger_SUBUDS.xml` works with a stock RomRaider download. No more test builds from my fork; if you used

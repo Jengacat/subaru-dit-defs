@@ -121,7 +121,7 @@ Before every flash, check the checksum with `checksum/checksum.py verify fixed.b
 """,
     'Logging': """
 - `SUBUDS/DIT_Logger_SUBUDS.xml`: every SH and RH850 ECU, on a stock ROM, with trouble codes and learned values. It
-  needs a RomRaider build with the SUBUDS protocol.
+  needs RomRaider 1.2.0 or later.
 - `FA20DIT/`, `FB16DIT/` and `FA20_Early/`: the stock SSM logger files for RomRaider 1.1.1 (the 1.6 uses the FA20DIT
   file; `FA24_Early_Logger.xml` is the 2019–2022 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
 - FA24DIT (RH850): SUBUDS only.
@@ -214,7 +214,7 @@ def cmd_build(version, out):
                         packed += 1
             if kind == 'Logging':
                 z.writestr(top + '/FA24DIT/README.md', 'The RH850 ECUs have no SSM logger: use '
-                           '`../SUBUDS/DIT_Logger_SUBUDS.xml` with a RomRaider build that has the SUBUDS protocol.\n')
+                           '`../SUBUDS/DIT_Logger_SUBUDS.xml` with RomRaider 1.2.0 or later.\n')
         rows.append('| %s | `%s.zip` |' % (WHAT[kind], top))
         print('%s: %d files, %.1f MB' % (zp, packed, os.path.getsize(zp) / 1e6))
     top = 'subaru-dit-defs_%s_Universal' % version

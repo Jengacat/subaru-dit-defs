@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **New ROM: LHBK230G (2023 Outback XT, CVT)**, in the `FA24DIT_*` files. It was read from a car with FastECU. Its
+  layout is the same as LHBK230H's (1,271 tables, 311 DTCs), and the only calibration difference is one value pair
+  that isn't defined. The ECU refused to hand out two small blocks that aren't calibration, so a read of this ECU is
+  for editing definitions and viewing, not for flashing back.
+
 ## v0.9.7-beta (2026-12-10)
 
 - **New switch: Torque Monitor Cross-Check Disable** (Torque Limits & Engine Protection, level 1), on every 2.0 DIT,

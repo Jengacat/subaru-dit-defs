@@ -41,7 +41,8 @@ LHBKC30M (2023, 6MT); LHBP400b (2024, 6MT); LHBP301c (2024, CVT); LHBT210V (2026
 and, year unknown: LHBH720D, LHBKC20P, LHBP300d, LHBT130h (6MT); LHBH740A, LHBH800A, LHBHA00A, LHBHB00A, LHBKC20R,
 LHBKC20L, LHBP100e, LHBP100a, LHBT120a, LHBT120g, LHBT110a (CVT).
 
-Ascent and Legacy / Outback XT, supported (11, all CVT): LHBK240Y (2023 Ascent); LHBK240G (2023 Legacy / Outback XT);
+Ascent and Legacy / Outback XT, supported (12, all CVT): LHBK240Y (2023 Ascent); LHBK240G (2023 Legacy / Outback XT);
+LHBK230G (2023 Outback XT);
 LHBKG01H, LHBKG00H, LHBKG01G (2024 Outback XT); LHBR200G, LHBR300G (2025 Legacy / Outback XT); and, year unknown,
 model from the calibration: LHBP201A (Ascent), LHBK230H (Legacy / Outback XT), LHBK240Z and LHBK231Z (Ascent,
 unconfirmed).

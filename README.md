@@ -130,7 +130,7 @@ The SSM files above don't cover the **RH850 ECU** (2022+ WRX, 2023+ Ascent and L
 logging over CAN. It logs through SUBUDS, with the same `DIT_Logger_SUBUDS.xml` and the logger
 protocol **RH850**: 97 parameters, the values the ECU itself publishes as UDS data identifiers (knock corrections,
 DAM, target boost, wastegate, wideband lambda, cams and OCVs, throttle and pedal, switches and more), at each ROM's
-own addresses, on all 35 supported RH850 ROMs. RomRaider's OBD protocol still logs the standard OBD-II parameters.
+own addresses, on all 36 supported RH850 ROMs. RomRaider's OBD protocol still logs the standard OBD-II parameters.
 Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subuds).
 
 The **logging patch** (an edit to the ROM's SSM table that added the extra parameters) is retired: SUBUDS logs the same
@@ -552,7 +552,7 @@ Outback XT (RH850 ECU, next section).
 </details>
 
 <details>
-<summary><b>Ascent and Legacy / Outback XT 2023+ (FA24DIT, RH850 ECU)</b>: 11 ROMs, 2023–2025 (first release, read the notes below)</summary>
+<summary><b>Ascent and Legacy / Outback XT 2023+ (FA24DIT, RH850 ECU)</b>: 12 ROMs, 2023–2025 (first release, read the notes below)</summary>
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
@@ -562,6 +562,7 @@ Outback XT (RH850 ECU, next section).
 | Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR200G | 1300 | 312 |
 | Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR300G | 1300 | 312 |
 | Legacy / Outback XT 2.4 | not confirmed | CVT | not confirmed | LHBK230H | 1271 | 311 |
+| Outback XT 2.4 | 2023 | CVT | USA | LHBK230G | 1271 | 311 |
 | Outback XT 2.4 | 2024 | CVT | USA | LHBKG00H | 1290 | 312 |
 | Outback XT 2.4 | 2024 | CVT | USA | LHBKG01G | 1290 | 312 |
 | Outback XT 2.4 | 2024 | CVT | USA | **LHBKG01H** | 1290 | 312 |

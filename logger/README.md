@@ -106,7 +106,7 @@ allows without any unlock, and it only reads: it changes nothing in the ROM or i
 * [RomRaider 1.2.0](https://github.com/RomRaider/RomRaider/releases) or later. If you used the test builds from my
   RomRaider fork, switch to 1.2.0: it has everything they had.
 * `DIT_Logger_SUBUDS.xml` from this folder: one file for every supported ROM (the 256 2.0, 1.6 and 2019–2022 Ascent
-  ROMs, the sixteen 2020–2022 Legacy / Outback XT ROMs, the 20 ROMs of the 2013–2015 Forester XT and all 35 RH850 ROMs).
+  ROMs, the sixteen 2020–2022 Legacy / Outback XT ROMs, the 20 ROMs of the 2013–2015 Forester XT and all 36 RH850 ROMs).
   The release has a copy too; this folder always has the latest.
 * The same J2534 cable as for SSM.
 
@@ -157,11 +157,11 @@ so the SSM files above don't apply to them. They log through SUBUDS, with the sa
 1. Load the file and choose **RH850** as the logger protocol. This ECU takes the SUBUDS requests only on CAN ID
    0x7A2 (0x7E0 answers OBD services only); the RH850 protocol's module (ECU, ticked by itself) talks on 0x7A2.
 2. Connect. RomRaider identifies the ECU by its ID (UDS identifier F182) and shows the 97 parameters with that ECU's
-   own addresses. All 35 supported RH850 ROMs are covered.
+   own addresses. All 36 supported RH850 ROMs are covered.
 
 **Learning Table Values** (Tools menu) works on this ECU too: fine learning knock correction (4 rpm bands x 5 load
 bands), A/F learning (2 x 5), DAM and the four learned cam positions, at each ROM's own addresses (checked by running
-all 35 ROMs' own code). Open your ROM in RomRaider's editor first to see its rpm and load ranges on the rows and
+all 36 ROMs' own code). Open your ROM in RomRaider's editor first to see its rpm and load ranges on the rows and
 columns.
 
 The 97 parameters are the values the ECU itself publishes as UDS data identifiers (mode 22): feedback and fine-learning

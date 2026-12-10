@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.7-beta (2026-12-10)
 
 - **New switch: Torque Monitor Cross-Check Disable** (Torque Limits & Engine Protection, level 1), on every 2.0 DIT,
   1.6 DIT, FA24 early and Legacy XT definition. The ECU checks Requested Torque and the other torque tables against

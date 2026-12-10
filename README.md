@@ -142,10 +142,9 @@ it like any other ROM; the patch's tool, specs and logger files are in [v0.9.5.1
 | Folder | Contents |
 |---|---|
 | `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). `FA20_Early_RomRaider.xml`: the 2013–2015 Forester XT (SH7059 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
-| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are made for FastECU; EcuFlash can only open a 3 MB copy of those ROMs. The 2013–2015 Forester XT files are `FA20_Early_*`, with their own base. |
+| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are for FastECU only: EcuFlash can't open those ROMs. The 2013–2015 Forester XT files are `FA20_Early_*`, with their own base. |
 | `logger/` | `DIT_Logger_SUBUDS.xml`: SUBUDS logging for every ROM in the lists (RomRaider 1.2.0 or later; protocols SH725XX and RH850), with trouble codes and learned values. `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6), `FA24_Early_Logger.xml` (the same for the 2019–2022 Ascent; the Legacy / Outback XT has no SSM) and `FA20_Early_Logger.xml` (the 2013–2015 Forester XT). |
 | `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 1.5 MB (2013–2015 Forester XT), 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
-| `tools/ef_view.py`, `tools/ef_view.ps1` | RH850 ROMs only (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): make the 3 MB copy of a ROM that EcuFlash can open, and merge the edited copy back with the checksum fixed. |
 | `docs/guide/` | [The tuning guide](docs/guide/README.md): workflows, how the logic works, appendices and a table reference. |
 | `extras/can/` | The CAN dictionary: every frame the ECU receives and sends, for 100 of the 2.0 and 1.6 ROMs (`FA20DIT_CAN_RAM.csv` lists them), with a DBC for CAN tools and each signal's RAM address per ROM. `FA24_Early_CAN.*`: a first pass for the Ascent, which uses different frame IDs. `FA24DIT_CAN.dbc`: the 2022+ WRX (read from the WRX; not checked on the RH850 Ascent and Legacy / Outback XT). |
 
@@ -571,8 +570,8 @@ Outback XT (RH850 ECU, next section).
 
 These cars moved to the same RH850 ECU as the 2022+ WRX, with the same software line: 98–99.7 % of their functions
 are the WRX ROMs' own. **Use the `FA24DIT_*` files** and
-read [2022+ WRX: what's different](docs/WRX_2022plus.md); everything in it (ROM size, checksum, EcuFlash's 3 MB
-copy, FastECU) applies to these ROMs too. The calibration is their own: only about a third of it matches the WRX.
+read [2022+ WRX: what's different](docs/WRX_2022plus.md); everything in it (ROM size, checksum, RomRaider and
+FastECU) applies to these ROMs too. The calibration is their own: only about a third of it matches the WRX.
 
 The 2023 Ascent and Legacy / Outback XT builds (LHBK2…) have no second set of surge damping phase factors above
 1800 RPM, so those tables and their RPM split aren't in their files. One fewer DTC there: P0047 isn't in their
@@ -691,8 +690,7 @@ Every table whose unit depends on the system has both an imperial and a metric s
   rule is not yet proven on a car (see the [2022+ WRX guide](docs/WRX_2022plus.md)). The "(Monitor)" tables are copies the ECU's
   torque monitor reads: keep each one equal to its main table, or the monitor can close the throttle (see the
   [definitions README](definitions/README.md#notes-on-individual-roms)). Some codes in the DTC list have no name yet.
-  Its EcuFlash-format files are only fully usable in FastECU: EcuFlash can't load the right memory model for these
-  ROMs and needs the 3 MB copy.
+  Its EcuFlash-format files are for FastECU: EcuFlash can't open these ROMs, so edit them in RomRaider or FastECU.
 - **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 500–600
   entries per ROM so far. No logger file yet. See the notes under its ROM list.
 - **Ascent files renamed.** The Ascent and Legacy / Outback XT now use the FA24 Early files: their RomRaider

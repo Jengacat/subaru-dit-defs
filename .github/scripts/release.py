@@ -50,8 +50,7 @@ def ecuflash(unit):
     return {
         'FA20DIT': [(f, None) for f in (e + 'FA20DIT_*', e + 'FA24_Early_*')] + read,
         'FB16DIT': [(e + 'FB16DIT_*', None)] + read,
-        'FA24DIT': [(e + 'FA24DIT_*', None), ('tools/ef_view.py', None), ('tools/ef_view.ps1', None),
-                    ('docs/WRX_2022plus.md', None)],
+        'FA24DIT': [(e + 'FA24DIT_*', None), ('docs/WRX_2022plus.md', None)],
         'FA20_Early': [(e + 'FA20_Early_*', None)],
     }
 
@@ -105,8 +104,8 @@ STEPS = {
     'EcuFlash': """
 Copy the whole folder for your ECU into one folder under your EcuFlash metadata folder: the base file(s) and your
 calibration ID's file must sit together (the 2019–2022 Ascent and 2020–2022 Legacy / Outback XT files build on the FA20DIT
-base, which is in the same folder). On the RH850 (FA24DIT) EcuFlash itself only opens a 3 MB copy made with
-`ef_view.py`: see `WRX_2022plus.md`. The 2013–2015 Forester XT (FA20_Early) files use EcuFlash's built-in SH7059
+base, which is in the same folder). The RH850 (FA24DIT) files are for FastECU only: EcuFlash can't open
+those ROMs (see `WRX_2022plus.md`). The 2013–2015 Forester XT (FA20_Early) files use EcuFlash's built-in SH7059
 memory model.
 
 Before every flash, fix and check the checksum with `checksum/checksum.py fix edited.bin fixed.bin`, then

@@ -13,26 +13,14 @@ everything here applies to their ROMs too. Read this before you start; the suppo
   It needs [RomRaider 1.1.1](https://github.com/RomRaider/RomRaider/releases) or later, which can load a checksum
   module from the definition folder (my change, [RomRaider pull request #248](https://github.com/RomRaider/RomRaider/pull/248));
   RomRaider 1.0.0 and 1.1.0 can't open the ROMs with it.
-- **FastECU, or EcuFlash with a copy.** The EcuFlash-format files (`FA24DIT_*_EcuFlash.xml`) are made for
-  **FastECU**, which opens the full image with them (see FastECU below). EcuFlash itself (1.44) can't load the right memory model
-  for these ROMs: none of its built-in models is the size of these images, so it only opens a 3 MB copy (every table
-  is in the first 1 MB). To use EcuFlash anyway, make the copy, edit and save it, then merge it back; the merge fixes
-  the checksum:
-
-  ```
-  python3 tools/ef_view.py view  stock.bin  stock_view.bin
-  python3 tools/ef_view.py merge stock.bin  stock_view.bin  edited.bin
-  ```
-
-  (`powershell -ExecutionPolicy Bypass -File tools\ef_view.ps1 …` on Windows, same arguments.) **Never flash the
-  view copy**: it lacks the end of the image. Install the base file and your ROM's file as for the other ECUs
-  (`FA24DIT_BASE_EcuFlash.xml`, or `FA24DIT_BASE_METRIC_EcuFlash.xml`, plus `FA24DIT_<calibration ID>_EcuFlash.xml`).
-- **FastECU** reads the EcuFlash files and opens the full image directly, no copy needed. Its checksum module for
+- **No EcuFlash.** EcuFlash can't open these ROMs: none of its built-in memory models is the size of these images.
+  Edit them in RomRaider or FastECU. The EcuFlash-format files (`FA24DIT_*_EcuFlash.xml`) are for **FastECU**: the base
+  file (`FA24DIT_BASE_EcuFlash.xml`, or `FA24DIT_BASE_METRIC_EcuFlash.xml`) plus `FA24DIT_<calibration ID>_EcuFlash.xml`.
+- **FastECU** reads the EcuFlash-format files and opens the full image directly. Its checksum module for
   this ECU is in FastECU's current source (merged in
   [miikasyvanen/FastECU#166](https://github.com/miikasyvanen/FastECU/pull/166), not in a FastECU release yet): with the vehicle set to "WRX 2.4 DIT (VB)" it corrects the sum on save. Otherwise use the
   checksum tool.
-- **The three tools agree:** the same edit saved in RomRaider, FastECU and EcuFlash gives the same file as the
-  checksum tool. Whether the ECU accepts it is not yet tested.
+- **The tools agree:** the same edit saved in RomRaider and FastECU gives the same file as the checksum tool. Whether the ECU accepts it is not yet tested.
 - **DTCs** have one switch per code (enabled or not): this ECU has no separate fail-safe bit per code.
 - **Drive modes.** Tables marked Drive Mode 1–4 follow the SI-Drive mode the ECU receives over CAN (1 Default,
   2 Sport, 3 Intelligent, 4 Sport Sharp; the names of 2–4 are inferred from the older platform). The manual ROMs

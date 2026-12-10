@@ -60,25 +60,14 @@ first.
 
 Writing to the ECU with EcuFlash has not been tested on this ECU yet.
 
-## 2022+ WRX (FA24DIT files): made for FastECU
+## 2022+ WRX (FA24DIT files): for FastECU only
 
 `FA24DIT_BASE_EcuFlash.xml` (Metric: `FA24DIT_BASE_METRIC_EcuFlash.xml`) plus `FA24DIT_<calibration ID>_EcuFlash.xml`
 for each supported 2022+ WRX ROM (the list is in the main README).
 
-**As they are, these files are only fully compatible with FastECU.** FastECU opens the full 4032 KB image with them
-(set its EcuFlash definitions folder to `Imperial/` or `Metric/`), and built from its current source (not a release yet) it also corrects the checksum on save
-([miikasyvanen/FastECU#166](https://github.com/miikasyvanen/FastECU/pull/166)).
-EcuFlash itself can't load the right memory model: it only opens a ROM through one of its built-in models, and none is
-the size of these images (the full image gives "Unknown ROM Image"). The files name its 3 MB model
-**Generic3072K**, so EcuFlash can open a copy of the first 3 MB; every table is in the first 1 MB, so the copy shows
-the whole calibration. To edit in EcuFlash anyway (tested in 1.44.4870), install the files as above (for example under
-`rommetadata\subaru\FA24DIT\`) and:
-
-1. `python3 tools/ef_view.py view stock.bin stock_view.bin` (or `tools\ef_view.ps1` with the same arguments).
-2. Open `stock_view.bin` in EcuFlash, edit, save.
-3. `python3 tools/ef_view.py merge stock.bin stock_view.bin edited.bin`: writes the full 4032 KB image with the
-   checksum corrected, and refuses a copy made from a different image.
-
-**Never flash the view copy.** The files have no checksum module; the merge step does that job. DTCs show one table
-per code (enabled or disabled); flip one with Increment ( `]` ) as above. FastECU reads these same files and opens the
-full image without a copy (see the [2022+ WRX guide](../../docs/WRX_2022plus.md)).
+**These files are for FastECU only.** FastECU opens the full 4032 KB image with them (set its EcuFlash definitions
+folder to `Imperial/` or `Metric/`), and built from its current source (not a release yet) it also corrects the checksum
+on save ([miikasyvanen/FastECU#166](https://github.com/miikasyvanen/FastECU/pull/166)). EcuFlash itself can't open
+these ROMs: it only opens a ROM through one of its built-in memory models, and none is the size of these images (the
+full image gives "Unknown ROM Image"). Edit them in FastECU or RomRaider. DTCs show one table per code (enabled or
+disabled). See the [2022+ WRX guide](../../docs/WRX_2022plus.md).

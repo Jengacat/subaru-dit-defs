@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **No EcuFlash for the RH850 ROMs (2022+ WRX, 2023+ Ascent and Legacy / Outback XT).** EcuFlash has no memory model
+  for these 4032 KB ROMs, and the 3 MB copy was only a workaround, so I no longer offer it: `tools/ef_view.py` and
+  `ef_view.ps1` are removed, and the READMEs, the 2022+ WRX guide and the file headers now say to edit these ROMs in
+  RomRaider or FastECU. The `FA24DIT_*_EcuFlash.xml` files stay; they are for FastECU, which opens the full ROM. No
+  table changed.
+
 ## v0.9.6-beta (2026-12-09)
 
 - **SUBUDS is in RomRaider.** The SUBUDS logger protocol is part of RomRaider since **1.2.0** (released 2026-12-09), so

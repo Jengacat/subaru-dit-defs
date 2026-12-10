@@ -5163,6 +5163,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    </table>
    <description>Maximum target torque by DAM (knock learning) and rpm, in the same lowest-wins limit as Maximum Torque (IAT). Losing DAM lowers the torque target and so the boost target.</description>
   </table>
+  <table type="BitwiseSwitch" name="Torque Monitor Cross-Check Disable" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storageaddress="0x04009e" userlevel="1">
+   <bit position="0" name="Disabled" />
+   <description>On: the torque monitor stops comparing the main torque path with its Monitor copy. Turn it on when Requested Torque (or another table with a Monitor copy) is changed without the matching Monitor table; otherwise a mismatch over 0.05 Nm latches a torque fail-safe until restart.</description>
+  </table>
   <table type="2D" name="Rev/Boost Limit Torque (Base)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="11" userlevel="2" storageaddress="0x01b7b4">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -22114,6 +22118,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01dda0" />
    <table type="Y Axis" storageaddress="0x01dd9a" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x044306" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01dc50">
    <table type="Y Axis" storageaddress="0x01dc0e" />
   </table>
@@ -27398,6 +27403,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    <table type="X Axis" storageaddress="0x02a142" />
    <table type="Y Axis" storageaddress="0x02a118" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x04dfde" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x024360">
    <table type="Y Axis" storageaddress="0x02431e" />
   </table>
@@ -32318,6 +32324,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x04dfde" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x024360">
    <table type="Y Axis" storageaddress="0x02431e" />
   </table>
@@ -37521,6 +37528,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x0502a2" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x0243a0">
    <table type="Y Axis" storageaddress="0x02435e" />
   </table>
@@ -42943,6 +42951,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x0502a2" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x0243a0">
    <table type="Y Axis" storageaddress="0x02435e" />
   </table>
@@ -48455,6 +48464,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x051f36" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bd78">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -54006,6 +54016,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x051f36" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bd78">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -59570,6 +59581,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x053a66" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bfd8">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -65153,6 +65165,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x053a66" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bfd8">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -70075,6 +70088,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="X Axis" storageaddress="0x0300ae" />
    <table type="Y Axis" storageaddress="0x030084" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x05875a" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x02a2cc">
    <table type="Y Axis" storageaddress="0x02a28a" />
   </table>
@@ -74712,6 +74726,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x0502a2" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x0243a0">
    <table type="Y Axis" storageaddress="0x02435e" />
   </table>
@@ -80243,6 +80258,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x051f36" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bd78">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -85680,6 +85696,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x04df9e" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x024360">
    <table type="Y Axis" storageaddress="0x02431e" />
   </table>
@@ -90955,6 +90972,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Torque ceiling of the knock torque cap while its trigger a trigger is set and the selector flag is clear, by engine speed (no limit at the top of the scale).</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x053a66" />
   <table type="2D" name="Maximum Torque (Knock Cap, Trigger A, Selector)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="21" userlevel="3" storageaddress="0x02bfd8">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -96493,6 +96511,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01dda0" />
    <table type="Y Axis" storageaddress="0x01dd9a" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x044306" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01dc50">
    <table type="Y Axis" storageaddress="0x01dc0e" />
   </table>
@@ -101442,6 +101461,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    <table type="X Axis" storageaddress="0x02a142" />
    <table type="Y Axis" storageaddress="0x02a118" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x04dfde" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x024360">
    <table type="Y Axis" storageaddress="0x02431e" />
   </table>
@@ -105171,6 +105191,7 @@ Knock-detection background step for event slot 4, frequency channel 8.</descript
    </table>
    <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x04005e" />
   <table name="Pedal Limits Disable" storageaddress="0x04eb3b" />
   <table name="Vehicle Speed Limit (Pedal)" storageaddress="0x04f08a">
    <table type="Y Axis" storageaddress="0x04f08e" />
@@ -109258,6 +109279,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01d5e0" />
    <table type="Y Axis" storageaddress="0x01d5da" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x042932" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01d490">
    <table type="Y Axis" storageaddress="0x01d44e" />
   </table>
@@ -113957,6 +113979,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01d5e0" />
    <table type="Y Axis" storageaddress="0x01d5da" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x042cce" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01d490">
    <table type="Y Axis" storageaddress="0x01d44e" />
   </table>
@@ -118725,6 +118748,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01dda0" />
    <table type="Y Axis" storageaddress="0x01dd9a" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x0442c6" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01dc50">
    <table type="Y Axis" storageaddress="0x01dc0e" />
   </table>
@@ -123022,6 +123046,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="X Axis" storageaddress="0x0300ae" />
    <table type="Y Axis" storageaddress="0x030084" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x058756" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x02a2cc">
    <table type="Y Axis" storageaddress="0x02a28a" />
   </table>
@@ -127482,6 +127507,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01d5e0" />
    <table type="Y Axis" storageaddress="0x01d5da" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x042cce" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01d490">
    <table type="Y Axis" storageaddress="0x01d44e" />
   </table>
@@ -132250,6 +132276,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <table type="X Axis" storageaddress="0x01dda0" />
    <table type="Y Axis" storageaddress="0x01dd9a" />
   </table>
+  <table name="Torque Monitor Cross-Check Disable" storageaddress="0x0442c6" />
   <table name="Rev/Boost Limit Torque (Base)" storageaddress="0x01dc50">
    <table type="Y Axis" storageaddress="0x01dc0e" />
   </table>

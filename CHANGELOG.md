@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New switch: Torque Monitor Cross-Check Disable** (Torque Limits & Engine Protection, level 1), on every 2.0 DIT,
+  1.6 DIT, FA24 early and Legacy XT definition. The ECU checks Requested Torque and the other torque tables against
+  their Monitor copies; if you change a main table without the matching Monitor table and the two differ by more than
+  about 0.05 Nm, it can latch a torque fail-safe (target torque cut to about zero) until the next restart. Turn the
+  switch on to skip that check, or keep each Monitor table identical to its main table. The ECU's processor, memory
+  and supervisor self-checks feed the same fail-safe and have no switch; they are not affected by table edits.
 - **No EcuFlash for the RH850 ROMs (2022+ WRX, 2023+ Ascent and Legacy / Outback XT).** EcuFlash has no memory model
   for these 4032 KB ROMs, and the 3 MB copy was only a workaround, so I no longer offer it: `tools/ef_view.py` and
   `ef_view.ps1` are removed, and the READMEs, the 2022+ WRX guide and the file headers now say to edit these ROMs in

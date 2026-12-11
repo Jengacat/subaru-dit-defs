@@ -6,6 +6,15 @@
   layout is the same as LHBK230H's (1,271 tables, 311 DTCs), and the only calibration difference is one value pair
   that isn't defined. The ECU refused to hand out two small blocks that aren't calibration, so a read of this ECU is
   for editing definitions and viewing, not for flashing back.
+- **Knock tables are named by cylinder** on the 2.0 DIT, 1.6 DIT and FA24 Early definitions. "Event 1–4" is now
+  "Cylinder 1–4": the ECU numbers its knock events through the firing order 1-3-2-4, so the event number is the
+  cylinder. The two knock threshold sets are renamed "Full Window" → **Extended Window** and "Short Window" →
+  **Standard Window**. Values, addresses and units are unchanged; each description notes the old name, so edits
+  carried over from an older definition can still be matched.
+- **Fixed: a garbled sentence** in the Knock Background Window Step descriptions ("does not yet known as knock" now
+  reads "does not read as knock").
+- **Imperial EcuFlash files** label the fuel injector reference pressure 43.5 psi (it read 0.3 MPa). Metric is
+  unchanged.
 
 ## v0.9.7-beta (2026-12-10)
 

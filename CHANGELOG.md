@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.7.1-beta (2026-12-11)
 
 - **New ROM: LHBK230G (2023 Outback XT, CVT)**, in the `FA24DIT_*` files. It was read from a car with FastECU. Its
   layout is the same as LHBK230H's (1,271 tables, 311 DTCs), and the only calibration difference is one value pair

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.7.2-beta (2026-12-11)
+
+- **Fixed: the same garbled sentence on the RH850 files** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT). The Knock
+  Background Window Step descriptions in `FA24DIT_RomRaider.xml` and the two FA24DIT base EcuFlash files now read
+  "does not read as knock", as the other definitions have since v0.9.7.1-beta. Nothing else changed.
+
 ## v0.9.7.1-beta (2026-12-11)
 
 - **New ROM: LHBK230G (2023 Outback XT, CVT)**, in the `FA24DIT_*` files. It was read from a car with FastECU. Its

@@ -116,6 +116,7 @@
  <scaling name="count uint16" units="count" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big" />
  <scaling name="DAM per step count uint16" units="DAM per step count" toexpr="x*90/16777216" frexpr="x*16777216/90" format="%0.4f" min="0" max="0.351557" inc="0.0005" storagetype="uint16" endian="big" />
  <scaling name="FLKC cell (5 x rpm range  load range) uint8" units="FLKC cell (5 x rpm range + load range)" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="1" storagetype="uint8" endian="big" />
+ <scaling name="1  on 0  off uint8" units="1 = on, 0 = off" toexpr="x/170" frexpr="x*170" format="%0.0f" min="0" max="1" inc="1" storagetype="uint8" endian="big" />
  <scaling name="flag (1  set) uint8" units="flag (1 = set)" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="1" storagetype="uint8" endian="big" />
  <scaling name="zone index (5 x rpm band  load band) uint8" units="zone index (5 x rpm band + load band)" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="1" storagetype="uint8" endian="big" />
  <scaling name="degrees (FLKC) int16" units="degrees (FLKC)" toexpr="x*0.001373291015625" frexpr="x*256/0.3515625" format="%0.2f" min="-45" max="44.9986" inc="0.1" storagetype="int16" endian="big" />
@@ -79399,6 +79400,9 @@ Weighted DAM/16.</description>
  <table name="DAM Step Gain (FLKC Cell)" category="02.03 Ignition Timing - Knock Control" type="2D" level="3" scaling="DAM per step count uint16">
   <table name="FLKC Cell" type="Y Axis" elements="35" scaling="FLKC cell (5 x rpm range  load range) uint8" />
   <description>How strongly each fine-knock-learning step moves DAM, per FLKC learning cell (index = 5 x rpm range + load range, 0-34; index 0 is the lowest rpm and load cell). Larger values make DAM move faster when the ECU learns knock in that cell; 0 means that cell never moves DAM. Purpose is inferred.</description>
+ </table>
+ <table name="DAM Key-On Reset Enable" category="02.03 Ignition Timing - Knock Control" type="1D" level="1" scaling="1  on 0  off uint8">
+  <description>1 = on, 0 = off. When on, each key-on puts DAM back to DAM Initial Value if it is at or above it, clears the fine knock learning, and lets DAM relearn faster for a short while. Turn it off to keep the learned DAM and fine knock learning from one drive to the next. The ECU only treats one exact value as on, so use 1 or 0.</description>
  </table>
  <table name="FBKC Maximum Retard" category="02.03 Ignition Timing - Knock Control" type="1D" level="3" scaling="degrees uint8 #3">
   <description>Largest amount of timing feedback knock correction can pull. The live knock retard never goes below minus this value, and it applies to all cylinders at once. Raising it allows more protective retard.</description>

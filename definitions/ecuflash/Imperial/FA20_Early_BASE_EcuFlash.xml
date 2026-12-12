@@ -17,7 +17,7 @@
   <flashmethod />
   <checksummodule />
  </romid>
- <scaling name="g/s at 0.3 MPa (ECU reference) uint16" units="g/s at 0.3 MPa (ECU reference)" toexpr="7610.3/x" frexpr="7610.3/x" format="%0.3f" min="0.116126" max="7610.3" inc="0.01" storagetype="uint16" endian="big" />
+ <scaling name="g/s at 0.3 MPa (ECU reference) uint16" units="g/s at 43.5 psi (ECU reference)" toexpr="7610.3/x" frexpr="7610.3/x" format="%0.3f" min="0.116126" max="7610.3" inc="0.01" storagetype="uint16" endian="big" />
  <scaling name="microseconds int16" units="microseconds" toexpr="x*0.8" frexpr="x/0.8" format="%0.1f" min="-26214.4" max="26213.6" inc="0.8" storagetype="int16" endian="big" />
  <scaling name="psi uint16" units="psi" toexpr="x*0.0884730" frexpr="x/0.0884730" format="%0.0f" min="0" max="5798.08" inc="25" storagetype="uint16" endian="big" />
  <scaling name="multiplier uint16" units="multiplier" toexpr="x/256" frexpr="x*256" format="%0.3f" min="0" max="255.996" inc="0.004" storagetype="uint16" endian="big" />
@@ -28,7 +28,7 @@
  <scaling name="degrees F uint16" units="degrees F" toexpr="(x/409.6-40)*1.8+32" frexpr="((x-32)/1.8+40)*409.6" format="%0.0f" min="-40" max="247.996" inc="2" storagetype="uint16" endian="big" />
  <scaling name="deg crank (HPFP frame) uint16" units="deg crank (HPFP frame)" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="1" storagetype="uint16" endian="big" />
  <scaling name="RPM uint16" units="RPM" toexpr="x*50" frexpr="x/50" format="%0.0f" min="0" max="3.27675e+06" inc="50" storagetype="uint16" endian="big" />
- <scaling name="us (injector pulse 0.3 MPa ref incl. latency) uint16" units="us (injector pulse, 0.3 MPa ref, incl. latency)" toexpr="x*6.4" frexpr="x/6.4" format="%0.0f" min="0" max="419424" inc="50" storagetype="uint16" endian="big" />
+ <scaling name="us (injector pulse 0.3 MPa ref incl. latency) uint16" units="us (injector pulse, 43.5 psi ref, incl. latency)" toexpr="x*6.4" frexpr="x/6.4" format="%0.0f" min="0" max="419424" inc="50" storagetype="uint16" endian="big" />
  <scaling name="gain uint16" units="gain" toexpr="x" frexpr="x" format="%0.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big" />
  <scaling name="g/rev air (at Injector Scaling 2918) uint16" units="g/rev air (at Injector Scaling 2918)" toexpr="x*0.0012268" frexpr="x/0.0012268" format="%0.2f" min="0" max="80.3983" inc="0.05" storagetype="uint16" endian="big" />
  <scaling name="RPM uint16 #2" units="RPM" toexpr="x*0.1953125" frexpr="x/0.1953125" format="%0.0f" min="0" max="12799.8" inc="50" storagetype="uint16" endian="big" />
@@ -51,7 +51,7 @@
  <scaling name="gain uint8 #2" units="gain" toexpr="x" frexpr="x" format="%0.0f" min="0" max="255" inc="4" storagetype="uint8" endian="big" />
  <scaling name="multiplier uint8 #2" units="multiplier" toexpr="x/256" frexpr="x*256" format="%0.3f" min="0" max="0.996094" inc="0.004" storagetype="uint8" endian="big" />
  <scaling name="RPM uint8 #3" units="RPM" toexpr="x*0.1953125" frexpr="x/0.1953125" format="%0.0f" min="0" max="49.8047" inc="50" storagetype="uint8" endian="big" />
- <scaling name="us (pulse at 0.3 MPa reference) uint16" units="us (pulse at 0.3 MPa reference)" toexpr="(x-32768)*3.2" frexpr="x/3.2+32768" format="%0.0f" min="-104858" max="104854" inc="16" storagetype="uint16" endian="big" />
+ <scaling name="us (pulse at 0.3 MPa reference) uint16" units="us (pulse at 43.5 psi reference)" toexpr="(x-32768)*3.2" frexpr="x/3.2+32768" format="%0.0f" min="-104858" max="104854" inc="16" storagetype="uint16" endian="big" />
  <scaling name="degrees F uint8" units="degrees F" toexpr="(x-50)*1.8+32" frexpr="(x-32)/1.8+50" format="%0.0f" min="-58" max="401" inc="2" storagetype="uint8" endian="big" />
  <scaling name="mg fuel (film target at gain 1.0) uint16" units="mg fuel (film target, at gain 1.0)" toexpr="x*0.002975" frexpr="x/0.002975" format="%0.2f" min="0" max="194.967" inc="0.05" storagetype="uint16" endian="big" />
  <scaling name="g/rev (fuel basis) uint8" units="g/rev (fuel basis)" toexpr="x*0.9944*0.012929" frexpr="x*77.7810763868" format="%0.2f" min="0" max="3.27843" inc="0.05" storagetype="uint8" endian="big" />
@@ -59960,27 +59960,27 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #4" />
   <description>Normal length of the knock listening window in crank degrees, by rpm; Knock Window Length Extension may be added at low timing.</description>
  </table>
- <table name="Knock Window Overlap Margin (Event 1)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
+ <table name="Knock Window Overlap Margin (Cylinder 1)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #4" />
-  <description>For knock event slot 1, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Which cylinder slot 1 is has not been mapped.</description>
+  <description>For cylinder 1, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Cylinder 1: the ECU numbers knock events by cylinder through the firing order 1-3-2-4 (likely). Earlier releases called this Event 1.</description>
  </table>
- <table name="Knock Window Overlap Margin (Event 2)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
+ <table name="Knock Window Overlap Margin (Cylinder 2)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #4" />
-  <description>For knock event slot 2, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Which cylinder slot 2 is has not been mapped.</description>
+  <description>For cylinder 2, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Cylinder 2: the ECU numbers knock events by cylinder through the firing order 1-3-2-4 (likely). Earlier releases called this Event 2.</description>
  </table>
- <table name="Knock Window Overlap Margin (Event 3)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
+ <table name="Knock Window Overlap Margin (Cylinder 3)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #4" />
-  <description>For knock event slot 3, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Which cylinder slot 3 is has not been mapped.</description>
+  <description>For cylinder 3, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Cylinder 3: the ECU numbers knock events by cylinder through the firing order 1-3-2-4 (likely). Earlier releases called this Event 3.</description>
  </table>
- <table name="Knock Window Overlap Margin (Event 4)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
+ <table name="Knock Window Overlap Margin (Cylinder 4)" category="02.04 Ignition Timing - Knock Detection" type="2D" level="1" scaling="degrees (crank) uint8">
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8 #4" />
-  <description>For knock event slot 4, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Which cylinder slot 4 is has not been mapped.</description>
+  <description>For cylinder 4, by rpm: how many degrees the knock window may run past the next event angle before the ECU flags an overlap, which changes how the knock signal background is adapted. Cylinder 4: the ECU numbers knock events by cylinder through the firing order 1-3-2-4 (likely). Earlier releases called this Event 4.</description>
  </table>
  <table name="Knock Window Length Minimum" category="02.04 Ignition Timing - Knock Detection" type="1D" level="1" scaling="degrees (crank) uint16">
   <description>Lower limit on the knock window length actually used, with or without the length extension.</description>
  </table>
  <table name="Knock Window Length Extension" category="02.04 Ignition Timing - Knock Detection" type="1D" level="1" scaling="degrees (crank) uint16">
-  <description>Extra crank degrees added to Knock Window Length while timing is at or below Knock Window Extension Timing Threshold, as long as the longer window still ends before the next event. Switching to this longer window also switches the Knock Threshold set (Full Window).</description>
+  <description>Extra crank degrees added to Knock Window Length while timing is at or below Knock Window Extension Timing Threshold, as long as the longer window still ends before the next event. Switching to this longer window also switches the Knock Threshold set (Extended Window).</description>
  </table>
  <table name="Knock Window Extension Timing Threshold" category="02.04 Ignition Timing - Knock Detection" type="1D" level="1" scaling="degrees BTDC int8">
   <description>The longer knock window (Knock Window Length Extension) is only allowed while ignition timing is at or below this, i.e. when timing is heavily retarded. It is kept until timing rises above this plus Knock Window Extension Timing Hysteresis.</description>

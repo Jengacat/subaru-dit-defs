@@ -2481,6 +2481,10 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    </table>
    <description>How strongly each fine-knock-learning step moves DAM, per FLKC learning cell (index = 5 x rpm range + load range, 0-34; index 0 is the lowest rpm and load cell). Larger values make DAM move faster when the ECU learns knock in that cell; 0 means that cell never moves DAM. Purpose is inferred.</description>
   </table>
+  <table type="1D" name="DAM Key-On Reset Enable" category="Ignition Timing//Knock Control" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x01c6d2">
+   <scaling units="1 = on, 0 = off" expression="x/170" to_byte="x*170" format="0" fineincrement="1" coarseincrement="4.0" min="0" max="1" />
+   <description>1 = on, 0 = off. When on, each key-on puts DAM back to DAM Initial Value if it is at or above it, clears the fine knock learning, and lets DAM relearn faster for a short while. Turn it off to keep the learned DAM and fine knock learning from one drive to the next. The ECU only treats one exact value as on, so use 1 or 0.</description>
+  </table>
   <table type="1D" name="FBKC Maximum Retard" category="Ignition Timing//Knock Control" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x01c273">
    <scaling units="degrees" expression="x*0.3515625" to_byte="x/0.3515625" format="0.00" fineincrement="0.35" coarseincrement="1.4" />
    <description>Largest amount of timing feedback knock correction can pull. The live knock retard never goes below minus this value, and it applies to all cylinders at once. Raising it allows more protective retard.</description>
@@ -24485,6 +24489,7 @@ The module sets no DTC.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022376">
    <table type="Y Axis" storageaddress="0x022352" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022402" />
   <table name="FBKC Maximum Retard" storageaddress="0x021fa3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x021fa4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x021fa5" />
@@ -29729,6 +29734,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b76">
    <table type="Y Axis" storageaddress="0x022b52" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022c02" />
   <table name="FBKC Maximum Retard" storageaddress="0x0227a3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0227a4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0227a5" />
@@ -36788,6 +36794,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b36">
    <table type="Y Axis" storageaddress="0x022b12" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022bc2" />
   <table name="FBKC Maximum Retard" storageaddress="0x022763" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x022764" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x022765" />
@@ -43508,6 +43515,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01fed2">
    <table type="Y Axis" storageaddress="0x01feae" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01ff5e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01faff" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01fb00" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01fb01" />
@@ -48322,6 +48330,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019102">
    <table type="Y Axis" storageaddress="0x0190de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01918e" />
   <table name="FBKC Maximum Retard" storageaddress="0x018d2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018d30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018d31" />
@@ -53234,6 +53243,7 @@ B0CC &gt;&gt; 8 is subtracted from the final timing sum while the A/C Cut Timing
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019102">
    <table type="Y Axis" storageaddress="0x0190de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01918e" />
   <table name="FBKC Maximum Retard" storageaddress="0x018d2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018d30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018d31" />
@@ -57669,6 +57679,7 @@ The module sets no DTC.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -63159,6 +63170,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019f8a">
    <table type="Y Axis" storageaddress="0x019f66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01a016" />
   <table name="FBKC Maximum Retard" storageaddress="0x019bb7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x019bb8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x019bb9" />
@@ -68462,6 +68474,7 @@ B0CC &gt;&gt; 8 is subtracted from the final timing sum while the A/C Cut Timing
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x021e9e">
    <table type="Y Axis" storageaddress="0x021e7a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x021f2a" />
   <table name="FBKC Maximum Retard" storageaddress="0x021acb" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x021acc" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x021acd" />
@@ -73512,6 +73525,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x020692">
    <table type="Y Axis" storageaddress="0x02066e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x02071e" />
   <table name="FBKC Maximum Retard" storageaddress="0x0202bf" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0202c0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0202c1" />
@@ -81757,6 +81771,7 @@ Belongs to Additional Enrichment A/B.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x021e9e">
    <table type="Y Axis" storageaddress="0x021e7a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x021f2a" />
   <table name="FBKC Maximum Retard" storageaddress="0x021acb" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x021acc" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x021acd" />
@@ -86814,6 +86829,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b36">
    <table type="Y Axis" storageaddress="0x022b12" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022bc2" />
   <table name="FBKC Maximum Retard" storageaddress="0x022763" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x022764" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x022765" />
@@ -92002,6 +92018,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b76">
    <table type="Y Axis" storageaddress="0x022b52" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022c02" />
   <table name="FBKC Maximum Retard" storageaddress="0x0227a3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0227a4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0227a5" />
@@ -97949,6 +97966,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -107300,6 +107318,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -112798,6 +112817,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -118657,6 +118677,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -124420,6 +124441,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019f8a">
    <table type="Y Axis" storageaddress="0x019f66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01a016" />
   <table name="FBKC Maximum Retard" storageaddress="0x019bb7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x019bb8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x019bb9" />
@@ -129115,6 +129137,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -134552,6 +134575,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01bbc2">
    <table type="Y Axis" storageaddress="0x01bb9e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01bc4e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01b7ef" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01b7f0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01b7f1" />
@@ -139515,6 +139539,7 @@ B0CC &gt;&gt; 8 is subtracted from the final timing sum while the A/C Cut Timing
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01fed2">
    <table type="Y Axis" storageaddress="0x01feae" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01ff5e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01faff" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01fb00" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01fb01" />
@@ -144626,6 +144651,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x021e9e">
    <table type="Y Axis" storageaddress="0x021e7a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x021f2a" />
   <table name="FBKC Maximum Retard" storageaddress="0x021acb" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x021acc" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x021acd" />
@@ -149721,6 +149747,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022376">
    <table type="Y Axis" storageaddress="0x022352" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022402" />
   <table name="FBKC Maximum Retard" storageaddress="0x021fa3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x021fa4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x021fa5" />
@@ -155098,6 +155125,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b36">
    <table type="Y Axis" storageaddress="0x022b12" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022bc2" />
   <table name="FBKC Maximum Retard" storageaddress="0x022763" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x022764" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x022765" />
@@ -161240,6 +161268,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b76">
    <table type="Y Axis" storageaddress="0x022b52" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022c02" />
   <table name="FBKC Maximum Retard" storageaddress="0x0227a3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0227a4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0227a5" />
@@ -167741,6 +167770,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -174523,6 +174553,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -183542,6 +183573,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -188885,6 +188917,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019102">
    <table type="Y Axis" storageaddress="0x0190de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01918e" />
   <table name="FBKC Maximum Retard" storageaddress="0x018d2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018d30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018d31" />
@@ -192992,6 +193025,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019102">
    <table type="Y Axis" storageaddress="0x0190de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01918e" />
   <table name="FBKC Maximum Retard" storageaddress="0x018d2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018d30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018d31" />
@@ -197237,6 +197271,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019f8a">
    <table type="Y Axis" storageaddress="0x019f66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01a016" />
   <table name="FBKC Maximum Retard" storageaddress="0x019bb7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x019bb8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x019bb9" />
@@ -202044,6 +202079,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019f8a">
    <table type="Y Axis" storageaddress="0x019f66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01a016" />
   <table name="FBKC Maximum Retard" storageaddress="0x019bb7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x019bb8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x019bb9" />
@@ -206501,6 +206537,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01bbc2">
    <table type="Y Axis" storageaddress="0x01bb9e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01bc4e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01b7ef" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01b7f0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01b7f1" />
@@ -211210,6 +211247,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x020692">
    <table type="Y Axis" storageaddress="0x02066e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x02071e" />
   <table name="FBKC Maximum Retard" storageaddress="0x0202bf" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0202c0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0202c1" />
@@ -216329,6 +216367,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -222267,6 +222306,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01bbc2">
    <table type="Y Axis" storageaddress="0x01bb9e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01bc4e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01b7ef" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01b7f0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01b7f1" />
@@ -230228,6 +230268,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01fc5e">
    <table type="Y Axis" storageaddress="0x01fc3a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01fcea" />
   <table name="FBKC Maximum Retard" storageaddress="0x01f88b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01f88c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01f88d" />
@@ -238523,6 +238564,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b36">
    <table type="Y Axis" storageaddress="0x022b12" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022bc2" />
   <table name="FBKC Maximum Retard" storageaddress="0x022763" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x022764" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x022765" />
@@ -243676,6 +243718,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x022b76">
    <table type="Y Axis" storageaddress="0x022b52" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x022c02" />
   <table name="FBKC Maximum Retard" storageaddress="0x0227a3" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0227a4" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0227a5" />
@@ -249127,6 +249170,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -254711,6 +254755,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x023f02">
    <table type="Y Axis" storageaddress="0x023ede" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x023f8e" />
   <table name="FBKC Maximum Retard" storageaddress="0x023b2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023b30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023b31" />
@@ -260283,6 +260328,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -265603,6 +265649,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019102">
    <table type="Y Axis" storageaddress="0x0190de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01918e" />
   <table name="FBKC Maximum Retard" storageaddress="0x018d2f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018d30" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018d31" />
@@ -269764,6 +269811,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019b8a">
    <table type="Y Axis" storageaddress="0x019b66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x019c16" />
   <table name="FBKC Maximum Retard" storageaddress="0x0197b7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0197b8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0197b9" />
@@ -277214,6 +277262,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x024162">
    <table type="Y Axis" storageaddress="0x02413e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0241ee" />
   <table name="FBKC Maximum Retard" storageaddress="0x023d8f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x023d90" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x023d91" />
@@ -282921,6 +282970,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x019b8a">
    <table type="Y Axis" storageaddress="0x019b66" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x019c16" />
   <table name="FBKC Maximum Retard" storageaddress="0x0197b7" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0197b8" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0197b9" />
@@ -288447,6 +288497,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x0194c2">
    <table type="Y Axis" storageaddress="0x01949e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01954e" />
   <table name="FBKC Maximum Retard" storageaddress="0x0190ef" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x0190f0" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x0190f1" />
@@ -297208,6 +297259,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x020142">
    <table type="Y Axis" storageaddress="0x02011e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x0201ce" />
   <table name="FBKC Maximum Retard" storageaddress="0x01fd6f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01fd70" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01fd71" />
@@ -306028,6 +306080,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01f402">
    <table type="Y Axis" storageaddress="0x01f3de" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01f48e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01f02f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01f030" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01f031" />
@@ -314256,6 +314309,7 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d8da">
    <table type="Y Axis" storageaddress="0x01d8b6" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d966" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d507" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d508" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d509" />
@@ -319332,6 +319386,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d91a">
    <table type="Y Axis" storageaddress="0x01d8f6" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d9a6" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d547" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d548" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d549" />
@@ -324843,6 +324898,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x0183ea">
    <table type="Y Axis" storageaddress="0x0183c6" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x018476" />
   <table name="FBKC Maximum Retard" storageaddress="0x018017" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x018018" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x018019" />
@@ -332263,6 +332319,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01590a">
    <table type="Y Axis" storageaddress="0x0158e6" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x015996" />
   <table name="FBKC Maximum Retard" storageaddress="0x015537" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x015538" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x015539" />
@@ -344375,6 +344432,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -349437,6 +349495,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -355548,6 +355607,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d84a">
    <table type="Y Axis" storageaddress="0x01d826" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d8d6" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d477" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d478" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d479" />
@@ -362031,6 +362091,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de3e">
    <table type="Y Axis" storageaddress="0x01de1a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01deca" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da6c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da6d" />
@@ -368407,6 +368468,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de3e">
    <table type="Y Axis" storageaddress="0x01de1a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01deca" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da6c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da6d" />
@@ -374459,6 +374521,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -380254,6 +380317,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -386635,6 +386699,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de3e">
    <table type="Y Axis" storageaddress="0x01de1a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01deca" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da6c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da6d" />
@@ -392659,6 +392724,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -398398,6 +398464,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -404193,6 +404260,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -410215,6 +410283,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -416346,6 +416415,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d84a">
    <table type="Y Axis" storageaddress="0x01d826" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d8d6" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d477" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d478" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d479" />
@@ -422542,6 +422612,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d84a">
    <table type="Y Axis" storageaddress="0x01d826" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d8d6" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d477" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d478" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d479" />
@@ -429043,6 +429114,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de3e">
    <table type="Y Axis" storageaddress="0x01de1a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01deca" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da6c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da6d" />
@@ -435539,6 +435611,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de3e">
    <table type="Y Axis" storageaddress="0x01de1a" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01deca" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6b" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da6c" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da6d" />
@@ -441613,6 +441686,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d812">
    <table type="Y Axis" storageaddress="0x01d7ee" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d89e" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d43f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d440" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d441" />
@@ -447517,6 +447591,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01d84a">
    <table type="Y Axis" storageaddress="0x01d826" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01d8d6" />
   <table name="FBKC Maximum Retard" storageaddress="0x01d477" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01d478" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01d479" />
@@ -454018,6 +454093,7 @@ Weighted DAM/16.</description>
   <table name="DAM Step Gain (FLKC Cell)" storageaddress="0x01de42">
    <table type="Y Axis" storageaddress="0x01de1e" />
   </table>
+  <table name="DAM Key-On Reset Enable" storageaddress="0x01dece" />
   <table name="FBKC Maximum Retard" storageaddress="0x01da6f" />
   <table name="FBKC Retard Step (Knock)" storageaddress="0x01da70" />
   <table name="FBKC Retard Step (Knock, Alternate)" storageaddress="0x01da71" />

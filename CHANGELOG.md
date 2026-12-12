@@ -8,7 +8,7 @@
   and fine knock learning from one drive to the next. It is on in most calibrations and off in some Levorg 1.6 ones.
   The ECU only accepts one exact value as on, so enter 1 or 0. A/F learning and the resets after clearing codes or
   after a cam/VVT fault are not affected.
-- **FA20 Early (2014–2015 Forester XT):** the Knock Window Overlap Margin tables are named by cylinder ("Event 1–4" is
+- **FA20 Early (2013–2015 Forester XT):** the Knock Window Overlap Margin tables are named by cylinder ("Event 1–4" is
   now "Cylinder 1–4"), like the other DIT definitions.
 
 ## v0.9.7.3-beta (2026-12-11)

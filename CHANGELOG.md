@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.7.3-beta (2026-12-11)
 
 - **RH850 logging (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): 27 new parameters, 124 in all.** The ECU's own
   diagnostic list leaves out most of what a tune is checked with, so these come from the ECU's working values, at

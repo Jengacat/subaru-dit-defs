@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **RH850 logging (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): 27 new parameters, 124 in all.** The ECU's own
+  diagnostic list leaves out most of what a tune is checked with, so these come from the ECU's working values, at
+  each ROM's own address: knock correction advance, knock control state, fine learning cell, base timing, timing
+  target, fired timing, combustion mode, target boost (table), boost error, boost control pressure, wastegate
+  feed-forward, closed-loop target / measured lambda / lambda error, open-loop target, filtered wideband lambda,
+  injector pulse width and latency, fuel rail pressure (control), target torque, requested torque after limits, boost
+  target torque, full-load reference torque, engine load, gear, EGR rate and idle speed error. 22 cover all 36 ROMs;
+  six are missing on some ROMs, mostly the 2022 WRX. Not yet logged on a car.
+
 ## v0.9.7.2-beta (2026-12-11)
 
 - **Fixed: the same garbled sentence on the RH850 files** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT). The Knock

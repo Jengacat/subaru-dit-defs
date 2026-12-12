@@ -117,7 +117,7 @@ per ECU family, each with its own parameters, so they don't mix:
   2020–2022 Legacy / Outback XT get the Ascent's 45 stock parameters plus its 30 extra ones (75); the 2013–2015 Forester XT gets the 46 stock parameters plus
   the same 24 extra values (70). Its closed-loop A/F correction is stored differently on that ECU, so it has its own
   parameter, **A/F Correction (Closed Loop) (SH7059)**, in the same unit;
-* **RH850**: the 2022+ WRX and 2023+ Ascent and Legacy / Outback XT, 97 parameters ([below](#rh850-ecu-subuds)).
+* **RH850**: the 2022+ WRX and 2023+ Ascent and Legacy / Outback XT, up to 124 parameters ([below](#rh850-ecu-subuds)).
 
 RomRaider identifies your ECU first and shows only the parameters that exist on it.
 
@@ -156,7 +156,7 @@ so the SSM files above don't apply to them. They log through SUBUDS, with the sa
 
 1. Load the file and choose **RH850** as the logger protocol. This ECU takes the SUBUDS requests only on CAN ID
    0x7A2 (0x7E0 answers OBD services only); the RH850 protocol's module (ECU, ticked by itself) talks on 0x7A2.
-2. Connect. RomRaider identifies the ECU by its ID (UDS identifier F182) and shows the 97 parameters with that ECU's
+2. Connect. RomRaider identifies the ECU by its ID (UDS identifier F182) and shows up to 124 parameters with that ECU's
    own addresses. All 36 supported RH850 ROMs are covered.
 
 **Learning Table Values** (Tools menu) works on this ECU too: fine learning knock correction (4 rpm bands x 5 load
@@ -164,12 +164,22 @@ bands), A/F learning (2 x 5), DAM and the four learned cam positions, at each RO
 all 36 ROMs' own code). Open your ROM in RomRaider's editor first to see its rpm and load ranges on the rows and
 columns.
 
-The 97 parameters are the values the ECU itself publishes as UDS data identifiers (mode 22): feedback and fine-learning
+97 of them are the values the ECU itself publishes as UDS data identifiers (mode 22): feedback and fine-learning
 knock correction, DAM, target boost, wastegate duty and position, wideband lambda, manifold and barometric pressure,
 the cam advances and targets with the OCV duties and currents, throttle and pedal channels, ignition timing, the knock
 gates, the clutch, brake and cruise switches, and the OBD values. SUBUDS reads each one where the ECU keeps it in RAM, so it logs the same raw value the
 identifier returns, many at a time. The addresses come from each ROM's own identifier table, not from another ROM.
 Identifiers that return a snapshot or history copy instead of a live value are left out.
+
+The other 27 are the ECU's own working values that the identifier list leaves out, the ones a tune is checked with:
+knock correction advance, knock control state and the fine learning cell in use, base timing, the timing target, the
+timing actually fired, combustion mode, target boost (table), boost error, boost control pressure, wastegate
+feed-forward position, the closed-loop target, measured lambda and lambda error, the open-loop target, filtered
+wideband lambda, injector pulse width and latency, fuel rail pressure as the injection uses it, target torque,
+requested torque after limits, boost target torque, full-load reference torque, engine load, gear, EGR rate and idle
+speed error. Their addresses were found in each ROM's own code, matched to the 2023 WRX where they were read. 22 of
+them cover all 36 ROMs; six are missing on some, mostly the 2022 WRX (its description says how many ECUs each one
+covers).
 
 **Not tested on a car yet**, and one thing is open: whether the car passes CAN ID 0x7A2 through the OBD port to the
 ECU. If it doesn't, the ECU won't answer and nothing will log. Please open an issue with your calibration ID and the

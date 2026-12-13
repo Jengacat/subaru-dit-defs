@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.9.8-beta (2026-12-13)
 
 - **New setting: DAM Key-On Reset Enable** (Ignition Timing, Knock Control, level 4) on every 2.0 DIT, 1.6 DIT and
   FA24 Early definition. When it is on (1), each key-on puts DAM back to DAM Initial Value if DAM is at or above it,

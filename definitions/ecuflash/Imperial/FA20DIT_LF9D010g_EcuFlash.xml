@@ -1104,12 +1104,26 @@
   <table name="Engine Speed" address="025748" />
   <table name="Temperature" address="025750" />
  </table>
+ <table name="Decel Fuel Cut Entry Margin" address="0256d8" />
+ <table name="Decel Fuel Cut Re-Entry Margin" address="0256da" />
+ <table name="Decel Fuel Cut Re-Entry Margin (Early)" address="0256dc" />
+ <table name="Decel Fuel Cut Re-Entry Early Time" address="0256e0" />
+ <table name="Decel Fuel Cut Entry Margin Adder (A/C)" address="0256de" />
+ <table name="Decel Fuel Cut Minimum Time After Start" address="02beb6" />
  <table name="Decel Fuel Cut Resume RPM Adder (Coolant)" address="0253ce">
   <table name="Coolant Temp" address="0253ae" />
  </table>
  <table name="Decel Fuel Cut Resume RPM Adder (Low Speed)" address="0253fe">
   <table name="Coolant Temp" address="0253de" />
  </table>
+ <table name="Decel Fuel Cut Resume RPM Adder Low Speed Threshold" address="02540e" />
+ <table name="Decel Fuel Cut Resume RPM Adder (A/C)" address="025423" />
+ <table name="Decel Fuel Cut Resume RPM Adder (A/C, Alternate)" address="02541b">
+  <table name="Input" address="025413" />
+ </table>
+ <table name="Decel Fuel Cut Resume RPM Adder (Fast RPM Drop)" address="025425" />
+ <table name="Decel Fuel Cut Fast RPM Drop Threshold" address="025426" />
+ <table name="Decel Fuel Cut Staging RPM Bands" address="0284be" />
  <table name="Decel Fuel Cut Staging Time (Gear 1, A/C Off)" address="028624">
   <table name="Cut Count" address="0284d0" />
   <table name="RPM Band" address="0284ca" />
@@ -1161,17 +1175,17 @@
  <table name="Decel Fuel Cut Staging Time (Neutral)" address="028778">
   <table name="Speed" address="028774" />
  </table>
- <table name="Decel Fuel Cut Resume RPM Adder (A/C, Alternate)" address="02541b">
-  <table name="Input" address="025413" />
- </table>
- <table name="Decel Fuel Cut Staging Time (Alternate Set, A/C Off)" address="028744">
+ <table name="Decel Fuel Cut Staging Time (CVT, A/C Off)" address="028744">
   <table name="Cut Count" address="0284d0" />
   <table name="RPM Band" address="0284ca" />
  </table>
- <table name="Decel Fuel Cut Staging Time (Alternate Set, A/C On)" address="0285f4">
+ <table name="Decel Fuel Cut Staging Time (CVT, A/C On)" address="0285f4">
   <table name="Cut Count" address="0284d0" />
   <table name="RPM Band" address="0284ca" />
  </table>
+ <table name="Decel Fuel Cut CVT Staging Delay" address="0284c8" />
+ <table name="Decel Fuel Cut Cruise Hold Time" address="02877c" />
+ <table name="Decel Fuel Cut Cruise Hold Speed Margin" address="02877e" />
  <table name="Decel Fuel Cut Full-Cut Shortcut Hold" address="02a19c">
   <table name="Engine Speed" address="02a1ac" />
  </table>
@@ -1681,6 +1695,17 @@
  <table name="Decel Fuel Cut Resume Timing Retard" address="03a4b2">
   <table name="Coolant Temp" address="03a492" />
  </table>
+ <table name="Decel Fuel Cut Resume Timing Retard Duration" address="03a487" />
+ <table name="Decel Fuel Cut Resume Timing Retard Delay" address="03a488" />
+ <table name="Decel Fuel Cut Resume Timing Retard Recovery Rate" address="03a490" />
+ <table name="Decel Fuel Cut Resume Timing Retard RPM Drop Limit" address="03a48e" />
+ <table name="Decel Fuel Cut Resume Timing Retard Minimum RPM" address="03a48c" />
+ <table name="Decel Fuel Cut Timing Retard" address="03a44a" />
+ <table name="Decel Fuel Cut Timing Retard Delay" address="03a480" />
+ <table name="Decel Fuel Cut Timing Retard Hold After Resume" address="03a47c" />
+ <table name="Decel Fuel Cut Timing Retard Minimum Coolant" address="03a482" />
+ <table name="Decel Fuel Cut Timing Retard Maximum RPM" address="03a484" />
+ <table name="Decel Fuel Cut Timing Retard Maximum Load" address="03a486" />
  <table name="Decel Fuel Cut Recovery Timing Ramp (Closed-Pedal Resume)" address="03a46c">
   <table name="Engine Speed" address="03a44c" />
  </table>
@@ -3893,9 +3918,6 @@ The module sets no DTC.</description>
   <table name="Battery Sensor Value" address="0443fe" />
  </table>
  <table name="Charging Target Voltage at Start" address="044572" />
- <table name="Radiator Fan Duty (Coolant)" address="03eeb2">
-  <table name="Coolant Temp" address="03eee8" />
- </table>
  <table name="Battery Capacity" address="0443a4" />
  <table name="Battery Charge Efficiency (Charging)" address="0444f4">
   <table name="Battery Sensor Value" address="044322" />
@@ -3917,9 +3939,6 @@ The module sets no DTC.</description>
  <table name="Charge Cycle Length" address="044348" />
  <table name="Adaptive Charging Time Limit" address="044344" />
  <table name="Adaptive Charging Charge Limit" address="044354" />
- <table name="Radiator Fan Duty (Coolant, Driving Condition)" address="03eec4">
-  <table name="Coolant Temp" address="03eee8" />
- </table>
  <table name="Adaptive Charging Target Current" address="044494">
   <table name="Percent" address="0443de" />
  </table>
@@ -3931,9 +3950,6 @@ The module sets no DTC.</description>
  <table name="Adaptive Charging Integral Gain" address="044360" />
  <table name="Adaptive Charging Integral Maximum" address="044362" />
  <table name="Adaptive Charging Integral Minimum" address="044364" />
- <table name="Radiator Fan Duty (Coolant, CAN 0x282 Value High)" address="03eed6">
-  <table name="Coolant Temp" address="03eee8" />
- </table>
  <table name="Charging Feedback Proportional" address="04459a">
   <table name="Voltage" address="044578" />
  </table>
@@ -3945,9 +3961,6 @@ The module sets no DTC.</description>
  <table name="Charging Feedback Deadband Above" address="044378" />
  <table name="Charging Feedback Deadband Below" address="04437a" />
  <table name="Charging Feedback Minimum RPM" address="044382" />
- <table name="Radiator Fan Duty (A/C, CAN 0x280 Value)" address="03eefe">
-  <table name="CAN Value" address="03ef10" />
- </table>
  <table name="Engine Torque from Load (CAN, DAM 1.0)" address="0401fe">
   <table name="Engine Load" address="0401ce" />
   <table name="Engine Speed" address="0401de" />
@@ -4001,6 +4014,71 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Gear" address="041ade" />
   <table name="Accelerator Pedal" address="041a56" />
   <description>Alternate minimum rpm in the next gear up, by pedal and gear, for an upshift to be advised by the gear advice function.</description>
+ </table>
+ <table name="Radiator Fan Control Strategy: Duty" address="02496a" />
+ <table name="Radiator Fan Elevated Coolant Threshold" address="03eea4" />
+ <table name="Radiator Fan Elevated Coolant Hysteresis" address="03eea6" />
+ <table name="Radiator Fan High Coolant Threshold" address="03eeac" />
+ <table name="Radiator Fan High Coolant Hysteresis" address="03eeae" />
+ <table name="Radiator Fan Elevated Coolant Threshold (Driving Condition)" address="03ef60" />
+ <table name="Radiator Fan Elevated Coolant Hysteresis (Driving Condition)" address="03ef62" />
+ <table name="Radiator Fan High Coolant Threshold (Driving Condition)" address="03ef64" />
+ <table name="Radiator Fan High Coolant Hysteresis (Driving Condition)" address="03ef66" />
+ <table name="Radiator Fan Stage (Meter Value Low)" address="03ef68" />
+ <table name="Radiator Fan Stage (Meter Value High)" address="03ef80" />
+ <table name="Radiator Fan Stage Grid by Meter Value" address="062ecc" scaling="Switch on b2 m06 fE1" />
+ <table name="Radiator Fan Meter Value Threshold" address="03eeb0" />
+ <table name="Radiator Fan Meter Value Hysteresis" address="03eeb1" />
+ <table name="Radiator Fan Vehicle Speed Threshold (Medium)" address="03ef54" />
+ <table name="Radiator Fan Vehicle Speed Hysteresis (Medium)" address="03ef56" />
+ <table name="Radiator Fan Vehicle Speed Threshold (High)" address="03ef58" />
+ <table name="Radiator Fan Vehicle Speed Hysteresis (High)" address="03ef5a" />
+ <table name="Radiator Fan Vehicle Speed Threshold (Very High)" address="03ef5c" />
+ <table name="Radiator Fan Vehicle Speed Hysteresis (Very High)" address="03ef5e" />
+ <table name="Radiator Fan Stage 2 Delay" address="03ef2e" />
+ <table name="Radiator Fan Stage 2 Delay Minimum" address="024492" />
+ <table name="Radiator Fan Full Fans at High Coolant" address="062ecc" scaling="Switch on b1 m06 fE1" />
+ <table name="Radiator Fan Full Fans Coolant Threshold" address="03efa2" />
+ <table name="Radiator Fan Lift-Off Cooling Coolant Threshold" address="03ef24" />
+ <table name="Radiator Fan Lift-Off Cooling Coolant Hysteresis" address="03ef26" />
+ <table name="Radiator Fan Lift-Off Cooling Vehicle Speed Threshold" address="03ef1c" />
+ <table name="Radiator Fan Lift-Off Cooling Vehicle Speed Hysteresis" address="03ef1e" />
+ <table name="Radiator Fan Lift-Off Cooling Engine Speed Threshold" address="03ef20" />
+ <table name="Radiator Fan Lift-Off Cooling Engine Speed Hysteresis" address="03ef22" />
+ <table name="Radiator Fan Lift-Off Cooling Delay" address="03ef1a" />
+ <table name="Radiator Fan Lift-Off Cooling Re-Arm Time" address="03ef28" />
+ <table name="Radiator Fan Lift-Off Cooling Minimum Hold" address="03ef2a" />
+ <table name="Radiator Fan Lift-Off Cooling Stage" address="03ef2c" />
+ <table name="Radiator Fan Driving Condition A/C Off Hold" address="03ef3e" />
+ <table name="Radiator Fan Driving Condition Low Speed Check Enable" address="03ef30" />
+ <table name="Radiator Fan Driving Condition Low Speed Limit" address="03ef32" />
+ <table name="Radiator Fan Driving Condition Low Speed Hysteresis" address="03ef34" />
+ <table name="Radiator Fan Driving Condition Low Speed Time" address="03ef36" />
+ <table name="Radiator Fan Driving Condition High Speed Limit" address="03ef38" />
+ <table name="Radiator Fan Driving Condition High Speed Hysteresis" address="03ef3a" />
+ <table name="Radiator Fan Driving Condition Meter Value Limit" address="03ef3c" />
+ <table name="Radiator Fan Driving Condition Meter Value Hysteresis" address="03ef3d" />
+ <table name="Radiator Fan Driving Condition Engine Speed Limit" address="03ef40" />
+ <table name="Radiator Fan Driving Condition Engine Speed Hysteresis" address="03ef42" />
+ <table name="Radiator Fan Driving Condition Load Limit" address="03ef44" />
+ <table name="Radiator Fan Driving Condition Load Hysteresis" address="03ef45" />
+ <table name="Radiator Fan Driving Condition Load Hold" address="03ef52" />
+ <table name="Radiator Fan Driving Condition Sustained Load Limit" address="03ef48" />
+ <table name="Radiator Fan Driving Condition Sustained Load Time" address="03ef4a" />
+ <table name="Radiator Fan Driving Condition Sustained Load Hold" address="03ef46" />
+ <table name="Radiator Fan Driving Condition Intake Air Temperature Limit" address="03ef4c" />
+ <table name="Radiator Fan Driving Condition Intake Air Temperature Hysteresis" address="03ef4e" />
+ <table name="Radiator Fan Duty (Coolant)" address="03eeb2">
+  <table name="Coolant Temp" address="03eee8" />
+ </table>
+ <table name="Radiator Fan Duty (Coolant, Driving Condition)" address="03eec4">
+  <table name="Coolant Temp" address="03eee8" />
+ </table>
+ <table name="Radiator Fan Duty (Coolant, Meter Value High)" address="03eed6">
+  <table name="Coolant Temp" address="03eee8" />
+ </table>
+ <table name="Radiator Fan Duty (A/C)" address="03eefe">
+  <table name="CAN Value" address="03ef10" />
  </table>
  <table name="MAF Sensor Scaling" address="032dd4" />
  <table name="MAP Sensor Multiplier" address="0648a8" />

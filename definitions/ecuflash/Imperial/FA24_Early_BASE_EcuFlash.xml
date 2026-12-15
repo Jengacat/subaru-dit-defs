@@ -46,6 +46,8 @@
  <scaling name="% uint16 #4" units="%" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="0.5" storagetype="uint16" endian="big" />
  <scaling name="ft-lb uint16 #4" units="ft-lb" toexpr="(x/10)*0.7375621" frexpr="(x/0.7375621)*10" format="%0.1f" min="0" max="4833.61" inc="1" storagetype="uint16" endian="big" />
  <scaling name="multiplier uint8 #8" units="multiplier" toexpr="x/51.2" frexpr="x*51.2" format="%0.2f" min="0" max="4.98047" inc="0.02" storagetype="uint8" endian="big" />
+ <scaling name="% per s uint16" units="% per s" toexpr="x*0.03814755474174" frexpr="x*655.35/25" format="%0.2f" min="0" max="2500" inc="0.25" storagetype="uint16" endian="big" />
+ <scaling name="s uint16 #6" units="s" toexpr="x*0.32" frexpr="x/0.32" format="%0.2f" min="0" max="20971.2" inc="0.32" storagetype="uint16" endian="big" />
  <scaling name="Switch on b6 mC0 f38" storagetype="bloblist">
   <data name="on [78]" value="78" />
   <data name="off [38]" value="38" />
@@ -11970,23 +11972,9 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Torque Fraction" type="Y Axis" elements="8" scaling="% of full-load torque uint8" />
   <description>Warm-up fallback copy of Start Spark Target Torque Adder (Mode 1) for the manual car.</description>
  </table>
- <table name="Decel Fuel Cut Resume RPM Adder (A/C, Alternate)" category="01.08 Fueling - Decel Fuel Cut" type="2D" level="1" scaling="RPM uint8 #2">
+ <table name="Decel Fuel Cut Resume RPM Adder (A/C, Alternate)" category="01.08 Fueling - Decel Fuel Cut" type="2D" level="3" scaling="RPM uint8 #2">
   <table name="Input" type="Y Axis" elements="8" scaling="raw uint8" />
-  <description>Alternate A/C resume-rpm adder for the decel fuel cut, by an unidentified CAN-derived value.</description>
- </table>
- <table name="Decel Fuel Cut Staging Time (Alternate Set, A/C Off)" category="01.08 Fueling - Decel Fuel Cut" type="3D" level="1" scaling="s uint16 #2">
-  <table name="Cut Count" type="X Axis" elements="4" scaling="cylinders cut uint8" />
-  <table name="RPM Band" type="Y Axis" elements="6" scaling="rpm band (1 1800 2 2800 3 3800 4 4800 5 5800 6 from 5800 rpm) uint8" />
-  <description>Alternate decel fuel cut staging (A/C off).</description>
- </table>
- <table name="Decel Fuel Cut Staging Time (Alternate Set, A/C On)" category="01.08 Fueling - Decel Fuel Cut" type="3D" level="1" scaling="s uint16 #2">
-  <table name="Cut Count" type="X Axis" elements="4" scaling="cylinders cut uint8" />
-  <table name="RPM Band" type="Y Axis" elements="6" scaling="rpm band (1 1800 2 2800 3 3800 4 4800 5 5800 6 from 5800 rpm) uint8" />
-  <description>Alternate decel fuel cut staging (A/C on).</description>
- </table>
- <table name="Decel Fuel Cut Full-Cut Shortcut Hold" category="01.08 Fueling - Decel Fuel Cut" type="2D" level="1" scaling="s uint16 #2">
-  <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint16" />
-  <description>Time, by rpm, after which all cylinders would be cut at once under unidentified conditions.</description>
+  <description>Resume rpm adder with the A/C on, by a value from the A/C system. Used on calibrations with the coding bit that also selects the duty-controlled radiator fan; others use Decel Fuel Cut Resume RPM Adder (A/C).</description>
  </table>
  <table name="Purge Rate Limit (Fallback)" category="01.09 Fueling - Evap Purge" type="3D" level="2" scaling="% of intake air uint8">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev uint8 (2.4)" />
@@ -12383,6 +12371,9 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Engine Load" type="X Axis" elements="3" scaling="g/rev uint16 (2.4)" />
   <table name="Engine Speed" type="Y Axis" elements="3" scaling="RPM uint16" />
   <description>Timing pulled at high load in 5th gear (by rpm and load), used only above about 2800 rpm and 0.84 g/rev (65 % load) and not in neutral. Raising values adds retard. Not used if knock control is switched off.</description>
+ </table>
+ <table name="Decel Fuel Cut Timing Retard Maximum Load" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>Decel Fuel Cut Timing Retard applies only below this load.</description>
  </table>
  <table name="A/C Cut Timing Retard Step (Alternate Logic)" category="02.05 Ignition Timing - Retards &amp; Transient Timing" type="2D" level="1" scaling="degrees retard uint16">
   <table name="Input" type="Y Axis" elements="8" scaling="raw uint8" />
@@ -13256,46 +13247,30 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="psia uint16" />
   <description>Upper limit, by barometric pressure, of a modelled brake-booster vacuum.</description>
  </table>
- <table name="Charging Target Voltage (Mode 1)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="1D" level="1" scaling="V uint16 #4">
+ <table name="Charging Target Voltage (Mode 1)" category="09.03 Vehicle Functions - Charging" type="1D" level="1" scaling="V uint16 #4">
   <description />
  </table>
- <table name="Radiator Fan Duty (Coolant)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
-  <description>Radiator fan duty by coolant for an alternate (duty-based) fan control path.</description>
- </table>
- <table name="Charge Control Delay After Start (SOC, Battery Sensor)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="3D" level="1" scaling="s uint16 #4">
+ <table name="Charge Control Delay After Start (SOC, Battery Sensor)" category="09.03 Vehicle Functions - Charging" type="3D" level="1" scaling="s uint16 #4">
   <table name="Battery Sensor Value" type="X Axis" elements="3" scaling="LIN battery sensor value uint16" />
   <table name="Percent" type="Y Axis" elements="3" scaling="% uint16 #4" />
   <description>After a start, charge control (the battery-charged decision and adaptive charging) may begin this long after the engine starts, by the estimated state of charge at start and the battery sensor value.</description>
  </table>
- <table name="Charge Control Charge After Start (SOC)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="Ah uint16">
+ <table name="Charge Control Charge After Start (SOC)" category="09.03 Vehicle Functions - Charging" type="2D" level="1" scaling="Ah uint16">
   <table name="Percent" type="Y Axis" elements="8" scaling="% uint16 #4" />
   <description>Charge control may also begin once the battery has taken back this much charge since the start, by the estimated state of charge at start.</description>
  </table>
- <table name="Battery State of Charge Reset Value" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="1D" level="1" scaling="% uint16 #4">
+ <table name="Battery State of Charge Reset Value" category="09.03 Vehicle Functions - Charging" type="1D" level="1" scaling="% uint16 #4">
   <description>The state of charge the ECU assumes when its estimate is reset.</description>
  </table>
- <table name="Battery Charged SOC Threshold" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="1D" level="3" scaling="% uint16 #4">
+ <table name="Battery Charged SOC Threshold" category="09.03 Vehicle Functions - Charging" type="1D" level="3" scaling="% uint16 #4">
   <description>Above this state of charge, early in each charge cycle, the ECU decides the battery is charged and switches to the Battery Charged target voltage. Raising it makes the charge cut happen less often.</description>
  </table>
- <table name="Battery Charged SOC Hysteresis" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="1D" level="1" scaling="% uint16 #4">
+ <table name="Battery Charged SOC Hysteresis" category="09.03 Vehicle Functions - Charging" type="1D" level="1" scaling="% uint16 #4">
   <description>Once the battery counts as charged, the state of charge must rise this much above the threshold to stay so.</description>
  </table>
- <table name="Radiator Fan Duty (Coolant, Driving Condition)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
-  <description>Radiator fan duty by coolant, used when an unidentified driving-condition flag is set.</description>
- </table>
- <table name="Adaptive Charging Target Current" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="2" scaling="A int32">
+ <table name="Adaptive Charging Target Current" category="09.03 Vehicle Functions - Charging" type="2D" level="2" scaling="A int32">
   <table name="Percent" type="Y Axis" elements="16" scaling="% uint16 #4" />
   <description>During adaptive charging the ECU steers the charging voltage so the battery takes this current, by state of charge: positive charges, negative lets the battery discharge.</description>
- </table>
- <table name="Radiator Fan Duty (Coolant, CAN 0x282 Value High)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
-  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
-  <description>Radiator fan duty by coolant, used when an unidentified CAN value is high.</description>
- </table>
- <table name="Radiator Fan Duty (A/C, CAN 0x280 Value)" category="09.03 Vehicle Functions - Charging &amp; Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
-  <table name="CAN Value" type="Y Axis" elements="9" scaling="CAN value uint8" />
-  <description>Radiator fan duty with the A/C requested, by an unidentified CAN value.</description>
  </table>
  <table name="Engine Torque from Load (CAN, DAM 1.0)" category="09.04 Vehicle Functions - CAN-side" type="3D" level="1" scaling="ft-lb uint16 #4">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
@@ -13314,6 +13289,147 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  <table name="Full-Load Air Flow Boost Limit Factor (CAN Torque)" category="09.04 Vehicle Functions - CAN-side" type="2D" level="1" scaling="multiplier uint8 #8">
   <table name="Pressure Ratio" type="Y Axis" elements="8" scaling="Boost Limit / reference pressure uint8" />
   <description>Multiplier on Full-Load Air Flow Estimate (CAN Torque) by the ratio of the current boost limit to Full-Load Reference Pressure (CAN Torque). Only affects the maximum-available torque value the ECU sends over CAN to other modules (likely); it does not change fuel, spark, throttle or boost.</description>
+ </table>
+ <table name="Radiator Fan Driving Condition Load Limit" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>Engine load at or above which the driving condition ends at once.</description>
+ </table>
+ <table name="Radiator Fan Driving Condition Load Hysteresis" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>How far load must fall below Radiator Fan Driving Condition Load Limit to stop that.</description>
+ </table>
+ <table name="Radiator Fan Driving Condition Sustained Load Limit" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>Engine load that ends the driving condition when held for Radiator Fan Driving Condition Sustained Load Time.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
+  <description>Radiator fan duty by coolant, used by the duty strategy (Radiator Fan Control Strategy: Duty on). With the switch off the fans are staged and this table is not used.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, Meter Value High)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
+  <description>Radiator fan duty by coolant while the meter value is high, used by the duty strategy (Radiator Fan Control Strategy: Duty on).</description>
+ </table>
+ <table name="Radiator Fan Duty (A/C)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="CAN Value" type="Y Axis" elements="9" scaling="CAN value uint8" />
+  <description>Radiator fan duty with the A/C on, by a value the A/C sends over CAN (meaning not identified), used by the duty strategy (Radiator Fan Control Strategy: Duty on).</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
+  <description>Radiator fan duty by coolant for the alternate set, used only when calibration option bits enable it.</description>
+ </table>
+ <table name="Radiator Fan Duty (Coolant, High Load)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="1" scaling="% duty uint16 #3">
+  <table name="Coolant Temp" type="Y Axis" elements="9" scaling="degrees F uint16" />
+  <description>Radiator fan duty by coolant while the A/C control reports high engine load (load at or above a limit for a time).</description>
+ </table>
+ <table name="Radiator Fan Duty Enable Coolant Threshold (High Load)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F uint16">
+  <description>Duty enable threshold used with Radiator Fan Duty (Coolant, High Load), while the A/C control reports high engine load.</description>
+ </table>
+ <table name="Radiator Fan Duty Enable Coolant Hysteresis (High Load)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F (difference) uint16 #2">
+  <description>Hysteresis of Radiator Fan Duty Enable Coolant Threshold (High Load).</description>
+ </table>
+ <table name="Radiator Fan Full Duty Coolant Threshold (High Load)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F uint16">
+  <description>Full-duty threshold with the high-load set.</description>
+ </table>
+ <table name="Radiator Fan Full Duty Coolant Hysteresis (High Load)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F (difference) uint16 #2">
+  <description>Hysteresis of Radiator Fan Full Duty Coolant Threshold (High Load).</description>
+ </table>
+ <table name="Radiator Fan Duty Enable Coolant Threshold (Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F uint16">
+  <description>Duty enable threshold used with Radiator Fan Duty (Coolant, Alternate). That set is used only when calibration option bits enable it.</description>
+ </table>
+ <table name="Radiator Fan Duty Enable Coolant Hysteresis (Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F (difference) uint16 #2">
+  <description>Hysteresis of Radiator Fan Duty Enable Coolant Threshold (Alternate).</description>
+ </table>
+ <table name="Radiator Fan Full Duty Coolant Threshold (Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F uint16">
+  <description>Full-duty threshold with the alternate set.</description>
+ </table>
+ <table name="Radiator Fan Full Duty Coolant Hysteresis (Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F (difference) uint16 #2">
+  <description>Hysteresis of Radiator Fan Full Duty Coolant Threshold (Alternate).</description>
+ </table>
+ <table name="Radiator Fan Maximum Duty" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="2" scaling="% duty uint16 #3">
+  <description>Highest fan duty: at or above the full-duty coolant threshold the fans run at this duty, and the other duty requests are limited to it.</description>
+ </table>
+ <table name="Radiator Fan Model IAT 2 Speed Limit (Alternate)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="mph uint16">
+  <description>As Radiator Fan Model IAT 2 Speed Limit, used while one of four status flags is set.</description>
+ </table>
+ <table name="Radiator Fan Model IAT 2 Speed Hysteresis" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="mph uint16">
+  <description>Speed must rise this far above the IAT 2 speed limit to switch to the IAT table.</description>
+ </table>
+ <table name="Radiator Fan Model Fall Margin" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>Fan model: the fall rate is used once the target is more than this below the model value.</description>
+ </table>
+ <table name="Radiator Fan Model Meter Value Limit" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="raw (meter value) uint8">
+  <description>The model request is allowed while the meter value is at or below this (or invalid).</description>
+ </table>
+ <table name="Radiator Fan Model Meter Value Hysteresis" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="raw (difference) uint8 #2">
+  <description>Once allowed, the meter value must rise this far above the limit to stop the request.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (Low)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="psia uint16" />
+  <description>Model value at or above which the model asks for Radiator Fan Model Duty (Low), by barometric pressure. Where the model duty ramps, falling below it ramps the duty down to Radiator Fan Model Minimum Duty.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Hysteresis (Low)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>How far the model value must fall below the low threshold to drop that request.</description>
+ </table>
+ <table name="Radiator Fan Model Duty (Low)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="2" scaling="% duty uint16 #3">
+  <description>Fan duty the model asks for at or above Radiator Fan Model Duty Threshold (Low) (where the duty ramps: the level it ramps to).</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (Mid)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="psia uint16" />
+  <description>Model value at or above which the model asks for Radiator Fan Model Duty (Mid), by barometric pressure. Where the model duty ramps (Radiator Fan Model Duty Rate tables), falling below it ramps the duty down to Radiator Fan Model Duty (Low).</description>
+ </table>
+ <table name="Radiator Fan Model Duty Hysteresis (Mid)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>How far the model value must fall below the mid threshold to drop that request.</description>
+ </table>
+ <table name="Radiator Fan Model Duty (Mid)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="2" scaling="% duty uint16 #3">
+  <description>Fan duty the model asks for at or above Radiator Fan Model Duty Threshold (Mid) (where the duty ramps: the level it ramps to).</description>
+ </table>
+ <table name="Radiator Fan Model Full Duty Threshold" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="psia uint16" />
+  <description>Model value at or above which the model requests 100 % fan duty, by barometric pressure.</description>
+ </table>
+ <table name="Radiator Fan Model Full Duty Hysteresis" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>How far the model value must fall below the full duty threshold to leave full duty.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (Low, Failsafe)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>Low threshold used in place of the table while a failsafe flag is set.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (Mid, Failsafe)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>Mid threshold used in place of the table while a failsafe flag is set.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Rate (Low)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% per s uint16">
+  <description>Ramp rate of the model duty in the low band (and down to the minimum).</description>
+ </table>
+ <table name="Radiator Fan Model Duty Rate (Mid)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% per s uint16">
+  <description>Ramp rate of the model duty in the mid band.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (High)" category="09.05 Vehicle Functions - Radiator Fan" type="2D" level="2" scaling="% duty uint16 #3">
+  <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="psia uint16" />
+  <description>Rising model value at or above this (by barometric pressure): the model duty ramps up to Radiator Fan Maximum Duty at Radiator Fan Model Duty Rate (High). Falling below it: ramps down to Radiator Fan Model Duty (Mid).</description>
+ </table>
+ <table name="Radiator Fan Model Duty Hysteresis (High)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>How far the model value must fall below the high threshold to count as below it.</description>
+ </table>
+ <table name="Radiator Fan Model Duty Rate (High)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% per s uint16">
+  <description>Ramp rate of the model duty in the high band (up to Maximum Duty, down to the mid level).</description>
+ </table>
+ <table name="Radiator Fan Model Minimum Duty" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="2" scaling="% duty uint16 #3">
+  <description>Lowest model duty while the model request is allowed (coolant and meter value conditions met).</description>
+ </table>
+ <table name="Radiator Fan Model Duty Threshold (High, Failsafe)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>High threshold used in place of the table while a failsafe flag is set.</description>
+ </table>
+ <table name="Radiator Fan Model Full Duty Threshold (Failsafe)" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="% duty uint16 #3">
+  <description>Full duty threshold used in place of the table while a failsafe flag is set.</description>
+ </table>
+ <table name="Radiator Fan High Load Threshold" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>Engine load at or above which the high-load fan set (Radiator Fan Duty (Coolant, High Load) and its thresholds) is switched on after Radiator Fan High Load Delay. At the maximum (255) it never is.</description>
+ </table>
+ <table name="Radiator Fan High Load Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #6">
+  <description>How long load must stay at or above Radiator Fan High Load Threshold.</description>
+ </table>
+ <table name="Radiator Fan High Load Release Coolant Threshold" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees F uint8">
+  <description>The high-load fan set is switched off once load is below the threshold and coolant is below this for Radiator Fan High Load Release Delay.</description>
+ </table>
+ <table name="Radiator Fan High Load Release Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #6">
+  <description>How long load and coolant must stay below their limits to switch the high-load fan set off.</description>
  </table>
  <table name="MAP Sensor Voltage Low Limit (P0107)" category="10 Sensors" type="1D" level="2" scaling="V uint16 #2 (2.4)">
   <description>Sensor voltage below which the MAP sensor is flagged as shorted low (P0107) and a substitute MAP is used. It works on raw voltage, so it does not change when you rescale the MAP sensor.</description>

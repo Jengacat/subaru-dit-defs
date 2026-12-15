@@ -195,6 +195,7 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Maximum Torque (IAT)** | Beginner | Maximum target torque by rpm and intake air temperature. The ECU uses the lowest of this, Maximum Torque (DAM) and other limits, and the result drives the boost target. |
 | **Maximum Torque (DAM)** | Beginner | Maximum target torque by DAM (knock learning) and rpm, in the same lowest-wins limit as Maximum Torque (IAT). Losing DAM lowers the torque target and so the boost target. |
 | **Maximum Torque (Knock Event)** | Intermediate | *Only in some ROMs.* Torque ceiling while the knock-event detector has tripped, by engine speed. |
+| **Torque Monitor Cross-Check Disable** | Beginner | On: the torque monitor stops comparing the main torque path with its Monitor copy. Turn it on when Requested Torque (or another table with a Monitor copy) is changed without the matching Monitor table; otherwise a mismatch over 0.05 Nm latches a torque fail-safe until restart. |
 | **Rev/Boost Limit Torque (Base)** | Intermediate | Throttle-side torque cap by rpm used only during the rev or overboost cut when neither stage applies. It does not limit torque in normal driving, so raising it gives no extra power. |
 | **Rev/Boost Limit Torque (Stage 1)** | Intermediate | Throttle-side torque cap while the rev limiter is cutting fuel, or during an overboost cut above 256 kPa absolute: the throttle closes toward it. |
 | **Rev/Boost Limit Torque Stage 1 MAP** | Intermediate | During a rev or overboost cut, manifold pressure above which the stage 1 throttle cap is used. It does not start a cut by itself. |
@@ -272,10 +273,21 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | --- | --- | --- |
 | **EGR Enable** | Beginner | Master switch for EGR. Clearing it is expected to keep EGR off, so the EGR-off variants of base timing, closed loop target and throttle tables become the live ones (inferred). |
 
-## Vehicle Functions / Charging & Radiator Fan
+## Vehicle Functions / Charging
 
 | Table | Level | What it does |
 | --- | --- | --- |
 | **Charging Target Voltage (Normal)** | Intermediate | The charging voltage the ECU aims for in normal running. |
 | **Charging Target Voltage (Battery Charged)** | Intermediate | The charging voltage used once the ECU decides the battery is charged. Setting it to the normal target keeps the alternator charging. |
 | **Battery Charged SOC Threshold** | Intermediate | Above this state of charge, early in each charge cycle, the ECU decides the battery is charged and switches to the Battery Charged target voltage. Raising it makes the charge cut happen less often. |
+
+## Vehicle Functions / Radiator Fan
+
+| Table | Level | What it does |
+| --- | --- | --- |
+| **Radiator Fan Elevated Coolant Threshold** | Intermediate | Coolant temperature at which the fans move from the normal to the elevated column of the Radiator Fan Stage grid. Used except under the driving condition (see the Driving Condition tables). |
+| **Radiator Fan High Coolant Threshold** | Intermediate | Coolant temperature at which both fans run, whatever the grid says. Used except under the driving condition. |
+| **Radiator Fan Elevated Coolant Threshold (Driving Condition)** | Intermediate | Elevated coolant threshold used under the driving condition: steady driving with none of the Driving Condition limits reached. Usually higher than the normal one, so the fans come on later. |
+| **Radiator Fan High Coolant Threshold (Driving Condition)** | Intermediate | Coolant temperature at which both fans run under the driving condition. |
+| **Radiator Fan Duty Enable Coolant Threshold** | Intermediate | *Only in some ROMs.* Duty strategy: coolant temperature at which the fan duty starts (Radiator Fan Duty (Coolant) gives the duty from here up to the full-duty threshold). Used except under the driving condition and while the meter value is high. |
+| **Radiator Fan Full Duty Coolant Threshold** | Intermediate | *Only in some ROMs.* Duty strategy: coolant temperature at which the fans run at full duty. |

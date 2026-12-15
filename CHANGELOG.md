@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.9.9-beta (2026-12-15)
+
+- **Radiator fan**, in its own folder (Vehicle Functions // Radiator Fan; Charging keeps its own):
+  - On every 2.0 DIT, 1.6 DIT and FA24 Early definition: the fan control strategy (relay stages or duty), coolant
+    thresholds, stage grids by speed and A/C, speed bands, lift-off cooling, the stage 2 delay, and the
+    driving-condition limits that pick between the two coolant threshold sets.
+  - Duty-controlled fans: duty thresholds and levels. The FA24 Early duty curves were mislabeled and are renamed
+    (Normal, Meter Value High, Alternate, High Load).
+  - Renamed: *Radiator Fan Duty (Coolant, CAN 0x282 Value High)* is now *(Coolant, Meter Value High)*, and *Radiator
+    Fan Duty (A/C, CAN 0x280 Value)* is now *(A/C)*.
+  - 2020+ 2.0 DIT and FA24 Early: the fan demand model (demand from intake air and oil temperature, a speed factor,
+    rise and fall rates) and the stages or duty it requests.
+  - FA24 Early: the High Load fan set's switch-on load, delay and release settings. As calibrated, it is never
+    switched on.
+- **Decel fuel cut**, on every 2.0 DIT, 1.6 DIT and FA24 Early definition:
+  - entry and re-entry margins and the minimum time after start;
+  - resume rpm adders (A/C, fast rpm drop) and the low-speed threshold;
+  - staging rpm bands and the cruise hold;
+  - the timing retard during and after the cut, and on resume.
+  - The "Alternate Set" staging tables are the CVT's normal staging tables. They're renamed *Decel Fuel Cut Staging
+    Time (CVT, A/C On / Off)* and now show on CVT calibrations.
+
 ## v0.9.8-beta (2026-12-13)
 
 - **New setting: DAM Key-On Reset Enable** (Ignition Timing, Knock Control, level 4) on every 2.0 DIT, 1.6 DIT and

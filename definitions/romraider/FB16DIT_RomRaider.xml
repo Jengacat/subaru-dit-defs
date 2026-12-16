@@ -5211,6 +5211,84 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <bit position="6" name="Path B enabled" />
    <description>Enables the second (Path B) tip-in torque shaping. Leave clear unless you calibrate the whole Path B set.</description>
   </table>
+  <table type="2D" name="Target Torque Rise Step Stage 1 Gear Factor" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizey="5" userlevel="3" storageaddress="0x01d5dc">
+   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Static Y Axis" name="Gear" sizey="5">
+    <data>Gear 1</data>
+    <data>Gear 2</data>
+    <data>Gear 3</data>
+    <data>Gear 4</data>
+    <data>Gear 5+</data>
+   </table>
+   <description>Multiplier on the Stage 1 step by gear, used while the car has been driving steadily (torque close to the request for about a second above a low speed); otherwise x1.</description>
+  </table>
+  <table type="2D" name="Target Torque Rise Step Stage 2 Gear Factor" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizey="5" userlevel="3" storageaddress="0x01d5e6">
+   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Static Y Axis" name="Gear" sizey="5">
+    <data>Gear 1</data>
+    <data>Gear 2</data>
+    <data>Gear 3</data>
+    <data>Gear 4</data>
+    <data>Gear 5+</data>
+   </table>
+   <description>Multiplier on the Stage 2 step by gear, used while the car has been driving steadily; otherwise x1.</description>
+  </table>
+  <table type="2D" name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizey="5" userlevel="4" storageaddress="0x020334">
+   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Static Y Axis" name="Gear" sizey="5">
+    <data>Gear 1</data>
+    <data>Gear 2</data>
+    <data>Gear 3</data>
+    <data>Gear 4</data>
+    <data>Gear 5+</data>
+   </table>
+   <description>Path B counterpart of the Stage 1 gear factor.</description>
+  </table>
+  <table type="2D" name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizey="5" userlevel="4" storageaddress="0x02033e">
+   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Static Y Axis" name="Gear" sizey="5">
+    <data>Gear 1</data>
+    <data>Gear 2</data>
+    <data>Gear 3</data>
+    <data>Gear 4</data>
+    <data>Gear 5+</data>
+   </table>
+   <description>Path B counterpart of the Stage 2 gear factor.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Gear Factor Minimum Speed" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01e53a">
+   <scaling category="Default" units="km/h" expression="x*0.05625" to_byte="x/0.05625" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x*0.05625*0.621371" to_byte="x/0.05625/0.621371" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>The gear factors apply only after the car has been driving steadily: speed at or above this, target torque no more than the torque margin above the request, MAP and pedal at or above their minimums, for the delay time.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Gear Factor Torque Margin" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01e53c">
+   <scaling category="Default" units="ft-lb" expression="(x-16000)/80*0.7375621" to_byte="x/0.7375621*80+16000" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="(x-16000)/80" to_byte="x*80+16000" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <description>Largest amount the target torque may sit above the request for the gear factors to arm.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Gear Factor Minimum MAP" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01e542">
+   <scaling category="Default" units="psia" expression="x/256*0.1450377" to_byte="x/0.1450377*256" format="0.00" fineincrement="0.25" coarseincrement="1.0" />
+   <scaling category="psi gauge" units="psi (gauge)" expression="(x/256-101.325)*0.1450377" to_byte="(x/0.1450377+101.325)*256" format="0.00" fineincrement="0.25" coarseincrement="1.0" />
+   <scaling category="kPa absolute" units="kPa abs" expression="x/256" to_byte="x*256" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <description>Minimum manifold pressure for the gear factors to arm.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Gear Factor Minimum Pedal" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01e53e">
+   <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <description>Minimum pedal for the gear factors to arm.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Gear Factor Delay" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01e540">
+   <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <description>How long the steady conditions must hold before the gear factors apply.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Minimum Speed" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01d5f0">
+   <scaling category="Default" units="km/h" expression="x*0.05625" to_byte="x/0.05625" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x*0.05625*0.621371" to_byte="x/0.05625/0.621371" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>Below this vehicle speed the torque request is passed through without rise shaping.</description>
+  </table>
+  <table type="1D" name="Target Torque Rise Minimum Speed Hysteresis" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01d5f2">
+   <scaling category="Default" units="km/h" expression="x*0.05625" to_byte="x/0.05625" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x*0.05625*0.621371" to_byte="x/0.05625/0.621371" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>Once below the minimum speed, speed must rise this far above it before shaping resumes.</description>
+  </table>
   <table type="1D" name="Rev Limit RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="1" storageaddress="0x01b822">
    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
    <description>The rev limit: above it the ECU cuts fuel to all four cylinders on every firing and closes the throttle; spark is not cut or retarded. To move the limit, set this, Rev Limit Full Cut RPM, Rev Limit Full Cut Reset RPM, Rev Limit Stage 1 RPM and Rev Limit Stage 2 RPM (Stage 1 Hold) to the new rpm and Rev Limit Reset RPM about 100 lower.</description>
@@ -5531,6 +5609,104 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table type="1D" name="Cylinder Cut Torque Ratio Hysteresis" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x021beb">
    <scaling units="% of unreduced torque" expression="x/2.56" to_byte="x*2.56" format="0.0" fineincrement="0.4" coarseincrement="1.6" />
    <description>Hysteresis on the cylinder-cut torque ratios and decel cut stages.</description>
+  </table>
+  <table type="2D" name="Transmission Torque Limit by Gear (Manual)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="8" userlevel="3" storageaddress="0x01b83e">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x01b84e">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Torque cap by gear on manual coding (gear 0 = no gear found). Feeds the final requested-torque minimum, so raise it along with Maximum Torque.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Cut RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x01b930">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>Once a band time has run out, fuel is cut at or above this rpm until the pedal is released or the car moves.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Cut RPM Hysteresis" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b932">
+   <scaling units="RPM difference" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="5" coarseincrement="20.0" />
+   <description>Once cutting, rpm must fall this far below the cut rpm before fuel returns.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 1 RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x01b93c">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>With the car stationary and the pedal pressed, time above this rpm counts toward Band 1 Time Limit.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 1 Reset RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b93e">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>The Band 1 timer holds between the reset rpm and the band rpm and clears below the reset rpm.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 2 RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x01b940">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1, with its own time limit.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 2 Reset RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b942">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1 Reset RPM.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 3 RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x01b944">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1, with its own time limit.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 3 Reset RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b946">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1 Reset RPM.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 4 RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x01b948">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1, with its own time limit.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Band 4 Reset RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b94a">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>As Band 1 Reset RPM.</description>
+  </table>
+  <table type="2D" name="Stationary Over-Rev Protection Band Time Limit" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" sizey="4" userlevel="3" storageaddress="0x01b934">
+   <scaling units="s" expression="x*0.08" to_byte="x/0.08" format="0.00" fineincrement="0.08" coarseincrement="0.32" />
+   <table type="Static Y Axis" name="Band" sizey="4">
+    <data>Band 1</data>
+    <data>Band 2</data>
+    <data>Band 3</data>
+    <data>Band 4</data>
+   </table>
+   <description>How long rpm may stay above each band rpm, stationary with the pedal pressed, before the over-rev cut arms.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Check Time" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b94c">
+   <scaling units="s" expression="x*0.08" to_byte="x/0.08" format="0.00" fineincrement="0.08" coarseincrement="0.32" />
+   <description>How long 0 km/h at load, inside the rpm window, must last before the speed signal is judged implausible (the protection then relies on the neutral switch).</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x01b954">
+   <scaling category="Default" units="g/rev" expression="x*0.010344" to_byte="x/0.010344" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
+   <scaling category="%" units="%" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>Minimum load for the speed signal check.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Check RPM Low" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b956">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>Rpm window (low) for the speed signal check.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Check RPM High" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b958">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>Rpm window (high) for the speed signal check.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Drop" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x01b950">
+   <scaling category="Default" units="km/h" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x*0.621371" to_byte="x/0.621371" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>A drop of at least this speed to 0 within about 1 s, with rpm steady, also marks the speed signal implausible.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b952">
+   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   <description>Minimum rpm for the sudden speed drop check.</description>
+  </table>
+  <table type="1D" name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b94e">
+   <scaling units="RPM difference" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="5" coarseincrement="20.0" />
+   <description>The sudden speed drop counts only if rpm changes by less than this.</description>
+  </table>
+  <table type="1D" name="Transmission Torque Limit (TCM Fault or CAN Loss)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x04ef64">
+   <scaling category="Default" units="ft-lb" expression="x*2*0.7375621" to_byte="x/2/0.7375621" format="0.0" fineincrement="1.5" coarseincrement="6.0" />
+   <scaling category="Nm" units="Nm" expression="x*2" to_byte="x/2" format="0" fineincrement="2" coarseincrement="8.0" />
+   <description>Torque cap used on AT/CVT coding while the transmission fail-safe flag is set or the TCM torque frame is missing (the frame value is replaced by this). Otherwise the TCM sends the cap over CAN.</description>
+  </table>
+  <table type="1D" name="Transmission Torque Limit (Fail-Safe, Manual)" category="Torque &amp; Throttle//Torque Limits &amp; Engine Protection" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x01b920">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <description>Torque cap used on manual coding while the fail-safe flag is set, in place of the per-gear limit.</description>
   </table>
   <table type="2D" name="Throttle Opening Map Reference Torque" category="Torque &amp; Throttle//Throttle Control &amp; Throttle Model" storagetype="uint16" endian="big" sizey="21" userlevel="2" storageaddress="0x01b40a">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -10348,6 +10524,46 @@ B270 is used in fan mode 7: duty = max.</description>
   <table type="BitwiseSwitch" name="Barometric Sensor Enable" category="Sensors" storageaddress="0x01aa01" userlevel="4">
    <bit position="7" name="Enabled" />
    <description>When set, the ECU uses its barometric pressure sensor. When cleared, it assumes sea-level pressure (101.3 kPa) everywhere, so altitude compensation stops working.</description>
+  </table>
+  <table type="2D" name="Gear Detection Ratio Windows" category="Sensors" storagetype="uint16" endian="big" sizey="12" userlevel="3" storageaddress="0x0327e4">
+   <scaling category="Default" units="rpm per km/h" expression="x/256" to_byte="x*256" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <scaling category="rpm per mph" units="rpm per mph" expression="x/256*1.609344" to_byte="x*256/1.609344" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="Static Y Axis" name="Bound" sizey="12">
+    <data>Gear 1 Upper</data>
+    <data>Gear 1 Lower</data>
+    <data>Gear 2 Upper</data>
+    <data>Gear 2 Lower</data>
+    <data>Gear 3 Upper</data>
+    <data>Gear 3 Lower</data>
+    <data>Gear 4 Upper</data>
+    <data>Gear 4 Lower</data>
+    <data>Gear 5 Upper</data>
+    <data>Gear 5 Lower</data>
+    <data>Gear 6 Upper</data>
+    <data>Gear 6 Lower</data>
+   </table>
+   <description>Rpm-per-km/h window for each gear (manual coding): gear n is found while the ratio is at or above its lower bound and below its upper bound, and held until it leaves. Every gear-indexed table uses the gear found here, so move the windows if the final drive, gearbox or tyre size changes the ratios.</description>
+  </table>
+  <table type="1D" name="Gear Detection Minimum Speed" category="Sensors" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x0327fc">
+   <scaling category="Default" units="km/h" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x*0.621371" to_byte="x/0.621371" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>At or below this speed the rpm / speed ratio is not computed (no gear).</description>
+  </table>
+  <table type="1D" name="Gear Detection Engage Confirm Time" category="Sensors" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x032802">
+   <scaling units="passes" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>How long a gear must be seen, coming from no gear, before it is used (a change between gears passes through no gear).</description>
+  </table>
+  <table type="1D" name="Gear Detection Engage Confirm Time (Alternate)" category="Sensors" storagetype="uint16" endian="big" userlevel="5" storageaddress="0x032804">
+   <scaling units="passes" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table type="1D" name="Gear Detection Neutral Confirm Time" category="Sensors" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x032800">
+   <scaling units="passes" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>How long no gear must be seen before the gear drops to none.</description>
+  </table>
+  <table type="1D" name="Gear Detection Neutral Confirm Time (Alternate)" category="Sensors" storagetype="uint16" endian="big" userlevel="5" storageaddress="0x032806">
+   <scaling units="passes" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
   </table>
   <table type="2D" name="Cold Start Timing Monitor Band (Coolant)" category="Diagnostics &amp; Switches//Monitor Thresholds" storagetype="int8" endian="big" sizey="16" userlevel="4" storageaddress="0x04797e">
    <scaling units="degrees" expression="x/2" to_byte="x*2" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
@@ -17211,7 +17427,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LV9N303J</xmlid>
    <internalidaddress>2d644</internalidaddress>
    <internalidstring>LV9N303J</internalidstring>
-   <ecuid />
+   <ecuid>8B065E7907</ecuid>
    <year>2014</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -18517,7 +18733,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <xmlid>LV9N302J</xmlid>
    <internalidaddress>2d644</internalidaddress>
    <internalidstring>LV9N302J</internalidstring>
-   <ecuid />
+   <ecuid>8B065E7807</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -18530,13 +18746,19 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x200000" sumloc="0x1FFFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x032804">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x032806">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LV9N340J</xmlid>
    <internalidaddress>2d644</internalidaddress>
    <internalidstring>LV9N340J</internalidstring>
-   <ecuid />
+   <ecuid>8B065E7B07</ecuid>
    <year>2014</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -19596,6 +19818,12 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    </table>
    <description>After some starts the charge-control delay comes from this table instead, by the estimated state of charge at start: a low battery gets a long normal-charging period first.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x032804">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x032806">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="A/F Imbalance Monitor Swing Threshold 1" storageaddress="0x04043c">
    <table type="X Axis" storageaddress="0x0401ba" />
    <table type="Y Axis" storageaddress="0x0401aa" />
@@ -19894,7 +20122,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <xmlid>LF76400Q</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76400Q</internalidstring>
-   <ecuid />
+   <ecuid>A660A17207</ecuid>
    <year>2015</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -22530,6 +22758,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x023cb0" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01fa78" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01fa82" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x0227d0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x0227da" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0209d6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0209d8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0209de" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0209da" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0209dc" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01fa8c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01fa8e" />
   <table name="Rev Limit RPM" storageaddress="0x01dcbe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01dcc0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01dc0c" />
@@ -22619,6 +22858,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x024301" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x024302" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x024303" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01dcda">
+   <table type="Y Axis" storageaddress="0x01dcea" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01ddcc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01ddce" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01ddd8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01ddda" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01dddc" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01ddde" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01dde0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01dde2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01dde4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01dde6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01ddd0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01dde8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01ddf0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01ddf2" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01ddf4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01ddec" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01ddee" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01ddea" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x057ee8" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01ddbc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d8a6">
    <table type="Y Axis" storageaddress="0x01d87c" />
   </table>
@@ -24485,6 +24747,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0296b4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0296b6" />
   <table name="Barometric Sensor Enable" storageaddress="0x01ce9d" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x034550" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x034568" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03456e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03456c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04bda6">
    <table type="Y Axis" storageaddress="0x04bb3e" />
   </table>
@@ -24832,7 +25104,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF76401R</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76401R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17407</ecuid>
    <year>2015</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -24905,13 +25177,19 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF76400Q">
   <romid>
    <xmlid>LF76402R</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76402R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17507</ecuid>
    <year>2016</year>
    <market>USDM</market>
    <make>Subaru</make>
@@ -24984,13 +25262,19 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF76400Q">
   <romid>
    <xmlid>LF76500Q</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76500Q</internalidstring>
-   <ecuid />
+   <ecuid>A660A17307</ecuid>
    <year>2016</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -25003,13 +25287,19 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x200000" sumloc="0x1FFFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF76400Q">
   <romid>
    <xmlid>LF76500R</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76500R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17607</ecuid>
    <year>2015</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -25081,6 +25371,12 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
    <description>This software version: the table is the step only on the pass where the window flag sets.
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
+  </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
   </table>
  </rom>
  <rom base="LF76400Q">
@@ -25088,7 +25384,7 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <xmlid>LF76600R</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76600R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17707</ecuid>
    <year>2015</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -25161,13 +25457,19 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID2">
   <romid>
    <xmlid>LF79200T</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79200T</internalidstring>
-   <ecuid />
+   <ecuid>B060A17007</ecuid>
    <year>2017</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -27889,6 +28191,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290b2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a800" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x026188" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x026192" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028ee0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028eea" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0270e6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0270e8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0270ee" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0270ea" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0270ec" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02619c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02619e" />
   <table name="Rev Limit RPM" storageaddress="0x0243ce" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0243d0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02431c" />
@@ -27982,6 +28295,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02ae51" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02ae52" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02ae53" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0243ea">
+   <table type="Y Axis" storageaddress="0x0243fa" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0244dc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0244de" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0244e8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0244ea" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0244ec" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0244ee" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0244f0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0244f2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0244f4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0244f6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0244e0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0244f8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024500" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024502" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024504" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0244fc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0244fe" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0244fa" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0629ec" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x0244cc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023fb6">
    <table type="Y Axis" storageaddress="0x023f8c" />
   </table>
@@ -29732,6 +30068,16 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Barometric Sensor Multiplier" storageaddress="0x0310a4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0310a6" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ad" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03cd8c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03cda4" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03cdaa" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03cda8" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0564da">
    <table type="Y Axis" storageaddress="0x056272" />
   </table>
@@ -30015,7 +30361,7 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <xmlid>LF79200U</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79200U</internalidstring>
-   <ecuid />
+   <ecuid>B000A17007</ecuid>
    <year>2017</year>
    <market>USDM</market>
    <make>Subaru</make>
@@ -30033,13 +30379,19 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
 
 Knock-detection background step for cylinder 2, frequency channel 1.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF79200T">
   <romid>
    <xmlid>LF79201U</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79201U</internalidstring>
-   <ecuid />
+   <ecuid>B000A17107</ecuid>
    <year>2016</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -30057,13 +30409,19 @@ Knock-detection background step for cylinder 2, frequency channel 1.</descriptio
 
 Knock-detection background step for cylinder 2, frequency channel 1.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF79200T">
   <romid>
    <xmlid>LF79300T</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79300T</internalidstring>
-   <ecuid />
+   <ecuid>B060A17107</ecuid>
    <year>2017</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -30136,13 +30494,19 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="LF79200T">
   <romid>
    <xmlid>LF79400U</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79400U</internalidstring>
-   <ecuid />
+   <ecuid>B000A17407</ecuid>
    <year>2016</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -30215,13 +30579,19 @@ Knock-detection background step for cylinder 4, frequency channel 7.</descriptio
 
 Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF79202U</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79202U</internalidstring>
-   <ecuid />
+   <ecuid>B000A17207</ecuid>
    <year>2016</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -32881,6 +33251,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290b2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a800" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x026188" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x026192" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028ee0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028eea" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0270e6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0270e8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0270ee" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0270ea" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0270ec" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02619c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02619e" />
   <table name="Rev Limit RPM" storageaddress="0x0243ce" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0243d0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02431c" />
@@ -32981,6 +33362,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02ae51" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02ae52" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02ae53" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0243ea">
+   <table type="Y Axis" storageaddress="0x0243fa" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0244dc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0244de" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0244e8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0244ea" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0244ec" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0244ee" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0244f0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0244f2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0244f4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0244f6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0244e0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0244f8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024500" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024502" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024504" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0244fc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0244fe" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0244fa" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0629ec" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x0244cc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023fb6">
    <table type="Y Axis" storageaddress="0x023f8c" />
   </table>
@@ -35120,6 +35524,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0310a4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0310a6" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ad" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03cd8c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03cda4" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03cdaa" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03cda8" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0564da">
    <table type="Y Axis" storageaddress="0x056272" />
   </table>
@@ -35489,7 +35903,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9B003U</xmlid>
    <internalidaddress>38075</internalidaddress>
    <internalidstring>LF9B003U</internalidstring>
-   <ecuid />
+   <ecuid>B200A14007</ecuid>
    <year>2017</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -38161,6 +38575,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290f2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a9b8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0261c8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0261d2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028f20" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028f2a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x027126" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x027128" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02712e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02712a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02712c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0261dc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0261de" />
   <table name="Rev Limit RPM" storageaddress="0x02440e" />
   <table name="Rev Limit Reset RPM" storageaddress="0x024410" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02435c" />
@@ -38263,6 +38688,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02b009" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02b00a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02b00b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x02442a">
+   <table type="Y Axis" storageaddress="0x02443a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x02451c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x02451e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x024528" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x02452a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x02452c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x02452e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x024530" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x024532" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x024534" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x024536" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x024520" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x024538" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024540" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024542" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024544" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x02453c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x02453e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x02453a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x060f58" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x02450c" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023ff6">
    <table type="Y Axis" storageaddress="0x023fcc" />
   </table>
@@ -40462,6 +40910,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x03125c" />
   <table name="Barometric Sensor Offset" storageaddress="0x03125e" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ed" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03d1d0" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03d1e8" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03d1ee" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03d1f0">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03d1ec" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03d1f2">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0592fe">
    <table type="Y Axis" storageaddress="0x059096" />
   </table>
@@ -41013,7 +41471,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9B100G</xmlid>
    <internalidaddress>38075</internalidaddress>
    <internalidstring>LF9B100G</internalidstring>
-   <ecuid />
+   <ecuid>B2A0A17007</ecuid>
    <year>2018</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -41026,13 +41484,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x200000" sumloc="0x1FFFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03d1f0">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03d1f2">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF9B200U</xmlid>
    <internalidaddress>38075</internalidaddress>
    <internalidstring>LF9B200U</internalidstring>
-   <ecuid />
+   <ecuid>B200A17107</ecuid>
    <year>2017</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -43660,6 +44124,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290f2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a9b8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0261c8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0261d2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028f20" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028f2a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x027126" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x027128" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02712e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02712a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02712c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0261dc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0261de" />
   <table name="Rev Limit RPM" storageaddress="0x02440e" />
   <table name="Rev Limit Reset RPM" storageaddress="0x024410" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02435c" />
@@ -43762,6 +44237,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02b009" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02b00a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02b00b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x02442a">
+   <table type="Y Axis" storageaddress="0x02443a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x02451c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x02451e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x024528" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x02452a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x02452c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x02452e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x024530" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x024532" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x024534" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x024536" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x024520" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x024538" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024540" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024542" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024544" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x02453c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x02453e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x02453a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x060f58" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x02450c" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023ff6">
    <table type="Y Axis" storageaddress="0x023fcc" />
   </table>
@@ -45961,6 +46459,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x03125c" />
   <table name="Barometric Sensor Offset" storageaddress="0x03125e" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ed" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03d1d0" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03d1e8" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03d1ee" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03d1f0">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03d1ec" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03d1f2">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0592fe">
    <table type="Y Axis" storageaddress="0x059096" />
   </table>
@@ -46512,7 +47020,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9D000d</xmlid>
    <internalidaddress>39cf5</internalidaddress>
    <internalidstring>LF9D000d</internalidstring>
-   <ecuid />
+   <ecuid>C000A04007</ecuid>
    <year>2019</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -49225,6 +49733,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a47e" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02beb8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x027554" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x02755e" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a2ac" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a2b6" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0284b2" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0284b4" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0284ba" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0284b6" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0284b8" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x027568" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02756a" />
   <table name="Rev Limit RPM" storageaddress="0x02579a" />
   <table name="Rev Limit Reset RPM" storageaddress="0x02579c" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x0256e8" />
@@ -49410,6 +49929,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c509" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c50a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c50b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0257b6">
+   <table type="Y Axis" storageaddress="0x0257c6" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0258a8" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0258aa" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0258b4" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0258b6" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0258b8" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0258ba" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0258bc" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0258be" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0258c0" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0258c2" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0258ac" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0258c4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x0258cc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x0258ce" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x0258d0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0258c8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0258ca" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0258c6" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x062c18" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025898" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x025382">
    <table type="Y Axis" storageaddress="0x025358" />
   </table>
@@ -51603,6 +52145,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x032ed4" />
   <table name="Barometric Sensor Offset" storageaddress="0x032ed6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024979" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03ee60" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03ee78" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03ee7e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03ee80">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03ee7c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03ee82">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05af9a">
    <table type="Y Axis" storageaddress="0x05ad32" />
   </table>
@@ -52165,7 +52717,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9D200d</xmlid>
    <internalidaddress>39cf5</internalidaddress>
    <internalidstring>LF9D200d</internalidstring>
-   <ecuid />
+   <ecuid>C000A07107</ecuid>
    <year>2019</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -52178,13 +52730,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x280000" sumloc="0x27FFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03ee80">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03ee82">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF9D100e</xmlid>
    <internalidaddress>39cf5</internalidaddress>
    <internalidstring>LF9D100e</internalidstring>
-   <ecuid />
+   <ecuid>C0A0A07007</ecuid>
    <year>2019</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -54853,6 +55411,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a47e" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02beb8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x027554" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x02755e" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a2ac" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a2b6" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0284b2" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0284b4" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0284ba" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0284b6" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0284b8" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x027568" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02756a" />
   <table name="Rev Limit RPM" storageaddress="0x02579a" />
   <table name="Rev Limit Reset RPM" storageaddress="0x02579c" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x0256e8" />
@@ -55038,6 +55607,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c509" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c50a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c50b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0257b6">
+   <table type="Y Axis" storageaddress="0x0257c6" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0258a8" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0258aa" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0258b4" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0258b6" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0258b8" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0258ba" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0258bc" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0258be" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0258c0" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0258c2" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0258ac" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0258c4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x0258cc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x0258ce" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x0258d0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0258c8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0258ca" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0258c6" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x062c18" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025898" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x025382">
    <table type="Y Axis" storageaddress="0x025358" />
   </table>
@@ -57231,6 +57823,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x032ed4" />
   <table name="Barometric Sensor Offset" storageaddress="0x032ed6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024979" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03ee60" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03ee78" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03ee7e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03ee80">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03ee7c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03ee82">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05af9a">
    <table type="Y Axis" storageaddress="0x05ad32" />
   </table>
@@ -57793,7 +58395,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9F100P</xmlid>
    <internalidaddress>3b802</internalidaddress>
    <internalidstring>LF9F100P</internalidstring>
-   <ecuid />
+   <ecuid>CD00A07007</ecuid>
    <year>2020</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -60494,6 +61096,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a6de" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02c118" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0277b4" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0277be" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a50c" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a516" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x028712" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x028714" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02871a" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x028716" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x028718" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0277c8" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0277ca" />
   <table name="Rev Limit RPM" storageaddress="0x0259fa" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0259fc" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x025948" />
@@ -60679,6 +61292,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c769" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c76a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c76b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x025a16">
+   <table type="Y Axis" storageaddress="0x025a26" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x025b08" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x025b0a" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x025b14" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x025b16" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x025b18" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x025b1a" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x025b1c" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x025b1e" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x025b20" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x025b22" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x025b0c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x025b24" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x025b2c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x025b2e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x025b30" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x025b28" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x025b2a" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x025b26" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x066120" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025af8" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x0255e2">
    <table type="Y Axis" storageaddress="0x0255b8" />
   </table>
@@ -62872,6 +63508,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0333d4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0333d6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024bd9" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x040970" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x040988" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x04098e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x040990">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x04098c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x040992">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05cbfa">
    <table type="Y Axis" storageaddress="0x05c9a2" />
   </table>
@@ -63456,7 +64102,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9F200P</xmlid>
    <internalidaddress>3b802</internalidaddress>
    <internalidstring>LF9F200P</internalidstring>
-   <ecuid />
+   <ecuid>CD00A07107</ecuid>
    <year>2020</year>
    <market>JDM</market>
    <make>Subaru</make>
@@ -63469,13 +64115,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x280000" sumloc="0x27FFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x040990">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x040992">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF9F100Q</xmlid>
    <internalidaddress>3b802</internalidaddress>
    <internalidstring>LF9F100Q</internalidstring>
-   <ecuid />
+   <ecuid>CDA0A07007</ecuid>
    <year>2020</year>
    <market>EDM</market>
    <make>Subaru</make>
@@ -66154,6 +66806,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a6de" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02c118" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0277b4" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0277be" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a50c" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a516" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x028712" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x028714" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02871a" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x028716" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x028718" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0277c8" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0277ca" />
   <table name="Rev Limit RPM" storageaddress="0x0259fa" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0259fc" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x025948" />
@@ -66339,6 +67002,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c769" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c76a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c76b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x025a16">
+   <table type="Y Axis" storageaddress="0x025a26" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x025b08" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x025b0a" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x025b14" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x025b16" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x025b18" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x025b1a" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x025b1c" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x025b1e" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x025b20" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x025b22" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x025b0c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x025b24" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x025b2c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x025b2e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x025b30" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x025b28" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x025b2a" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x025b26" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x066120" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025af8" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x0255e2">
    <table type="Y Axis" storageaddress="0x0255b8" />
   </table>
@@ -68532,6 +69218,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0333d4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0333d6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024bd9" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x040970" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x040988" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x04098e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x040990">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x04098c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x040992">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05cbfa">
    <table type="Y Axis" storageaddress="0x05c9a2" />
   </table>
@@ -69116,7 +69812,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LV3C100T</xmlid>
    <internalidaddress>3f0dd</internalidaddress>
    <internalidstring>LV3C100T</internalidstring>
-   <ecuid />
+   <ecuid>B260A17007</ecuid>
    <year>2018</year>
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -69910,18 +70606,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   </table>
   <table name="Running After-Start Enrichment Decay 3 (Special Start)" storageaddress="0x015812">
    <table type="Y Axis" storageaddress="0x04949c" />
-  </table>
-  <table type="3D" name="Injection Timing Additive Multiplier" category="Fueling//Injection Timing" storagetype="uint8" endian="big" sizex="8" sizey="16" userlevel="3" storageaddress="0x0210ae">
-   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
-   <table type="X Axis" name="Intake Air Temp" storagetype="uint16" endian="big" storageaddress="0x01f5f0" logparam="P11">
-    <scaling category="Default" units="degrees F" expression="(x-50)*1.8+32" to_byte="(x-32)/1.8+50" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degC" units="degrees C" expression="x-50" to_byte="x+50" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Multiplier Input (unidentified)" storagetype="uint16" endian="big" storageaddress="0x01f5d0">
-    <scaling category="Default" units="degrees F" expression="(x-50)*1.8+32" to_byte="(x-32)/1.8+50" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degrees C" units="degrees C" expression="x-50" to_byte="x+50" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Scales Injection Timing Additive (255 = x1.0), by an unidentified input and intake air temperature.</description>
   </table>
   <table name="Catalyst Heating Spark Retard" storageaddress="0x027d2a">
    <table type="Y Axis" storageaddress="0x027d32" />
@@ -71186,6 +71870,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02f01e" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x0308e4" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x02c0f4" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x02c0fe" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02ee4c" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02ee56" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x02d052" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x02d054" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02d05a" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02d056" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02d058" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02c108" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02c10a" />
   <table name="Rev Limit RPM" storageaddress="0x02a33a" />
   <table name="Rev Limit Reset RPM" storageaddress="0x02a33c" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02a288" />
@@ -71279,6 +71974,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x030f39" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x030f3a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x030f3b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x02a356">
+   <table type="Y Axis" storageaddress="0x02a366" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x02a448" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x02a44a" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x02a454" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x02a456" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x02a458" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x02a45a" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x02a45c" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x02a45e" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x02a460" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x02a462" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x02a44c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x02a464" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x02a46c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x02a46e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x02a470" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x02a468" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x02a46a" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x02a466" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x065b08" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x02a438" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x029f22">
    <table type="Y Axis" storageaddress="0x029ef8" />
   </table>
@@ -72982,6 +73700,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0375bc" />
   <table name="Barometric Sensor Offset" storageaddress="0x0375be" />
   <table name="Barometric Sensor Enable" storageaddress="0x029519" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x0453ac" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x0453c4" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x0453ca" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x0453cc">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x0453c8" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x0453ce">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04537c">
    <table type="Y Axis" storageaddress="0x04535c" />
   </table>
@@ -73221,7 +73949,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9B002G</xmlid>
    <internalidaddress>38075</internalidaddress>
    <internalidstring>LF9B002G</internalidstring>
-   <ecuid />
+   <ecuid>B2A0A14007</ecuid>
    <year>2018</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -75893,6 +76621,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290f2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a9b8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0261c8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0261d2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028f20" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028f2a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x027126" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x027128" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02712e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02712a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02712c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0261dc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0261de" />
   <table name="Rev Limit RPM" storageaddress="0x02440e" />
   <table name="Rev Limit Reset RPM" storageaddress="0x024410" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02435c" />
@@ -75995,6 +76734,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02b009" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02b00a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02b00b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x02442a">
+   <table type="Y Axis" storageaddress="0x02443a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x02451c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x02451e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x024528" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x02452a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x02452c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x02452e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x024530" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x024532" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x024534" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x024536" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x024520" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x024538" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024540" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024542" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024544" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x02453c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x02453e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x02453a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x060f58" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x02450c" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023ff6">
    <table type="Y Axis" storageaddress="0x023fcc" />
   </table>
@@ -78194,6 +78956,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x03125c" />
   <table name="Barometric Sensor Offset" storageaddress="0x03125e" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ed" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03d1d0" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03d1e8" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03d1ee" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03d1f0">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03d1ec" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03d1f2">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0592fe">
    <table type="Y Axis" storageaddress="0x059096" />
   </table>
@@ -78745,7 +79517,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9B002U</xmlid>
    <internalidaddress>38075</internalidaddress>
    <internalidstring>LF9B002U</internalidstring>
-   <ecuid />
+   <ecuid>B200A13107</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -78758,13 +79530,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x200000" sumloc="0x1FFFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03d1f0">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03d1f2">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF9D001e</xmlid>
    <internalidaddress>39cf5</internalidaddress>
    <internalidstring>LF9D001e</internalidstring>
-   <ecuid />
+   <ecuid>C0A0A03107</ecuid>
    <year>2019</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -81477,6 +82255,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a47e" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02beb8" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x027554" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x02755e" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a2ac" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a2b6" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0284b2" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0284b4" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0284ba" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0284b6" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0284b8" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x027568" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02756a" />
   <table name="Rev Limit RPM" storageaddress="0x02579a" />
   <table name="Rev Limit Reset RPM" storageaddress="0x02579c" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x0256e8" />
@@ -81662,6 +82451,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c509" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c50a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c50b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0257b6">
+   <table type="Y Axis" storageaddress="0x0257c6" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0258a8" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0258aa" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0258b4" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0258b6" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0258b8" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0258ba" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0258bc" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0258be" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0258c0" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0258c2" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0258ac" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0258c4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x0258cc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x0258ce" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x0258d0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0258c8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0258ca" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0258c6" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x062c18" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025898" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x025382">
    <table type="Y Axis" storageaddress="0x025358" />
   </table>
@@ -83855,6 +84667,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x032ed4" />
   <table name="Barometric Sensor Offset" storageaddress="0x032ed6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024979" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03ee60" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03ee78" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03ee7e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03ee80">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03ee7c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03ee82">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05af9a">
    <table type="Y Axis" storageaddress="0x05ad32" />
   </table>
@@ -84417,7 +85239,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF79101T</xmlid>
    <internalidaddress>37c51</internalidaddress>
    <internalidstring>LF79101T</internalidstring>
-   <ecuid />
+   <ecuid>B060A16007</ecuid>
    <year>2017</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -87017,6 +87839,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x0290b2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a800" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x026188" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x026192" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028ee0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028eea" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0270e6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0270e8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0270ee" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0270ea" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0270ec" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02619c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02619e" />
   <table name="Rev Limit RPM" storageaddress="0x0243ce" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0243d0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02431c" />
@@ -87117,6 +87950,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02ae51" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02ae52" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02ae53" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0243ea">
+   <table type="Y Axis" storageaddress="0x0243fa" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0244dc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0244de" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0244e8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0244ea" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0244ec" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0244ee" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0244f0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0244f2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0244f4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0244f6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0244e0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0244f8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024500" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024502" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024504" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0244fc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0244fe" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0244fa" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0629ac" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x0244cc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023fb6">
    <table type="Y Axis" storageaddress="0x023f8c" />
   </table>
@@ -89256,6 +90112,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x031064" />
   <table name="Barometric Sensor Offset" storageaddress="0x031066" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ad" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03cd4c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03cd64" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03cd6a" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cd6c">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03cd68" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cd6e">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05649a">
    <table type="Y Axis" storageaddress="0x056232" />
   </table>
@@ -89625,7 +90491,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF79101U</xmlid>
    <internalidaddress>37c51</internalidaddress>
    <internalidstring>LF79101U</internalidstring>
-   <ecuid />
+   <ecuid>B000A16007</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -89638,13 +90504,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <obsolete>false</obsolete>
   </romid>
   <checksum type="FA20Sum16" path="/checksum/" start="0x6000" end="0x200000" sumloc="0x1FFFFE" target="0x5AA5" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cd6c">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cd6e">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF9F000Q</xmlid>
    <internalidaddress>3b802</internalidaddress>
    <internalidstring>LF9F000Q</internalidstring>
-   <ecuid />
+   <ecuid>CDA0A03007</ecuid>
    <year>2020</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -92345,6 +93217,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02a6de" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02c118" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x0277b4" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x0277be" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02a50c" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02a516" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x028712" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x028714" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02871a" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x028716" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x028718" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x0277c8" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x0277ca" />
   <table name="Rev Limit RPM" storageaddress="0x0259fa" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0259fc" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x025948" />
@@ -92530,6 +93413,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02c769" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02c76a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02c76b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x025a16">
+   <table type="Y Axis" storageaddress="0x025a26" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x025b08" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x025b0a" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x025b14" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x025b16" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x025b18" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x025b1a" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x025b1c" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x025b1e" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x025b20" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x025b22" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x025b0c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x025b24" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x025b2c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x025b2e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x025b30" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x025b28" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x025b2a" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x025b26" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x066120" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x025af8" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x0255e2">
    <table type="Y Axis" storageaddress="0x0255b8" />
   </table>
@@ -94723,6 +95629,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0333d4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0333d6" />
   <table name="Barometric Sensor Enable" storageaddress="0x024bd9" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x040970" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x040988" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x04098e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x040990">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x04098c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x040992">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x05cbfa">
    <table type="Y Axis" storageaddress="0x05c9a2" />
   </table>
@@ -95307,7 +96223,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF9F000P</xmlid>
    <internalidaddress>3b802</internalidaddress>
    <internalidstring>LF9F000P</internalidstring>
-   <ecuid />
+   <ecuid>CD00A04007</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -95356,13 +96272,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Knock Background Window Step (Cylinder 4, Channel 8)" storageaddress="0x03280a" userlevel="5">
    <description>Knock-detection background step for cylinder 4, frequency channel 8.</description>
   </table>
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x040990">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x040992">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
  </rom>
  <rom base="FB16DIT_MID1">
   <romid>
    <xmlid>LF76400R</xmlid>
    <internalidaddress>2f675</internalidaddress>
    <internalidstring>LF76400R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17307</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -97998,6 +98920,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x023cb0" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01fa78" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01fa82" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x0227d0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x0227da" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0209d6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0209d8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0209de" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0209da" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0209dc" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01fa8c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01fa8e" />
   <table name="Rev Limit RPM" storageaddress="0x01dcbe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01dcc0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01dc0c" />
@@ -98087,6 +99020,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x024301" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x024302" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x024303" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01dcda">
+   <table type="Y Axis" storageaddress="0x01dcea" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01ddcc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01ddce" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01ddd8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01ddda" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01dddc" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01ddde" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01dde0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01dde2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01dde4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01dde6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01ddd0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01dde8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01ddf0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01ddf2" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01ddf4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01ddec" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01ddee" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01ddea" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x057ee8" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01ddbc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d8a6">
    <table type="Y Axis" storageaddress="0x01d87c" />
   </table>
@@ -99953,6 +100909,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0296b4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0296b6" />
   <table name="Barometric Sensor Enable" storageaddress="0x01ce9d" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x034550" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x034568" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03456e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034570">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03456c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034572">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04bda6">
    <table type="Y Axis" storageaddress="0x04bb3e" />
   </table>
@@ -100300,7 +101266,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF79300U</xmlid>
    <internalidaddress>37c91</internalidaddress>
    <internalidstring>LF79300U</internalidstring>
-   <ecuid />
+   <ecuid>B000A17307</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -103022,6 +103988,17 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="Y Axis" storageaddress="0x0290b2" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x02a800" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x026188" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x026192" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x028ee0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x028eea" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0270e6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0270e8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0270ee" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0270ea" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0270ec" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02619c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02619e" />
   <table name="Rev Limit RPM" storageaddress="0x0243ce" />
   <table name="Rev Limit Reset RPM" storageaddress="0x0243d0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02431c" />
@@ -103115,6 +104092,29 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02ae51" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02ae52" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02ae53" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x0243ea">
+   <table type="Y Axis" storageaddress="0x0243fa" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x0244dc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x0244de" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x0244e8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x0244ea" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x0244ec" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x0244ee" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x0244f0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x0244f2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x0244f4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x0244f6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x0244e0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x0244f8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x024500" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x024502" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x024504" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x0244fc" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x0244fe" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x0244fa" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0629ec" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x0244cc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x023fb6">
    <table type="Y Axis" storageaddress="0x023f8c" />
   </table>
@@ -104865,6 +105865,16 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Barometric Sensor Multiplier" storageaddress="0x0310a4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0310a6" />
   <table name="Barometric Sensor Enable" storageaddress="0x0235ad" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03cd8c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x03cda4" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03cdaa" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03cdac">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03cda8" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03cdae">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x0564da">
    <table type="Y Axis" storageaddress="0x056272" />
   </table>
@@ -105148,7 +106158,7 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <xmlid>LV9N301J</xmlid>
    <internalidaddress>2d604</internalidaddress>
    <internalidstring>LV9N301J</internalidstring>
-   <ecuid />
+   <ecuid>8B065E7707</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -106859,6 +107869,7 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="Vehicle Speed Limit (Pedal, VDC Flag) Speed Signal Fault RPM Limit" storageaddress="0x04f072">
    <table type="Y Axis" storageaddress="0x04f076" />
   </table>
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x04ef24" />
   <table name="Throttle Opening Map Reference Torque (Monitor)" storageaddress="0x041d6a">
    <table type="Y Axis" storageaddress="0x041d40" />
   </table>
@@ -108175,6 +109186,16 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Rail Pressure Sensor Fault Value" storageaddress="0x04f68c" />
   <table name="Barometric Sensor Multiplier" storageaddress="0x026ca8" />
   <table name="Barometric Sensor Offset" storageaddress="0x026caa" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x0327a4" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x0327bc" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x0327c2" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x0327c4">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x0327c0" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x0327c6">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04793e">
    <table type="Y Axis" storageaddress="0x0476d6" />
   </table>
@@ -108478,7 +109499,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <xmlid>LF76100R</xmlid>
    <internalidaddress>2e205</internalidaddress>
    <internalidstring>LF76100R</internalidstring>
-   <ecuid />
+   <ecuid>A600A14007</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -110985,6 +112006,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x022adc" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01f2b8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01f2c2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x022010" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02201a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x020216" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x020218" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02021e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02021a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02021c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01f2cc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01f2ce" />
   <table name="Rev Limit RPM" storageaddress="0x01d4fe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01d500" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01d44c" />
@@ -111074,6 +112106,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x02312d" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x02312e" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x02312f" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01d51a">
+   <table type="Y Axis" storageaddress="0x01d52a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01d60c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01d60e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01d618" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01d61a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01d61c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01d61e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01d620" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01d622" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01d624" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01d626" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01d610" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01d628" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01d630" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01d632" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01d634" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01d62c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01d62e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01d62a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x056514" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01d5fc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d0e6">
    <table type="Y Axis" storageaddress="0x01d0bc" />
   </table>
@@ -112910,6 +113965,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x028248" />
   <table name="Barometric Sensor Offset" storageaddress="0x02824a" />
   <table name="Barometric Sensor Enable" storageaddress="0x01c6dd" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x0330e0" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x0330f8" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x0330fe" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x033100">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x0330fc" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x033102">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04a3d2">
    <table type="Y Axis" storageaddress="0x04a16a" />
   </table>
@@ -113257,7 +114322,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF76200Q</xmlid>
    <internalidaddress>2e5a1</internalidaddress>
    <internalidstring>LF76200Q</internalidstring>
-   <ecuid />
+   <ecuid>A660A15007</ecuid>
    <year>2016</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -115764,6 +116829,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x022e78" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01f2b8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01f2c2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x022010" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02201a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x020216" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x020218" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02021e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02021a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02021c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01f2cc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01f2ce" />
   <table name="Rev Limit RPM" storageaddress="0x01d4fe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01d500" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01d44c" />
@@ -115853,6 +116929,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x0234c9" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x0234ca" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x0234cb" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01d51a">
+   <table type="Y Axis" storageaddress="0x01d52a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01d60c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01d60e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01d618" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01d61a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01d61c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01d61e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01d620" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01d622" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01d624" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01d626" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01d610" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01d628" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01d630" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01d632" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01d634" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01d62c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01d62e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01d62a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0568b0" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01d5fc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d0e6">
    <table type="Y Axis" storageaddress="0x01d0bc" />
   </table>
@@ -117689,6 +118788,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0285e4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0285e6" />
   <table name="Barometric Sensor Enable" storageaddress="0x01c6dd" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03347c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x033494" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03349a" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03349c">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x033498" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03349e">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04a76e">
    <table type="Y Axis" storageaddress="0x04a506" />
   </table>
@@ -118036,7 +119145,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF76301Q</xmlid>
    <internalidaddress>2f635</internalidaddress>
    <internalidstring>LF76301Q</internalidstring>
-   <ecuid />
+   <ecuid>A660A17107</ecuid>
    <year>2016</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -120612,6 +121721,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x023cb0" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01fa78" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01fa82" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x0227d0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x0227da" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0209d6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0209d8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0209de" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0209da" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0209dc" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01fa8c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01fa8e" />
   <table name="Rev Limit RPM" storageaddress="0x01dcbe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01dcc0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01dc0c" />
@@ -120701,6 +121821,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x024301" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x024302" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x024303" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01dcda">
+   <table type="Y Axis" storageaddress="0x01dcea" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01ddcc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01ddce" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01ddd8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01ddda" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01dddc" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01ddde" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01dde0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01dde2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01dde4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01dde6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01ddd0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01dde8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01ddf0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01ddf2" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01ddf4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01ddec" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01ddee" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01ddea" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x057ea8" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01ddbc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d8a6">
    <table type="Y Axis" storageaddress="0x01d87c" />
   </table>
@@ -122567,6 +123710,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x029674" />
   <table name="Barometric Sensor Offset" storageaddress="0x029676" />
   <table name="Barometric Sensor Enable" storageaddress="0x01ce9d" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x034510" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x034528" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03452e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034530">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03452c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034532">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04bd66">
    <table type="Y Axis" storageaddress="0x04bafe" />
   </table>
@@ -122914,7 +124067,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LV3C001T</xmlid>
    <internalidaddress>3f0d9</internalidaddress>
    <internalidstring>LV3C001T</internalidstring>
-   <ecuid />
+   <ecuid>B260A14107</ecuid>
    <year>2018</year>
    <market>Europe / General</market>
    <make>Subaru</make>
@@ -123708,18 +124861,6 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   </table>
   <table name="Running After-Start Enrichment Decay 3 (Special Start)" storageaddress="0x015812">
    <table type="Y Axis" storageaddress="0x049498" />
-  </table>
-  <table type="3D" name="Injection Timing Additive Multiplier" category="Fueling//Injection Timing" storagetype="uint8" endian="big" sizex="8" sizey="16" userlevel="3" storageaddress="0x0210ae">
-   <scaling units="multiplier" expression="x/255" to_byte="x*255" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
-   <table type="X Axis" name="Intake Air Temp" storagetype="uint16" endian="big" storageaddress="0x01f5f0" logparam="P11">
-    <scaling category="Default" units="degrees F" expression="(x-50)*1.8+32" to_byte="(x-32)/1.8+50" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degC" units="degrees C" expression="x-50" to_byte="x+50" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <table type="Y Axis" name="Multiplier Input (unidentified)" storagetype="uint16" endian="big" storageaddress="0x01f5d0">
-    <scaling category="Default" units="degrees F" expression="(x-50)*1.8+32" to_byte="(x-32)/1.8+50" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degrees C" units="degrees C" expression="x-50" to_byte="x+50" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Scales Injection Timing Additive (255 = x1.0), by an unidentified input and intake air temperature.</description>
   </table>
   <table name="Catalyst Heating Spark Retard" storageaddress="0x027d2a">
    <table type="Y Axis" storageaddress="0x027d32" />
@@ -124984,6 +126125,17 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x02f01e" />
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x0308e4" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x02c0f4" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x02c0fe" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x02ee4c" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02ee56" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x02d052" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x02d054" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02d05a" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02d056" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02d058" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x02c108" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x02c10a" />
   <table name="Rev Limit RPM" storageaddress="0x02a33a" />
   <table name="Rev Limit Reset RPM" storageaddress="0x02a33c" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x02a288" />
@@ -125077,6 +126229,29 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x030f39" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x030f3a" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x030f3b" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x02a356">
+   <table type="Y Axis" storageaddress="0x02a366" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x02a448" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x02a44a" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x02a454" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x02a456" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x02a458" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x02a45a" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x02a45c" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x02a45e" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x02a460" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x02a462" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x02a44c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x02a464" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x02a46c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x02a46e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x02a470" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x02a468" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x02a46a" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x02a466" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x065b04" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x02a438" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x029f22">
    <table type="Y Axis" storageaddress="0x029ef8" />
   </table>
@@ -126782,6 +127957,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0375bc" />
   <table name="Barometric Sensor Offset" storageaddress="0x0375be" />
   <table name="Barometric Sensor Enable" storageaddress="0x029519" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x0453a8" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x0453c0" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x0453c6" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x0453c8">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x0453c4" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x0453ca">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x045378">
    <table type="Y Axis" storageaddress="0x045358" />
   </table>
@@ -127021,7 +128206,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF76200R</xmlid>
    <internalidaddress>2e5a1</internalidaddress>
    <internalidstring>LF76200R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17007</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -129528,6 +130713,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x022e78" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01f2b8" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01f2c2" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x022010" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x02201a" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x020216" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x020218" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x02021e" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x02021a" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x02021c" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01f2cc" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01f2ce" />
   <table name="Rev Limit RPM" storageaddress="0x01d4fe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01d500" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01d44c" />
@@ -129617,6 +130813,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x0234c9" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x0234ca" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x0234cb" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01d51a">
+   <table type="Y Axis" storageaddress="0x01d52a" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01d60c" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01d60e" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01d618" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01d61a" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01d61c" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01d61e" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01d620" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01d622" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01d624" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01d626" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01d610" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01d628" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01d630" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01d632" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01d634" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01d62c" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01d62e" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01d62a" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x0568b0" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01d5fc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d0e6">
    <table type="Y Axis" storageaddress="0x01d0bc" />
   </table>
@@ -131453,6 +132672,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x0285e4" />
   <table name="Barometric Sensor Offset" storageaddress="0x0285e6" />
   <table name="Barometric Sensor Enable" storageaddress="0x01c6dd" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x03347c" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x033494" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03349a" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x03349c">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x033498" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x03349e">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04a76e">
    <table type="Y Axis" storageaddress="0x04a506" />
   </table>
@@ -131800,7 +133029,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <xmlid>LF76301R</xmlid>
    <internalidaddress>2f635</internalidaddress>
    <internalidstring>LF76301R</internalidstring>
-   <ecuid />
+   <ecuid>A600A17207</ecuid>
    <year />
    <market>not confirmed</market>
    <make>Subaru</make>
@@ -134376,6 +135605,17 @@ Drive mode 3 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
 Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated after the main one. Whenever the cal bit is set, a request below Path B Start Torque also passes unshaped.</description>
   </table>
   <table name="Target Torque Rise: Enable Path B" storageaddress="0x023cb0" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor" storageaddress="0x01fa78" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor" storageaddress="0x01fa82" />
+  <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" storageaddress="0x0227d0" />
+  <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" storageaddress="0x0227da" />
+  <table name="Target Torque Rise Gear Factor Minimum Speed" storageaddress="0x0209d6" />
+  <table name="Target Torque Rise Gear Factor Torque Margin" storageaddress="0x0209d8" />
+  <table name="Target Torque Rise Gear Factor Minimum MAP" storageaddress="0x0209de" />
+  <table name="Target Torque Rise Gear Factor Minimum Pedal" storageaddress="0x0209da" />
+  <table name="Target Torque Rise Gear Factor Delay" storageaddress="0x0209dc" />
+  <table name="Target Torque Rise Minimum Speed" storageaddress="0x01fa8c" />
+  <table name="Target Torque Rise Minimum Speed Hysteresis" storageaddress="0x01fa8e" />
   <table name="Rev Limit RPM" storageaddress="0x01dcbe" />
   <table name="Rev Limit Reset RPM" storageaddress="0x01dcc0" />
   <table name="Rev Limit Full Cut RPM" storageaddress="0x01dc0c" />
@@ -134465,6 +135705,29 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="Cylinder Cut Torque Ratio (3 Cylinders)" storageaddress="0x024301" />
   <table name="Cylinder Cut Torque Ratio (4 Cylinders)" storageaddress="0x024302" />
   <table name="Cylinder Cut Torque Ratio Hysteresis" storageaddress="0x024303" />
+  <table name="Transmission Torque Limit by Gear (Manual)" storageaddress="0x01dcda">
+   <table type="Y Axis" storageaddress="0x01dcea" />
+  </table>
+  <table name="Stationary Over-Rev Protection Cut RPM" storageaddress="0x01ddcc" />
+  <table name="Stationary Over-Rev Protection Cut RPM Hysteresis" storageaddress="0x01ddce" />
+  <table name="Stationary Over-Rev Protection Band 1 RPM" storageaddress="0x01ddd8" />
+  <table name="Stationary Over-Rev Protection Band 1 Reset RPM" storageaddress="0x01ddda" />
+  <table name="Stationary Over-Rev Protection Band 2 RPM" storageaddress="0x01dddc" />
+  <table name="Stationary Over-Rev Protection Band 2 Reset RPM" storageaddress="0x01ddde" />
+  <table name="Stationary Over-Rev Protection Band 3 RPM" storageaddress="0x01dde0" />
+  <table name="Stationary Over-Rev Protection Band 3 Reset RPM" storageaddress="0x01dde2" />
+  <table name="Stationary Over-Rev Protection Band 4 RPM" storageaddress="0x01dde4" />
+  <table name="Stationary Over-Rev Protection Band 4 Reset RPM" storageaddress="0x01dde6" />
+  <table name="Stationary Over-Rev Protection Band Time Limit" storageaddress="0x01ddd0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Time" storageaddress="0x01dde8" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" storageaddress="0x01ddf0" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM Low" storageaddress="0x01ddf2" />
+  <table name="Stationary Over-Rev Protection Speed Signal Check RPM High" storageaddress="0x01ddf4" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop" storageaddress="0x01ddec" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop Minimum RPM" storageaddress="0x01ddee" />
+  <table name="Stationary Over-Rev Protection Speed Signal Drop RPM Change Maximum" storageaddress="0x01ddea" />
+  <table name="Transmission Torque Limit (TCM Fault or CAN Loss)" storageaddress="0x057ea8" />
+  <table name="Transmission Torque Limit (Fail-Safe, Manual)" storageaddress="0x01ddbc" />
   <table name="Throttle Opening Map Reference Torque" storageaddress="0x01d8a6">
    <table type="Y Axis" storageaddress="0x01d87c" />
   </table>
@@ -136331,6 +137594,16 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Barometric Sensor Multiplier" storageaddress="0x029674" />
   <table name="Barometric Sensor Offset" storageaddress="0x029676" />
   <table name="Barometric Sensor Enable" storageaddress="0x01ce9d" />
+  <table name="Gear Detection Ratio Windows" storageaddress="0x034510" />
+  <table name="Gear Detection Minimum Speed" storageaddress="0x034528" />
+  <table name="Gear Detection Engage Confirm Time" storageaddress="0x03452e" />
+  <table name="Gear Detection Engage Confirm Time (Alternate)" storageaddress="0x034530">
+   <description>Engage confirm time used while an input flag of the caller is set.</description>
+  </table>
+  <table name="Gear Detection Neutral Confirm Time" storageaddress="0x03452c" />
+  <table name="Gear Detection Neutral Confirm Time (Alternate)" storageaddress="0x034532">
+   <description>Neutral confirm time used while an input flag of the caller is set.</description>
+  </table>
   <table name="Cold Start Timing Monitor Band (Coolant)" storageaddress="0x04bd66">
    <table type="Y Axis" storageaddress="0x04bafe" />
   </table>

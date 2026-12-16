@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.9.10-beta (2026-12-16)
+
+- **ECU IDs:** every RomRaider and EcuFlash definition now carries its ECU ID in the ROM ID block.
+- **New settings**, on the 2.0 DIT, 1.6 DIT and FA24 Early definitions:
+  - **Stationary Over-Rev Protection** (Torque Limits): with the car standing still and the pedal pressed, four rpm
+    bands each have a time limit; once one runs out, fuel is cut above the cut rpm until the pedal is released or the
+    car moves. Also the speed-signal checks it uses.
+  - **Gear Detection** (Sensors): the rpm-per-km/h window for each gear on manual calibrations, plus the minimum
+    speed and the confirm times. Every gear-based table uses the gear found here, so move the windows after a
+    final-drive, gearbox or tire size change.
+  - **Target Torque Rise gear factors** (Requested Torque): a per-gear multiplier on each rise stage, the
+    conditions that switch the factors on (speed, torque margin, manifold pressure, pedal, delay), and the low-speed
+    limit below which the torque request is not shaped.
+  - **Transmission Torque Limit** (Torque Limits): the torque cap used on CVT calibrations when the transmission
+    reports a fault or its torque message is missing, the manual fail-safe cap, and the manual per-gear limit.
+- **Fixes:**
+  - FA24 Early: the Idle Base Air tables were labeled one mode off; they're renamed to the right modes.
+  - FA24 Early: *Exhaust Cam Coolant Offset 2A (High Pedal, Altitude)* was the high-pedal exhaust cam target map.
+    The intake and exhaust cam targets (sets 1 to 3), their ceilings and offsets are now defined under their right
+    names.
+  - 1.6 DIT (LV3C): *Injection Timing Additive Multiplier* was a different table on these calibrations and is
+    removed.
+
 ## v0.9.9-beta (2026-12-15)
 
 - **Radiator fan**, in its own folder (Vehicle Functions // Radiator Fan; Charging keeps its own):

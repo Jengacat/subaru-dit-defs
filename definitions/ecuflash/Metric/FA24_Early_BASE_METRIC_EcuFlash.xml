@@ -27,7 +27,6 @@
  <scaling name="ms uint16 #2 (2.4)" units="ms" toexpr="x*0.0008" frexpr="x/0.0008" format="%0.2f" min="0" max="52.428" inc="0.05" storagetype="uint16" endian="big" />
  <scaling name="g/rev uint16 (2.4)" units="g/rev" toexpr="x*0.000060609375" frexpr="x*16499.0977056" format="%0.2f" min="0" max="3.97204" inc="0.05" storagetype="uint16" endian="big" />
  <scaling name="multiplier uint8 #5 (2.4)" units="multiplier" toexpr="x/85" frexpr="x*85" format="%0.2f" min="0" max="3" inc="0.01" storagetype="uint8" endian="big" />
- <scaling name="Nm uint16 #2 (2.4)" units="Nm" toexpr="(x-16000)/80" frexpr="x*80+16000" format="%0.1f" min="-200" max="619.188" inc="1" storagetype="uint16" endian="big" />
  <scaling name="% open uint16 (2.4)" units="% open" toexpr="(x-16384)/163.84" frexpr="x*163.84+16384" format="%0.1f" min="-100" max="299.994" inc="1" storagetype="uint16" endian="big" />
  <scaling name="raw int16" units="raw" toexpr="x" frexpr="x" format="%0.0f" min="-32768" max="32767" inc="1" storagetype="int16" endian="big" />
  <scaling name="% int16" units="%" toexpr="x/163.84" frexpr="x*163.84" format="%0.1f" min="-200" max="199.994" inc="1" storagetype="int16" endian="big" />
@@ -42,12 +41,10 @@
  <scaling name="kPa uint16 #2 (2.4)" units="kPa" toexpr="(x-32768)/1024" frexpr="x*1024+32768" format="%0.2f" min="-32" max="31.999" inc="0.1" storagetype="uint16" endian="big" />
  <scaling name="kPa abs uint8 (2.4)" units="kPa abs" toexpr="x*0.66661" frexpr="x/0.66661" format="%0.1f" min="0" max="169.986" inc="1" storagetype="uint8" endian="big" />
  <scaling name="% open uint16 #2" units="% open" toexpr="x/655.35" frexpr="x*655.35" format="%0.1f" min="0" max="100" inc="1" storagetype="uint16" endian="big" />
- <scaling name="Nm uint16 #3 (2.4)" units="Nm" toexpr="(x-10000)/10" frexpr="x*10+10000" format="%0.1f" min="-1000" max="5553.5" inc="1" storagetype="uint16" endian="big" />
  <scaling name="% uint16 #4" units="%" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="0.5" storagetype="uint16" endian="big" />
- <scaling name="Nm uint16 #4" units="Nm" toexpr="x/10" frexpr="x*10" format="%0.1f" min="0" max="6553.5" inc="1" storagetype="uint16" endian="big" />
  <scaling name="multiplier uint8 #8" units="multiplier" toexpr="x/51.2" frexpr="x*51.2" format="%0.2f" min="0" max="4.98047" inc="0.02" storagetype="uint8" endian="big" />
  <scaling name="% per s uint16" units="% per s" toexpr="x*0.03814755474174" frexpr="x*655.35/25" format="%0.2f" min="0" max="2500" inc="0.25" storagetype="uint16" endian="big" />
- <scaling name="s uint16 #6" units="s" toexpr="x*0.32" frexpr="x/0.32" format="%0.2f" min="0" max="20971.2" inc="0.32" storagetype="uint16" endian="big" />
+ <scaling name="s uint16 #7" units="s" toexpr="x*0.32" frexpr="x/0.32" format="%0.2f" min="0" max="20971.2" inc="0.32" storagetype="uint16" endian="big" />
  <scaling name="Switch on b6 mC0 f38" storagetype="bloblist">
   <data name="on [78]" value="78" />
   <data name="off [38]" value="38" />
@@ -12428,11 +12425,11 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Engine Speed" type="Y Axis" elements="9" scaling="RPM uint16" />
   <description>Multiplies the boost target by engine speed and barometric pressure (1.00 = no change).</description>
  </table>
- <table name="Target Boost Torque Correction (Coolant) 1" category="03.01 Boost Control - Boost Targets" type="2D" level="2" scaling="Nm uint16 #2 (2.4)">
+ <table name="Target Boost Torque Correction (Coolant) 1" category="03.01 Boost Control - Boost Targets" type="2D" level="2" scaling="Nm uint16 #2">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees C uint16" />
   <description>Added to the target torque the boost target is looked up with, by coolant temperature. Zero everywhere on the reference ROM.</description>
  </table>
- <table name="Target Boost Torque Correction (Coolant) 2" category="03.01 Boost Control - Boost Targets" type="2D" level="2" scaling="Nm uint16 #2 (2.4)">
+ <table name="Target Boost Torque Correction (Coolant) 2" category="03.01 Boost Control - Boost Targets" type="2D" level="2" scaling="Nm uint16 #2">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees C uint16" />
   <description>Second coolant-temperature correction to the target torque the boost target is looked up with.</description>
  </table>
@@ -12718,6 +12715,26 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Gear" type="Y Axis" elements="5" scaling="gear uint8" />
   <description>Path B tip-in smoothing for drive mode 4 with AT/CVT coding: allowed torque rise per 10 ms in Path B's fast stage.</description>
  </table>
+ <table name="Target Torque Rise Step Stage 1 Gear Factor (Path B)" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="multiplier uint16 #3">
+  <table name="Gear" type="Static Y Axis" elements="5">
+   <data>Gear 1</data>
+   <data>Gear 2</data>
+   <data>Gear 3</data>
+   <data>Gear 4</data>
+   <data>Gear 5+</data>
+  </table>
+  <description>Path B counterpart of the Stage 1 gear factor.</description>
+ </table>
+ <table name="Target Torque Rise Step Stage 2 Gear Factor (Path B)" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="multiplier uint16 #3">
+  <table name="Gear" type="Static Y Axis" elements="5">
+   <data>Gear 1</data>
+   <data>Gear 2</data>
+   <data>Gear 3</data>
+   <data>Gear 4</data>
+   <data>Gear 5+</data>
+  </table>
+  <description>Path B counterpart of the Stage 2 gear factor.</description>
+ </table>
  <table name="Maximum Torque (Knock Event)" category="04.02 Torque &amp; Throttle - Torque Limits &amp; Engine Protection" type="2D" level="3" scaling="Nm uint16">
   <table name="Engine Speed" type="Y Axis" elements="21" scaling="RPM uint16" />
   <description>Torque ceiling while the knock-event detector has tripped, by engine speed.</description>
@@ -12760,6 +12777,9 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  <table name="External Torque Limit IAT Factor" category="04.02 Torque &amp; Throttle - Torque Limits &amp; Engine Protection" type="2D" level="1" scaling="multiplier uint16 #4">
   <table name="Intake Air Temp" type="Y Axis" elements="8" scaling="degrees C uint16" />
   <description>Air-density correction (intake temperature part) applied to a torque limit received over CAN, probably from the transmission controller.</description>
+ </table>
+ <table name="Stationary Over-Rev Protection Speed Signal Check Minimum Load" category="04.02 Torque &amp; Throttle - Torque Limits &amp; Engine Protection" type="1D" level="1" scaling="g/rev uint8 (2.4)">
+  <description>Minimum load for the speed signal check.</description>
  </table>
  <table name="Throttle Command Rate Term" category="04.03 Torque &amp; Throttle - Throttle Control &amp; Throttle Model" type="2D" level="1" scaling="raw uint16">
   <table name="Throttle Command Change" type="Y Axis" elements="8" scaling="% per pass (change of throttle command) uint16" />
@@ -12894,15 +12914,100 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Timing Retard" type="Y Axis" elements="16" scaling="degrees retard int8" />
   <description>Correction of the A/F sensor exhaust temperature model for knock-related retard. Does not affect fuel or timing.</description>
  </table>
+ <table name="Intake Cam Target 1A (TGV Open, Normal, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Intake cam advance target (degrees from the fully retarded rest position) by rpm and load for normal driving with the TGVs open, used at altitude (blended in by AVCS Barometric Blend; near sea level the 1B table is used instead). Higher = earlier intake valve timing. The normal vs high-pedal split is inferred from the switching conditions.</description>
+ </table>
+ <table name="Intake Cam Target 1B (TGV Open, Normal, Sea Level)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Main intake cam advance target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level: above light part throttle, above about 5200 rpm, or cold. Higher = earlier intake timing. At light part throttle the TGVs close and Intake Cam Target 3B is used instead. Normal vs high-pedal split is inferred.</description>
+ </table>
+ <table name="Intake Cam Target 2A (TGV Open, High Pedal, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions.</description>
+ </table>
+ <table name="Intake Cam Target 2B (TGV Open, High Pedal, Sea Level)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Intake cam advance target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. This, not 1B, sets wide-open-throttle intake timing near sea level. Higher = earlier intake timing. The high-pedal meaning is inferred from the switching conditions.</description>
+ </table>
+ <table name="Intake Cam Target 3A (TGV Closed, Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle), at altitude. Higher = earlier intake timing. Near sea level Intake Cam Target 3B is used instead.</description>
+ </table>
+ <table name="Intake Cam Target 3B (TGV Closed, Sea Level)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="4" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Intake cam advance target (degrees from rest) by rpm and load used while the TGVs are closed (light part throttle, cruising) near sea level. Higher = earlier intake timing. This is the table that sets light-load intake timing on most cars.</description>
+ </table>
+ <table name="Intake Cam Coolant Offset A (Altitude)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Extra intake cam advance (degrees) added to the final intake cam target at altitude (whatever the TGV state), scaled by Intake Cam Coolant Factor so it can act only when cold. Positive = more advance.</description>
+ </table>
+ <table name="Intake Cam Coolant Offset B (Sea Level)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="2" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Extra intake cam advance (degrees) added to the final intake cam target near sea level (whatever the TGV state; with the TGVs closed it adds on top of Intake Cam Coolant Offset 3B), scaled by Intake Cam Coolant Factor so it can act only when cold. Positive = more advance.</description>
+ </table>
+ <table name="Intake Cam Target Ceiling (Oil Temp Low)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
+ </table>
+ <table name="Intake Cam Target Ceiling (Oil Temp Mid)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
+ </table>
+ <table name="Intake Cam Target Ceiling (Oil Temp High)" category="06.01 AVCS (Cam Timing) - Intake Targets" type="3D" level="1" scaling="deg advance int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="20" scaling="RPM uint16" />
+  <description>Upper limit on the final intake cam target, interpolated by (likely) oil temperature between the Low / Mid / High ceiling tables.</description>
+ </table>
  <table name="Exhaust Cam Target 1A (TGV Open, Normal, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
   <description>Exhaust cam retard target (degrees from the fully advanced rest position) by rpm and load for normal driving with the TGVs open, at altitude (near sea level 1B is used). Higher = later exhaust closing and more overlap. The normal vs high-pedal split is inferred.</description>
  </table>
- <table name="Exhaust Cam Coolant Offset 2A (High Pedal, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="deg retard int16">
+ <table name="Exhaust Cam Target 1B (TGV Open, Normal, Sea Level)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
   <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
-  <description>Extra exhaust cam retard (degrees, scaled by the exhaust coolant factor) added to the high-pedal (near wide-open) TGV-open target at altitude. Not present in the 2015/2016 builds.</description>
+  <description>Main exhaust cam retard target (degrees from rest) by rpm and load for normal driving with the TGVs open near sea level. Higher = later exhaust closing and more valve overlap. At light part throttle the TGVs close and Exhaust Cam Target 3B is used instead. Normal vs high-pedal split is inferred.</description>
+ </table>
+ <table name="Exhaust Cam Target 2A (TGV Open, High Pedal, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, at altitude. Higher = more overlap. The high-pedal meaning is inferred from the switching conditions.</description>
+ </table>
+ <table name="Exhaust Cam Target 2B (TGV Open, High Pedal, Sea Level)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Exhaust cam retard target (degrees from rest) by rpm and load used when the pedal is near wide open (about 90 % or more), TGVs open, near sea level. Higher = more overlap. High-pedal meaning inferred.</description>
+ </table>
+ <table name="Exhaust Cam Target 3A (TGV Closed, Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle), at altitude. Higher = more overlap. Near sea level Exhaust Cam Target 3B is used instead.</description>
+ </table>
+ <table name="Exhaust Cam Target 3B (TGV Closed, Sea Level)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="4" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Exhaust cam retard target (degrees from rest) by rpm and load while the TGVs are closed (light part throttle, cruising) near sea level. Higher = later exhaust closing and more overlap (internal EGR).</description>
+ </table>
+ <table name="Exhaust Cam Coolant Offset A (Altitude)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Cold-engine correction (degrees of exhaust retard) added to the final exhaust cam target at altitude (whatever the TGV state), scaled by Exhaust Cam Coolant Factor. Positive = more retard.</description>
+ </table>
+ <table name="Exhaust Cam Coolant Offset B (Sea Level)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="2" scaling="deg retard int16">
+  <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
+  <table name="Engine Speed" type="Y Axis" elements="18" scaling="RPM uint16" />
+  <description>Cold-engine correction (degrees of exhaust retard) added to the final exhaust cam target near sea level, scaled by Exhaust Cam Coolant Factor. It applies whatever the TGV state: with the TGVs closed it adds on top of Exhaust Cam Coolant Offset 3B.</description>
  </table>
  <table name="Exhaust Cam Target Ceiling (Oil Temp Low)" category="06.02 AVCS (Cam Timing) - Exhaust Targets" type="3D" level="1" scaling="deg retard int16">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
@@ -13239,10 +13344,6 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Boost Error" type="Y Axis" elements="5" scaling="kPa uint16 (2.4)" />
   <description>Brake pressure, by booster vacuum and vehicle speed, above which the brake counts as applied for brake override. Raise to make override need a firmer brake press. Used while the brake-pressure signal from the stability control unit is valid. Part of the brake override, which limits the accelerator signal when the brake is applied while the accelerator is held.</description>
  </table>
- <table name="VDC Torque Request Correction" category="09.02 Vehicle Functions - Brake Override &amp; VDC" type="2D" level="1" scaling="Nm uint16 #3 (2.4)">
-  <table name="Torque" type="Y Axis" elements="16" scaling="Nm uint16 #3 (2.4)" />
-  <description>Correction, by the gap between the stability control (VDC) torque request and actual engine torque, that sets how tightly the ECU limits target torque during a VDC torque reduction (VDC meaning inferred).</description>
- </table>
  <table name="Brake Booster Vacuum Model Maximum" category="09.02 Vehicle Functions - Brake Override &amp; VDC" type="2D" level="1" scaling="kPa uint16 (2.4)">
   <table name="Barometric Pressure" type="Y Axis" elements="5" scaling="kPa abs uint16" />
   <description>Upper limit, by barometric pressure, of a modelled brake-booster vacuum.</description>
@@ -13250,7 +13351,7 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  <table name="Charging Target Voltage (Mode 1)" category="09.03 Vehicle Functions - Charging" type="1D" level="1" scaling="V uint16 #4">
   <description />
  </table>
- <table name="Charge Control Delay After Start (SOC, Battery Sensor)" category="09.03 Vehicle Functions - Charging" type="3D" level="1" scaling="s uint16 #4">
+ <table name="Charge Control Delay After Start (SOC, Battery Sensor)" category="09.03 Vehicle Functions - Charging" type="3D" level="1" scaling="s uint16 #5">
   <table name="Battery Sensor Value" type="X Axis" elements="3" scaling="LIN battery sensor value uint16" />
   <table name="Percent" type="Y Axis" elements="3" scaling="% uint16 #4" />
   <description>After a start, charge control (the battery-charged decision and adaptive charging) may begin this long after the engine starts, by the estimated state of charge at start and the battery sensor value.</description>
@@ -13422,13 +13523,13 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  <table name="Radiator Fan High Load Threshold" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="g/rev uint8 (2.4)">
   <description>Engine load at or above which the high-load fan set (Radiator Fan Duty (Coolant, High Load) and its thresholds) is switched on after Radiator Fan High Load Delay. At the maximum (255) it never is.</description>
  </table>
- <table name="Radiator Fan High Load Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #6">
+ <table name="Radiator Fan High Load Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #7">
   <description>How long load must stay at or above Radiator Fan High Load Threshold.</description>
  </table>
  <table name="Radiator Fan High Load Release Coolant Threshold" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="degrees C uint8">
   <description>The high-load fan set is switched off once load is below the threshold and coolant is below this for Radiator Fan High Load Release Delay.</description>
  </table>
- <table name="Radiator Fan High Load Release Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #6">
+ <table name="Radiator Fan High Load Release Delay" category="09.05 Vehicle Functions - Radiator Fan" type="1D" level="1" scaling="s uint16 #7">
   <description>How long load and coolant must stay below their limits to switch the high-load fan set off.</description>
  </table>
  <table name="MAP Sensor Voltage Low Limit (P0107)" category="10 Sensors" type="1D" level="2" scaling="V uint16 #2 (2.4)">
@@ -13469,6 +13570,12 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
  </table>
  <table name="Rail Pressure Sensor Voltage High Limit (P0193)" category="10 Sensors" type="1D" level="2" scaling="V uint16 #2 (2.4)">
   <description>Rail pressure sensor voltage above which P0193 (circuit high) is set.</description>
+ </table>
+ <table name="Gear Detection Engage Confirm Time (Alternate)" category="10 Sensors" type="1D" level="1" scaling="passes uint16">
+  <description>Engage confirm time used while an input flag of the caller is set.</description>
+ </table>
+ <table name="Gear Detection Neutral Confirm Time (Alternate)" category="10 Sensors" type="1D" level="1" scaling="passes uint16">
+  <description>Neutral confirm time used while an input flag of the caller is set.</description>
  </table>
  <table name="A/F Imbalance Monitor Swing Threshold 1" category="11.01 Diagnostics &amp; Switches - Monitor Thresholds" type="3D" level="1" scaling="lambda per pass uint32">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev uint8 (2.4)" />

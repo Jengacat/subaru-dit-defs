@@ -597,7 +597,7 @@ Belongs to Additional Enrichment A/B.</description>
    </table>
    <description>Small trim to the closed-loop target after a cold start, by start coolant and air used since start, with the TGVs not closed.</description>
   </table>
-  <table type="3D" name="Closed Loop Target Override" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" sizex="16" sizey="16" userlevel="3" storageaddress="0x02c5ac">
+  <table type="3D" name="Fuel Target (Aggressive Throttle)" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" sizex="16" sizey="16" userlevel="3" storageaddress="0x02c5ac">
    <scaling category="Default" units="AFR (gasoline)" expression="14.7*32768/x" to_byte="14.7*32768/x" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
    <scaling category="lambda" units="lambda" expression="32768/x" to_byte="32768/x" format="0.000" fineincrement="0.005" coarseincrement="0.02" />
    <table type="X Axis" name="Engine Load" storagetype="uint8" endian="big" storageaddress="0x02c59c">
@@ -607,7 +607,45 @@ Belongs to Additional Enrichment A/B.</description>
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x02c58c" logparam="P8">
     <scaling units="RPM" expression="x*50" to_byte="x/50" format="0" fineincrement="50" coarseincrement="200.0" />
    </table>
-   <description>Alternate closed-loop target (plus Low-DAM Enrichment) that replaces the final target under a fuel-routine condition that has not been identified.</description>
+   <description>Closed-loop fuel target used for an aggressive-throttle run: from a fast stab at the pedal (or the pedal held high while the car isn't gaining speed) until the pedal is released. It takes over only where it is richer than the open-loop target, with coolant inside its window and DAM at or above its minimum. Includes Low-DAM Enrichment.</description>
+  </table>
+  <table type="1D" name="Fuel Target (Aggressive Throttle) Minimum Coolant" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x034a4e">
+   <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>The aggressive-throttle fuel target applies only with coolant above this.</description>
+  </table>
+  <table type="1D" name="Fuel Target (Aggressive Throttle) Maximum Coolant" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x034a4c">
+   <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+   <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   <description>The aggressive-throttle fuel target applies only with coolant at or below this.</description>
+  </table>
+  <table type="1D" name="Fuel Target (Aggressive Throttle) Minimum DAM" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint8" endian="big" userlevel="4" storageaddress="0x034a4a">
+   <scaling units="DAM" expression="x/16" to_byte="x*16" format="0.000" fineincrement="0.0625" coarseincrement="0.25" min="0" max="1" />
+   <description>The aggressive-throttle fuel target applies only with DAM at or above this.</description>
+  </table>
+  <table type="1D" name="Aggressive Throttle Exit Threshold" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x034a52">
+   <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <description>The aggressive-throttle state ends once the pedal has stayed below this for Aggressive Throttle Exit Time.</description>
+  </table>
+  <table type="1D" name="Aggressive Throttle Exit Time" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x034a50">
+   <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <description>How long the pedal must stay below Aggressive Throttle Exit Threshold before the aggressive-throttle state ends.</description>
+  </table>
+  <table type="2D" name="Aggressive Throttle Entry Threshold" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" sizey="4" userlevel="3" storageaddress="0x034a8e">
+   <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   <table type="Y Axis" name="Barometric Pressure" storagetype="uint16" endian="big" storageaddress="0x034a6e" logparam="P24">
+    <scaling category="Default" units="psia" expression="x/256*0.1450377" to_byte="x/0.1450377*256" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
+    <scaling category="kPa absolute" units="kPa abs" expression="x/256" to_byte="x*256" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <description>Pedal position, by barometric pressure, above which the aggressive-throttle state can set: right away after a fast stab at the pedal, or after Aggressive Throttle Entry Time with the car not gaining speed. The state selects Fuel Target (Aggressive Throttle) and Injection Timing (High Pedal).</description>
+  </table>
+  <table type="2D" name="Aggressive Throttle Entry Time" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" sizey="4" userlevel="4" storageaddress="0x034a96">
+   <scaling units="s" expression="x*0.08" to_byte="x/0.08" format="0.00" fineincrement="0.08" coarseincrement="0.32" />
+   <table type="Y Axis" name="Barometric Pressure" storagetype="uint16" endian="big" storageaddress="0x034a76" logparam="P24">
+    <scaling category="Default" units="psia" expression="x/256*0.1450377" to_byte="x/0.1450377*256" format="0.00" fineincrement="0.1" coarseincrement="0.4" />
+    <scaling category="kPa absolute" units="kPa abs" expression="x/256" to_byte="x*256" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <description>How long, by barometric pressure, the pedal must stay above Aggressive Throttle Entry Threshold while the car is not gaining speed before the aggressive-throttle state sets without a stab at the pedal.</description>
   </table>
   <table type="1D" name="Closed Loop Minimum Target" category="Fueling//Closed Loop &amp; Fuel Trims" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x02c58a">
    <scaling category="Default" units="AFR (gasoline)" expression="x/43194*14.7" to_byte="x*43194/14.7" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -6939,6 +6977,17 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
     <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
    </table>
    <description>Pedal-rise rate, by pedal position, that sets the high-pedal flag immediately on a fast stab at the pedal (above about 90 %), for both the high-pedal cam targets and Injection Timing (High Pedal), without waiting for the normal entry delay.</description>
+  </table>
+  <table type="1D" name="High Pedal Tip-In Confirm Time" category="AVCS (Cam Timing)//AVCS Control &amp; Feedback" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x034088">
+   <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <description>After a fast stab at the pedal, how long the pedal must stay above the entry threshold before the high-pedal states set (both the aggressive-throttle state and the high-pedal cam targets).</description>
+  </table>
+  <table type="2D" name="High Pedal Tip-In Hold Time" category="AVCS (Cam Timing)//AVCS Control &amp; Feedback" storagetype="uint16" endian="big" sizey="6" userlevel="4" storageaddress="0x0340a2">
+   <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Y Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x03408a" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <description>How long, by pedal position, a fast stab at the pedal (High Pedal Tip-In Rate Threshold) keeps counting as a stab while the pedal rises past the entry thresholds.</description>
   </table>
   <table type="2D" name="Intake AVCS Minimum RPM (Oil Temp)" category="AVCS (Cam Timing)//AVCS Control &amp; Feedback" storagetype="uint16" endian="big" sizey="7" userlevel="3" storageaddress="0x039130">
    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
@@ -20494,9 +20543,20 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02e9e4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02e9e4">
    <table type="X Axis" storageaddress="0x02e9d4" />
    <table type="Y Axis" storageaddress="0x02e9c4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0367ba" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0367b8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0367b6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0367be" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0367bc" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x0367fa">
+   <table type="Y Axis" storageaddress="0x0367da" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x036802">
+   <table type="Y Axis" storageaddress="0x0367e2" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02e9c2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04bfcc">
@@ -23587,6 +23647,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x035e1a">
    <table type="Y Axis" storageaddress="0x035e02" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x035df4" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x035e0e">
+   <table type="Y Axis" storageaddress="0x035df6" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03c57c">
    <table type="Y Axis" storageaddress="0x03c56e" />
   </table>
@@ -25902,9 +25966,20 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    <table type="X Axis" storageaddress="0x0362bb" />
    <table type="Y Axis" storageaddress="0x0362aa" />
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036bf0">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036bf0">
    <table type="X Axis" storageaddress="0x036be0" />
    <table type="Y Axis" storageaddress="0x036bd0" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03effa" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03eff8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03eff6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f010" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f00e" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f03a">
+   <table type="Y Axis" storageaddress="0x03f01a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f04a">
+   <table type="Y Axis" storageaddress="0x03f02a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036bce" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x056700">
@@ -28901,6 +28976,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03e65a">
    <table type="Y Axis" storageaddress="0x03e642" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03e634" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03e64e">
+   <table type="Y Axis" storageaddress="0x03e636" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x044da8">
    <table type="Y Axis" storageaddress="0x044d9a" />
   </table>
@@ -31005,9 +31084,20 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036bf0">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036bf0">
    <table type="X Axis" storageaddress="0x036be0" />
    <table type="Y Axis" storageaddress="0x036bd0" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03effa" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03eff8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03eff6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f010" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f00e" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f03a">
+   <table type="Y Axis" storageaddress="0x03f01a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f04a">
+   <table type="Y Axis" storageaddress="0x03f02a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036bce" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x056700">
@@ -34276,6 +34366,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03e65a">
    <table type="Y Axis" storageaddress="0x03e642" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03e634" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03e64e">
+   <table type="Y Axis" storageaddress="0x03e636" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x044da8">
    <table type="Y Axis" storageaddress="0x044d9a" />
   </table>
@@ -36319,9 +36413,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036fd4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036fd4">
    <table type="X Axis" storageaddress="0x036fc4" />
    <table type="Y Axis" storageaddress="0x036fb4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03f43e" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03f43c" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03f43a" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f454" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f452" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f47e">
+   <table type="Y Axis" storageaddress="0x03f45e" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f48e">
+   <table type="Y Axis" storageaddress="0x03f46e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036fb2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05958c">
@@ -39668,6 +39773,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03ea9e">
    <table type="Y Axis" storageaddress="0x03ea86" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03ea78" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03ea92">
+   <table type="Y Axis" storageaddress="0x03ea7a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x0451f0">
    <table type="Y Axis" storageaddress="0x0451e2" />
   </table>
@@ -41912,9 +42021,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036fd4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036fd4">
    <table type="X Axis" storageaddress="0x036fc4" />
    <table type="Y Axis" storageaddress="0x036fb4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03f43e" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03f43c" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03f43a" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f454" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f452" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f47e">
+   <table type="Y Axis" storageaddress="0x03f45e" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f48e">
+   <table type="Y Axis" storageaddress="0x03f46e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036fb2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05958c">
@@ -45217,6 +45337,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03ea9e">
    <table type="Y Axis" storageaddress="0x03ea86" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03ea78" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03ea92">
+   <table type="Y Axis" storageaddress="0x03ea7a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x0451f0">
    <table type="Y Axis" storageaddress="0x0451e2" />
   </table>
@@ -47491,9 +47615,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x038c54">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x038c54">
    <table type="X Axis" storageaddress="0x038c44" />
    <table type="Y Axis" storageaddress="0x038c34" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0410ce" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0410cc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0410ca" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0410e4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0410e2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x04110e">
+   <table type="Y Axis" storageaddress="0x0410ee" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x04111e">
+   <table type="Y Axis" storageaddress="0x0410fe" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x038c32" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05b228">
@@ -50909,6 +51044,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04072e">
    <table type="Y Axis" storageaddress="0x040716" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x040708" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x040722">
+   <table type="Y Axis" storageaddress="0x04070a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x046e80">
    <table type="Y Axis" storageaddress="0x046e72" />
   </table>
@@ -53213,9 +53352,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x038c54">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x038c54">
    <table type="X Axis" storageaddress="0x038c44" />
    <table type="Y Axis" storageaddress="0x038c34" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0410ce" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0410cc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0410ca" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0410e4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0410e2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x04110e">
+   <table type="Y Axis" storageaddress="0x0410ee" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x04111e">
+   <table type="Y Axis" storageaddress="0x0410fe" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x038c32" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05b228">
@@ -56587,6 +56737,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04072e">
    <table type="Y Axis" storageaddress="0x040716" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x040708" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x040722">
+   <table type="Y Axis" storageaddress="0x04070a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x046e80">
    <table type="Y Axis" storageaddress="0x046e72" />
   </table>
@@ -58854,9 +59008,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Small trim to the closed-loop target after a cold start, by start coolant and air used since start, with the TGVs closed.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x039f3e">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x039f3e">
    <table type="X Axis" storageaddress="0x039f2e" />
    <table type="Y Axis" storageaddress="0x039f1e" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x042bde" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x042bdc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x042bda" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x042bf4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x042bf2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x042c1e">
+   <table type="Y Axis" storageaddress="0x042bfe" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x042c2e">
+   <table type="Y Axis" storageaddress="0x042c0e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x039f1c" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05cec8">
@@ -62272,6 +62437,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04223e">
    <table type="Y Axis" storageaddress="0x042226" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x042218" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x042232">
+   <table type="Y Axis" storageaddress="0x04221a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x048990">
    <table type="Y Axis" storageaddress="0x048982" />
   </table>
@@ -64586,9 +64755,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Small trim to the closed-loop target after a cold start, by start coolant and air used since start, with the TGVs closed.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x039f3e">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x039f3e">
    <table type="X Axis" storageaddress="0x039f2e" />
    <table type="Y Axis" storageaddress="0x039f1e" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x042bde" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x042bdc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x042bda" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x042bf4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x042bf2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x042c1e">
+   <table type="Y Axis" storageaddress="0x042bfe" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x042c2e">
+   <table type="Y Axis" storageaddress="0x042c0e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x039f1c" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05cec8">
@@ -67982,6 +68162,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04223e">
    <table type="Y Axis" storageaddress="0x042226" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x042218" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x042232">
+   <table type="Y Axis" storageaddress="0x04221a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x048990">
    <table type="Y Axis" storageaddress="0x048982" />
   </table>
@@ -70107,9 +70291,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="X Axis" storageaddress="0x03d703" />
    <table type="Y Axis" storageaddress="0x03d6f2" />
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x03e038">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x03e038">
    <table type="X Axis" storageaddress="0x03e028" />
    <table type="Y Axis" storageaddress="0x03e018" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x04764e" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x04764c" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x04764a" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x047664" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x047662" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x04768e">
+   <table type="Y Axis" storageaddress="0x04766e" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x04769e">
+   <table type="Y Axis" storageaddress="0x04767e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x03e016" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05e134">
@@ -72646,6 +72841,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x046cae">
    <table type="Y Axis" storageaddress="0x046c96" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x046c88" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x046ca2">
+   <table type="Y Axis" storageaddress="0x046c8a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x04d400">
    <table type="Y Axis" storageaddress="0x04d3f2" />
   </table>
@@ -74365,9 +74564,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036fd4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036fd4">
    <table type="X Axis" storageaddress="0x036fc4" />
    <table type="Y Axis" storageaddress="0x036fb4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03f43e" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03f43c" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03f43a" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f454" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f452" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f47e">
+   <table type="Y Axis" storageaddress="0x03f45e" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f48e">
+   <table type="Y Axis" storageaddress="0x03f46e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036fb2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05958c">
@@ -77714,6 +77924,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03ea9e">
    <table type="Y Axis" storageaddress="0x03ea86" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03ea78" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03ea92">
+   <table type="Y Axis" storageaddress="0x03ea7a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x0451f0">
    <table type="Y Axis" storageaddress="0x0451e2" />
   </table>
@@ -80013,9 +80227,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x038c54">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x038c54">
    <table type="X Axis" storageaddress="0x038c44" />
    <table type="Y Axis" storageaddress="0x038c34" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0410ce" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0410cc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0410ca" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0410e4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0410e2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x04110e">
+   <table type="Y Axis" storageaddress="0x0410ee" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x04111e">
+   <table type="Y Axis" storageaddress="0x0410fe" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x038c32" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05b228">
@@ -83431,6 +83656,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04072e">
    <table type="Y Axis" storageaddress="0x040716" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x040708" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x040722">
+   <table type="Y Axis" storageaddress="0x04070a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x046e80">
    <table type="Y Axis" storageaddress="0x046e72" />
   </table>
@@ -85653,9 +85882,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036bb0">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036bb0">
    <table type="X Axis" storageaddress="0x036ba0" />
    <table type="Y Axis" storageaddress="0x036b90" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03efba" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03efb8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03efb6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03efd0" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03efce" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03effa">
+   <table type="Y Axis" storageaddress="0x03efda" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f00a">
+   <table type="Y Axis" storageaddress="0x03efea" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036b8e" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x0566c0">
@@ -88864,6 +89104,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03e61a">
    <table type="Y Axis" storageaddress="0x03e602" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03e5f4" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03e60e">
+   <table type="Y Axis" storageaddress="0x03e5f6" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x044d68">
    <table type="Y Axis" storageaddress="0x044d5a" />
   </table>
@@ -90975,9 +91219,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Small trim to the closed-loop target after a cold start, by start coolant and air used since start, with the TGVs closed.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x039f3e">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x039f3e">
    <table type="X Axis" storageaddress="0x039f2e" />
    <table type="Y Axis" storageaddress="0x039f1e" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x042bde" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x042bdc" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x042bda" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x042bf4" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x042bf2" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x042c1e">
+   <table type="Y Axis" storageaddress="0x042bfe" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x042c2e">
+   <table type="Y Axis" storageaddress="0x042c0e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x039f1c" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05cec8">
@@ -94393,6 +94648,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x04223e">
    <table type="Y Axis" storageaddress="0x042226" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x042218" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x042232">
+   <table type="Y Axis" storageaddress="0x04221a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x048990">
    <table type="Y Axis" storageaddress="0x048982" />
   </table>
@@ -96656,9 +96915,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02e9e4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02e9e4">
    <table type="X Axis" storageaddress="0x02e9d4" />
    <table type="Y Axis" storageaddress="0x02e9c4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0367ba" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0367b8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0367b6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0367be" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0367bc" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x0367fa">
+   <table type="Y Axis" storageaddress="0x0367da" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x036802">
+   <table type="Y Axis" storageaddress="0x0367e2" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02e9c2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04bfcc">
@@ -99749,6 +100019,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x035e1a">
    <table type="Y Axis" storageaddress="0x035e02" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x035df4" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x035e0e">
+   <table type="Y Axis" storageaddress="0x035df6" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03c57c">
    <table type="Y Axis" storageaddress="0x03c56e" />
   </table>
@@ -101699,9 +101973,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="X Axis" storageaddress="0x0362bb" />
    <table type="Y Axis" storageaddress="0x0362aa" />
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x036bf0">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x036bf0">
    <table type="X Axis" storageaddress="0x036be0" />
    <table type="Y Axis" storageaddress="0x036bd0" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03effa" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x03eff8" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x03eff6" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03f010" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03f00e" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x03f03a">
+   <table type="Y Axis" storageaddress="0x03f01a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03f04a">
+   <table type="Y Axis" storageaddress="0x03f02a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x036bce" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x056700">
@@ -104698,6 +104983,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03e65a">
    <table type="Y Axis" storageaddress="0x03e642" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x03e634" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03e64e">
+   <table type="Y Axis" storageaddress="0x03e636" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x044da8">
    <table type="Y Axis" storageaddress="0x044d9a" />
   </table>
@@ -106400,9 +106689,20 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02c56c">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02c56c">
    <table type="X Axis" storageaddress="0x02c55c" />
    <table type="Y Axis" storageaddress="0x02c54c" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x034a0e" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x034a0c" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x034a0a" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x034a12" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x034a10" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x034a4e">
+   <table type="Y Axis" storageaddress="0x034a2e" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x034a56">
+   <table type="Y Axis" storageaddress="0x034a36" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02c54a" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x047b64">
@@ -108253,6 +108553,10 @@ Knock-detection background step for cylinder 4, frequency channel 8.</descriptio
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x03406e">
    <table type="Y Axis" storageaddress="0x034056" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x034048" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x034062">
+   <table type="Y Axis" storageaddress="0x03404a" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x0390f0">
    <table type="Y Axis" storageaddress="0x0390e2" />
   </table>
@@ -109871,9 +110175,20 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02d578">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02d578">
    <table type="X Axis" storageaddress="0x02d568" />
    <table type="Y Axis" storageaddress="0x02d558" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x035346" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x035344" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x035342" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03534a" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x035348" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x035386">
+   <table type="Y Axis" storageaddress="0x035366" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03538e">
+   <table type="Y Axis" storageaddress="0x03536e" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02d556" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04a5f8">
@@ -112805,6 +113120,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x0349a6">
    <table type="Y Axis" storageaddress="0x03498e" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x034980" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x03499a">
+   <table type="Y Axis" storageaddress="0x034982" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03b108">
    <table type="Y Axis" storageaddress="0x03b0fa" />
   </table>
@@ -114694,9 +115013,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02d914">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02d914">
    <table type="X Axis" storageaddress="0x02d904" />
    <table type="Y Axis" storageaddress="0x02d8f4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0356e2" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0356e0" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0356de" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0356e6" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0356e4" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x035722">
+   <table type="Y Axis" storageaddress="0x035702" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03572a">
+   <table type="Y Axis" storageaddress="0x03570a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02d8f2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04a994">
@@ -117628,6 +117958,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x034d42">
    <table type="Y Axis" storageaddress="0x034d2a" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x034d1c" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x034d36">
+   <table type="Y Axis" storageaddress="0x034d1e" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03b4a4">
    <table type="Y Axis" storageaddress="0x03b496" />
   </table>
@@ -119517,9 +119851,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02e9a4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02e9a4">
    <table type="X Axis" storageaddress="0x02e994" />
    <table type="Y Axis" storageaddress="0x02e984" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03677a" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x036778" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x036776" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03677e" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03677c" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x0367ba">
+   <table type="Y Axis" storageaddress="0x03679a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x0367c2">
+   <table type="Y Axis" storageaddress="0x0367a2" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02e982" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04bf8c">
@@ -122550,6 +122895,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x035dda">
    <table type="Y Axis" storageaddress="0x035dc2" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x035db4" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x035dce">
+   <table type="Y Axis" storageaddress="0x035db6" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03c53c">
    <table type="Y Axis" storageaddress="0x03c52e" />
   </table>
@@ -124362,9 +124711,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="X Axis" storageaddress="0x03d6ff" />
    <table type="Y Axis" storageaddress="0x03d6ee" />
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x03e034">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x03e034">
    <table type="X Axis" storageaddress="0x03e024" />
    <table type="Y Axis" storageaddress="0x03e014" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x04764a" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x047648" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x047646" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x047660" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x04765e" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x04768a">
+   <table type="Y Axis" storageaddress="0x04766a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x04769a">
+   <table type="Y Axis" storageaddress="0x04767a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x03e012" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x05e130">
@@ -126901,6 +127261,10 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x046caa">
    <table type="Y Axis" storageaddress="0x046c92" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x046c84" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x046c9e">
+   <table type="Y Axis" storageaddress="0x046c86" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x04d3fc">
    <table type="Y Axis" storageaddress="0x04d3ee" />
   </table>
@@ -128578,9 +128942,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02d914">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02d914">
    <table type="X Axis" storageaddress="0x02d904" />
    <table type="Y Axis" storageaddress="0x02d8f4" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x0356e2" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x0356e0" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x0356de" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x0356e6" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x0356e4" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x035722">
+   <table type="Y Axis" storageaddress="0x035702" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x03572a">
+   <table type="Y Axis" storageaddress="0x03570a" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02d8f2" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04a994">
@@ -131512,6 +131887,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x034d42">
    <table type="Y Axis" storageaddress="0x034d2a" />
   </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x034d1c" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x034d36">
+   <table type="Y Axis" storageaddress="0x034d1e" />
+  </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03b4a4">
    <table type="Y Axis" storageaddress="0x03b496" />
   </table>
@@ -133401,9 +133780,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    </table>
    <description>Closed-loop target used instead of the four Closed Loop Target tables while the P0420 catalyst monitor test runs; not limited or trimmed by the other target tables.</description>
   </table>
-  <table name="Closed Loop Target Override" storageaddress="0x02e9a4">
+  <table name="Fuel Target (Aggressive Throttle)" storageaddress="0x02e9a4">
    <table type="X Axis" storageaddress="0x02e994" />
    <table type="Y Axis" storageaddress="0x02e984" />
+  </table>
+  <table name="Fuel Target (Aggressive Throttle) Minimum Coolant" storageaddress="0x03677a" />
+  <table name="Fuel Target (Aggressive Throttle) Maximum Coolant" storageaddress="0x036778" />
+  <table name="Fuel Target (Aggressive Throttle) Minimum DAM" storageaddress="0x036776" />
+  <table name="Aggressive Throttle Exit Threshold" storageaddress="0x03677e" />
+  <table name="Aggressive Throttle Exit Time" storageaddress="0x03677c" />
+  <table name="Aggressive Throttle Entry Threshold" storageaddress="0x0367ba">
+   <table type="Y Axis" storageaddress="0x03679a" />
+  </table>
+  <table name="Aggressive Throttle Entry Time" storageaddress="0x0367c2">
+   <table type="Y Axis" storageaddress="0x0367a2" />
   </table>
   <table name="Closed Loop Minimum Target" storageaddress="0x02e982" />
   <table name="Closed Loop Integral Gain (Negative Error)" storageaddress="0x04bf8c">
@@ -136433,6 +136823,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table name="High Pedal Exit Threshold" storageaddress="0x036790" />
   <table name="High Pedal Tip-In Rate Threshold" storageaddress="0x035dda">
    <table type="Y Axis" storageaddress="0x035dc2" />
+  </table>
+  <table name="High Pedal Tip-In Confirm Time" storageaddress="0x035db4" />
+  <table name="High Pedal Tip-In Hold Time" storageaddress="0x035dce">
+   <table type="Y Axis" storageaddress="0x035db6" />
   </table>
   <table name="Intake AVCS Minimum RPM (Oil Temp)" storageaddress="0x03c53c">
    <table type="Y Axis" storageaddress="0x03c52e" />

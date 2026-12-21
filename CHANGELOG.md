@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.9.10.1-beta (2026-12-20)
+
+- **Renamed:** *Closed Loop Target Override* is now **Fuel Target (Aggressive Throttle)**. It's the closed-loop fuel
+  target used for an aggressive-throttle run, from a fast stab at the pedal (or the pedal held high while the car isn't
+  gaining speed) until the pedal is released, and only where it is richer than the open-loop target. Thanks to the
+  tuner who explained it; the description now says what selects it.
+- **New settings** for that state, on the 2.0 DIT, 1.6 DIT and FA24 Early definitions:
+  - Aggressive Throttle Entry Threshold and Entry Time, Exit Threshold and Exit Time (Fueling, Closed Loop). The same
+    state also selects Injection Timing (High Pedal).
+  - High Pedal Tip-In Hold Time and Confirm Time (AVCS, next to High Pedal Tip-In Rate Threshold), shared with the
+    high-pedal cam targets.
+  - The fuel target's coolant window and minimum DAM.
+- **Fix:** FA24 Early *High Pedal Exit Threshold* pointed at a different latch's threshold; it now points at the right
+  one.
+
 ## v0.9.10-beta (2026-12-16)
 
 - **ECU IDs:** every RomRaider and EcuFlash definition now carries its ECU ID in the ROM ID block.

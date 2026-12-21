@@ -11538,10 +11538,10 @@
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees F uint16" />
   <description>Caps the closed-loop target at no leaner than this, by coolant and load; values below neutral force a richer target when cold. Used with TGVs open in normal combustion mode.</description>
  </table>
- <table name="Closed Loop Target Override" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="2" scaling="AFR (gasoline) uint16 #2">
+ <table name="Fuel Target (Aggressive Throttle)" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="2" scaling="AFR (gasoline) uint16 #2">
   <table name="Engine Load" type="X Axis" elements="16" scaling="g/rev uint8 (2.4)" />
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint8" />
-  <description>Alternate closed-loop target (plus Low-DAM Enrichment) that replaces the final target under a fuel-routine condition that has not been identified.</description>
+  <description>Closed-loop fuel target used for an aggressive-throttle run: from a fast stab at the pedal (or the pedal held high while the car isn't gaining speed) until the pedal is released. It takes over only where it is richer than the open-loop target, with coolant inside its window and DAM at or above its minimum. Includes Low-DAM Enrichment.</description>
  </table>
  <table name="Closed Loop Integral Gain (Negative Error)" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="1" scaling="gain uint8">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev uint8 (2.4)" />
@@ -11553,7 +11553,7 @@
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint8 #2" />
   <description>How fast closed-loop fuel trim corrects when the error is positive, by rpm and load. Larger = faster correction, too large can make the trims oscillate.</description>
  </table>
- <table name="Closed Loop Learning Averaging Passes" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="1" scaling="s uint16">
+ <table name="Closed Loop Learning Averaging Passes" category="01.03 Fueling - Closed Loop &amp; Fuel Trims" type="3D" level="1" scaling="s uint16 #3">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev uint8 (2.4)" />
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="RPM uint8" />
   <description>Number of passes the closed-loop correction is averaged over before each long-term trim learning update, by rpm and load; probably the learning window.</description>
@@ -12579,11 +12579,11 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees F uint16" />
   <description>Part of the condition that lets Path B tip-in smoothing act, based on how much the coolant has warmed since start.</description>
  </table>
- <table name="Target Torque Rise Path B Low-Speed Time" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="s uint16 #2">
+ <table name="Target Torque Rise Path B Low-Speed Time" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="s uint16">
   <table name="CAN Value" type="Y Axis" elements="16" scaling="CAN value uint8" />
   <description>Part of the condition that lets Path B tip-in smoothing act: probably the time the car has been stopped. Its axis input is not identified (raw).</description>
  </table>
- <table name="Target Torque Rise Path B Pedal-Released Low-Speed Time" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="s uint16 #2">
+ <table name="Target Torque Rise Path B Pedal-Released Low-Speed Time" category="04.01 Torque &amp; Throttle - Requested Torque" type="2D" level="1" scaling="s uint16">
   <table name="CAN Value" type="Y Axis" elements="16" scaling="CAN value uint8" />
   <description>Part of the condition that lets Path B tip-in smoothing act: probably the time stopped with the pedal released. Its axis input is not identified (raw).</description>
  </table>
@@ -13032,7 +13032,7 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Battery Voltage (Filtered)" type="Y Axis" elements="7" scaling="V uint16 (2.4)" />
   <description>Multiplier on both exhaust oil control valve outputs by battery voltage, so the valves get the same effective drive as voltage changes. Always used.</description>
  </table>
- <table name="AVCS Activation Delay After Start (Second)" category="06.03 AVCS (Cam Timing) - AVCS Control &amp; Feedback" type="2D" level="1" scaling="s uint16">
+ <table name="AVCS Activation Delay After Start (Second)" category="06.03 AVCS (Cam Timing) - AVCS Control &amp; Feedback" type="2D" level="1" scaling="s uint16 #3">
   <table name="Coolant Temp" type="Y Axis" elements="16" scaling="degrees F uint16" />
   <description>A second start-delay table that can only shorten the AVCS hold after the hold has already ended, so it never changes anything. Edit AVCS Activation Delay After Start instead.</description>
  </table>
@@ -13187,7 +13187,7 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="CAN Code" type="Y Axis" elements="7" scaling="CAN code uint8" />
   <description>Initial A/C idle air kick by an unidentified CAN code, for an alternate A/C idle-air path.</description>
  </table>
- <table name="A/C Idle Air Kick Duration (Alternate)" category="07.02 Idle - Idle Airflow" type="2D" level="1" scaling="s uint16 #2">
+ <table name="A/C Idle Air Kick Duration (Alternate)" category="07.02 Idle - Idle Airflow" type="2D" level="1" scaling="s uint16">
   <table name="CAN Code" type="Y Axis" elements="7" scaling="CAN code uint8" />
   <description>How long the alternate A/C idle air kick is held, by an unidentified CAN code.</description>
  </table>
@@ -13291,7 +13291,7 @@ Raw units: the factors' normalisation is not fully resolved, so change it propor
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="RPM uint16" />
   <description>Multi-injection version of the TGV-closed EGR tip-out cap.</description>
  </table>
- <table name="EGR Tip-Out Limit Duration" category="08.01 EGR &amp; TGV - EGR" type="2D" level="1" scaling="s uint16 #2">
+ <table name="EGR Tip-Out Limit Duration" category="08.01 EGR &amp; TGV - EGR" type="2D" level="1" scaling="s uint16">
   <table name="Pressure" type="Y Axis" elements="8" scaling="psia uint16 #2" />
   <description>How long, by manifold pressure, the EGR tip-out cap is held after a pedal tip-out.</description>
  </table>

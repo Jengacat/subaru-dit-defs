@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **New: 1.8 DIT, Japanese market (CB18), first release.** RomRaider definitions for 25 ROMs (software dates 2020 to 2025,
+  calibration IDs ADEI…, ADEJ… and ADEK…), in one file, `CB18DIT_RomRaider.xml`: about 1,880 entries and 356 trouble
+  codes each. They cover timing, knock, boost, torque and its monitor, injection, lean combustion, the NOx catalyst,
+  EGR, cams, fuel cut, idle, idle stop and component protection. RomRaider corrects the checksum itself. RomRaider only:
+  EcuFlash can't open ROMs of this size. Not tested on a car.
+- **New: CB18 logger, experimental.** `CB18_Logger_SUBUDS_Experimental.xml` logs up to 130 parameters over SUBUDS on a stock
+  ROM, with trouble codes and learned values (RomRaider 1.2.0 or later). Every value was read from the ROMs and none has
+  been checked on a car.
 - **Tuning guide refreshed** for the current definitions (docs/guide): the transmission torque limit that holds the
   manual cars at the stock peak until raised (chapter 5), tip-in torque shaping and its gear factors (10.2),
   stationary over-rev protection and gear detection (9.6), the aggressive-throttle fuel target (6.5), knock channels,

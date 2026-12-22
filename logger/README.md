@@ -3,7 +3,8 @@
 Files for **RomRaider Logger**, to log your car over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or
 similar). They cover every 2.0 and 1.6 SH-ECU ROM this repo supports (WRX and WRX S4, Levorg 2.0 and 1.6, Forester XT, Legacy /
 Outback), the 2019–2022 Ascent, the 2020–2022 Legacy / Outback XT and the 2013–2015 Forester XT; the table below has the details. The RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT) logs through SUBUDS, under its
-own logger protocol, RH850 ([below](#rh850-ecu-subuds)).
+own logger protocol, RH850 ([below](#rh850-ecu-subuds)). The Japanese-market 1.8 DIT (CB18) has a separate, experimental
+SUBUDS file ([below](#cb18-18-dit-experimental)).
 
 ## Which file do I use?
 
@@ -14,6 +15,7 @@ Every file works with a stock or tuned ROM; nothing needs patching. Use **RomRai
 | 2.0 and 1.6 (WRX and WRX S4, Levorg, Forester XT and tS, Legacy / Outback), 2019–2022 Ascent, 2013–2015 Forester XT | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX** ([below](#logging-with-subuds)), for everything including knock corrections, target boost, trouble codes and learned values. For plain SSM or OBD: `FA20DIT_Logger.xml` (2.0 and 1.6), `FA24_Early_Logger.xml` (Ascent) or `FA20_Early_Logger.xml` (2013–2015 Forester XT) |
 | Legacy / Outback XT (2020–2022, FA24 Early) | `DIT_Logger_SUBUDS.xml`, protocol **SH725XX**; `FA24_Early_Logger.xml` for its OBD parameters. This ECU has no SSM services, so the SSM parameters don't apply |
 | RH850 ECU: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | `DIT_Logger_SUBUDS.xml`, protocol **RH850** ([below](#rh850-ecu-subuds)) |
+| Japanese-market 1.8 DIT (CB18) | `CB18_Logger_SUBUDS_Experimental.xml`, protocol **MPC574XR**. **Experimental** ([below](#cb18-18-dit-experimental)) |
 
 In RomRaider, load the file under Settings → Logger Definition Location, and pick the protocol (SSM, OBD, or for SUBUDS
 SH725XX or RH850) under Settings → Logger Protocol. RomRaider logs one protocol at a time.
@@ -184,6 +186,27 @@ ECU. If it doesn't, the ECU won't answer and nothing will log. Please open an is
 result either way.
 
 The trouble codes and the standard OBD-II parameters still come from RomRaider's OBD protocol.
+
+## CB18 (1.8 DIT, experimental)
+
+`CB18_Logger_SUBUDS_Experimental.xml` logs the Japanese-market 1.8 DIT (CB18, MPC5746R ECU) over SUBUDS on a stock ROM. It's
+a file of its own; `DIT_Logger_SUBUDS.xml` doesn't cover this engine.
+
+> **Experimental.** Every address, scale and name was read from the ROMs' own code. None of it has been checked on a car.
+> Compare the values with ones you know (coolant temperature, rpm, vehicle speed) before you rely on any of them.
+
+1. In RomRaider Logger, choose the file under Settings → Logger Definition Location, then restart the Logger.
+2. Under Settings → Select Logging Protocol Options, choose **MPC574XR** and CAN bus.
+3. Tick the module **ecu** (CAN ID 0x7A2) and connect. If it doesn't connect, tick **ecu (7E0)** instead: the earliest
+   ROMs answer there.
+
+RomRaider identifies the ECU by its ID and shows up to 130 parameters (129 on ADEI200A00G) at that ROM's own addresses,
+for all 25 supported CB18 ROMs: engine and driver inputs, airflow and boost, requested and actual torque, timing with feedback and learned knock
+correction for each cylinder, lambda and fuel corrections, rail pressure and injector pulses, lean combustion, NOx and
+EGR, cams, fuel cut, idle, exhaust temperatures, transmission state and misfire counts.
+**Read Codes** lists all 351 trouble codes this ECU can report, and **Learning Table Values** shows the learned values.
+
+If you try it, please [open an issue](../../../issues/new/choose) with your calibration ID and how it went, either way.
 
 ## Status and feedback
 

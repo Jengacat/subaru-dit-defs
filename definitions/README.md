@@ -1,10 +1,10 @@
 # Definitions
 
-Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs, and the 2013–2015 Forester XT (FA20 Early) (see the [ROM lists](../README.md#rom-lists)).
+Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs, the 2013–2015 Forester XT (FA20 Early) and the Japanese-market 1.8 DIT (CB18, RomRaider only) (see the [ROM lists](../README.md#rom-lists)).
 
 | Folder | For | Files |
 |---|---|---|
-| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, `FA24DIT_RomRaider.xml` the RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT), and `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT. All four correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
+| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, `FA24DIT_RomRaider.xml` the RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT), `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT, and `CB18DIT_RomRaider.xml` the Japanese-market 1.8 DIT (CB18). All five correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
 | [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets: a base file per engine plus one file per ROM, named by calibration ID (the Ascent / Legacy XT files are `FA24_Early_*`, with a second base, `FA24_Early_BASE`, on top of the FA20DIT one; the RH850 files (`FA24DIT_*`) are made for FastECU; the 2013–2015 Forester XT files are `FA20_Early_*`, with their own base). Also `read_subaruhitachish72544.xml`, a read template for the 2.5 MB (2019+) ECUs (untested; see the [main README](../README.md#reading-your-ecu)). |
 
 Both carry the same tables, scalings and descriptions. Each table has a plain-English summary first and the detail
@@ -93,6 +93,23 @@ into six software builds, and the ROMs of one build share their table layout. Th
 - **DTCs.** The trouble-code list has slots for codes this engine can't set (cylinders 5 and 6, bank 2 sensors); they
   are switched off and can be left alone.
 - **Checksum.** RomRaider corrects it on save; EcuFlash can't, so use the checksum tool after editing there.
+
+*Japanese-market 1.8 DIT (CB18: `CB18DIT_RomRaider.xml`, MPC5746R ECU):* another ECU with its own software, so nothing here is
+a port. RomRaider only. Things worth knowing:
+
+- **Lean combustion.** This engine runs lean at light load and stores NOx in a catalyst, which it purges with short rich
+  spikes and heats now and then to burn off sulfur. Many tables have a "(Lean Combustion)" copy, and the ECU uses that
+  one instead of the plain table while the engine runs lean.
+- **Number of injections.** The ECU picks one to four injections per cycle. "(Two Injections)", "(Three Injections)" and
+  so on are the maps for that choice; a map without a tag is the one-injection map. The "(Catalyst Heating, …)" ones
+  are the injection patterns used to warm the catalyst.
+- **Requested Torque** has a map with the converter not locked up and one with it locked up, for each drive mode, and
+  the "(Monitor)" copies the torque monitor checks. Change them together.
+- **Per-cylinder tables** name the position in the firing order and the cylinder (1, 3, 2, 4).
+- **Exhaust temperature model.** The ECU models the temperature at several points (channels A to E). Channel D is the
+  NOx catalyst; where the others sit isn't confirmed.
+- **"(Unused)" tables** are at Debug: this software never uses them.
+- **DTCs.** One Enabled switch per code (356).
 
 ## Credits
 

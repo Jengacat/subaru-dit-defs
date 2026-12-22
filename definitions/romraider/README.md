@@ -3,7 +3,7 @@
 `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM and the Ascent / Legacy XT in one file, `FB16DIT_RomRaider.xml`
 every supported Levorg 1.6 ROM, and `FA24DIT_RomRaider.xml` the RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT), and
 `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT; RomRaider picks the right section from the
-ROM's calibration ID. They can all be installed together.
+ROM's calibration ID. `CB18DIT_RomRaider.xml` is the Japanese-market 1.8 DIT (CB18). They can all be installed together.
 
 The Ascent and Legacy / Outback XT (FA24 Early) run a later build of the FA20DIT software, so their sections are in
 the FA20DIT file and build on it.
@@ -32,7 +32,7 @@ in the settings.
 **Units:** load in g/rev, torque in ft-lb, boost in psi, rail pressure in psi and temperatures in °F by default. Other
 scales (%, Nm, kPa, MPa, °C) are available from each table's View menu.
 
-**Checksum.** Every file corrects the checksum when you save, 2 MB and 2.5 MB ROMs alike, with the `FA20Sum16`
+**Checksum.** The 2.0 and 1.6 files correct the checksum when you save, 2 MB and 2.5 MB ROMs alike, with the `FA20Sum16`
 module in `checksum/`. Keep the `checksum/` folder in the same folder as the XML: RomRaider loads
 `checksum/com/romraider/maps/checksum/FA20Sum16.class` from there (source: `checksum/FA20Sum16.java`). This needs
 [RomRaider 1.1.1](https://github.com/RomRaider/RomRaider/releases) or later, which can load a checksum module from the
@@ -58,3 +58,11 @@ the saved file passes `checksum.py verify`.
 
 Images are 4032 KB (see the [2022+ WRX guide](../../docs/WRX_2022plus.md)). The user levels and units work
 as above; trouble codes have one Enabled switch per code, without a Fail-Safe cell.
+
+## 1.8 DIT, Japanese market (CB18DIT_RomRaider.xml)
+
+`CB18DIT_RomRaider.xml` (about 11 MB) covers the 25 supported CB18 ROMs, with a shared `CB18DIT_BASE` section like the
+others. Images are 3,984 KB. RomRaider corrects the checksum on save with its own checksum code (the "Checksum Fix"
+entry), so this file doesn't use the `checksum/` folder. `checksum.py` doesn't cover this ECU. Trouble codes have
+one Enabled switch per code, without a Fail-Safe cell. The user levels and units work as above. First release, not
+tested on a car: see the notes under its [ROM list](../../README.md#rom-lists).

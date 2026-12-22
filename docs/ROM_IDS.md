@@ -53,6 +53,13 @@ characters don't identify the car: the LHBK… builds include 2023 WRX, Ascent a
 LHBP201A is an Ascent calibration on 2024 WRX code. Within one family several builds exist, so as with the older
 ECUs a definition fits only ROMs that run the same code.
 
+## 1.8 DIT, Japanese market (CB18: MPC5746R ECU)
+
+Supported (25): ADEI200A00G, ADEI400G00G, ADEI920a00G, ADEI970a00G, ADEI970b00G, ADEI970g00G, ADEI980K00G, ADEI990b00G, ADEIC00Ky0G, ADEIP01C00G, ADEIS00BA0G, ADEJ400H00G, ADEJ500H00G, ADEJ700h00G, ADEJ720h00G, ADEJ730h00G, ADEJB00E00G, ADEJB00H00G, ADEJB00L00G, ADEJC00E00G, ADEJC00H00G, ADEK370d00G, ADEK800F00G, ADEKA00F00G, ADEKC00FA0G.
+
+This is another ECU again, with its own software, and none of these IDs was on the list above. The full ID has 11 characters.
+The cars they belong to are not confirmed: the ROM holds only a vehicle code (see the [ROM list](../README.md#rom-lists)).
+
 ## Same first five characters as a supported ROM, not supported yet (8)
 
 These share the first five characters of the ID with a supported ROM. Where all my ROMs of the group run the same code

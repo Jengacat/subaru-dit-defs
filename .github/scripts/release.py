@@ -15,6 +15,7 @@ build: one zip per tool, each split into a folder per ECU family, plus a Univers
     FB16DIT   2014-2020 Levorg 1.6
     FA24DIT   2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)
     FA20_Early  2013-2015 Forester XT (1.5 MB SH7059 ECU)
+    CB18DIT   1.8 DIT, Japanese-market cars from 2020 (MPC5746R ECU): RomRaider and logger only
 Only files tracked by git are packed, so nothing local can leak into a zip. The retired logging patch (tools/logpatch
 and the *_LogPatch logger files, removed after v0.9.5.1-beta) is kept out of the zips should it ever come back.
 notes.md is the zip table followed by the version's CHANGELOG section.
@@ -38,6 +39,8 @@ FAMILIES = [
     ('FB16DIT', '2014–2020 Levorg 1.6'),
     ('FA24DIT', '2022+ WRX, 2023+ Ascent and Legacy / Outback XT (Renesas RH850 ECU)'),
     ('FA20_Early', '2013–2015 Forester XT (1.5 MB SH7059 ECU; calibration IDs AF5…, AF6A…, LF61…, LF6A…, LF7B…)'),
+    ('CB18DIT', 'Japanese-market cars with the 1.8 DIT, 2020 and later (MPC5746R ECU; calibration IDs ADEI…, ADEJ…, ADEK…). '
+                'RomRaider and logger only'),
 ]
 CHECKSUM_TOOLS = ['tools/checksum.py', 'tools/checksum.ps1']
 RR_SUM = {'FA20DIT': 'FA20Sum16', 'FB16DIT': 'FA20Sum16', 'FA24DIT': 'RH850Sum16', 'FA20_Early': 'FA20Sum16'}
@@ -57,10 +60,12 @@ def ecuflash(unit):
 
 def romraider():
     r = 'definitions/romraider/'
-    return {fam: [(r + '%s_RomRaider.xml' % ('FA20DIT' if fam == 'FA20DIT' else fam), None),
+    out = {fam: [(r + '%s_RomRaider.xml' % ('FA20DIT' if fam == 'FA20DIT' else fam), None),
                   (r + 'checksum/%s.java' % RR_SUM[fam], 'checksum/%s.java' % RR_SUM[fam]),
                   (r + 'checksum/com/*/%s.class' % RR_SUM[fam], 'KEEP:' + r)]
             for fam in ('FA20DIT', 'FB16DIT', 'FA24DIT', 'FA20_Early')}
+    out['CB18DIT'] = [(r + 'CB18DIT_RomRaider.xml', None)]     # RomRaider's own checksum code covers this ECU
+    return out
 
 
 def logging():
@@ -69,6 +74,7 @@ def logging():
         'FA20DIT': [('logger/FA20DIT_Logger.xml', None), ('logger/FA24_Early_Logger.xml', None)],
         'FB16DIT': [('logger/FA20DIT_Logger.xml', None)],
         'FA20_Early': [('logger/FA20_Early_Logger.xml', None)],
+        'CB18DIT': [('logger/CB18_Logger_SUBUDS_Experimental.xml', None)],
     }
 
 
@@ -113,10 +119,11 @@ Before every flash, fix and check the checksum with `checksum/checksum.py fix ed
 """,
     'RomRaider': """
 In RomRaider's Definition Manager, add the `*_RomRaider.xml` from your ECU's folder, and keep its `checksum` folder
-next to it (it holds the checksum plug-in RomRaider uses when it saves). The 2019–2022 Ascent and 2020–2022 Legacy / Outback XT
+next to it (it holds the checksum plug-in RomRaider uses when it saves; the CB18DIT file needs none). The 2019–2022 Ascent and 2020–2022 Legacy / Outback XT
 ROMs are in the FA20DIT file.
 
-Before every flash, check the checksum with `checksum/checksum.py verify fixed.bin` (Windows: `checksum.ps1`).
+Before every flash, check the checksum with `checksum/checksum.py verify fixed.bin` (Windows: `checksum.ps1`). The tool
+doesn't cover the CB18DIT ROMs.
 """,
     'Logging': """
 - `SUBUDS/DIT_Logger_SUBUDS.xml`: every SH and RH850 ECU, on a stock ROM, with trouble codes and learned values. It
@@ -124,6 +131,8 @@ Before every flash, check the checksum with `checksum/checksum.py verify fixed.b
 - `FA20DIT/`, `FB16DIT/` and `FA20_Early/`: the stock SSM logger files for RomRaider 1.1.1 (the 1.6 uses the FA20DIT
   file; `FA24_Early_Logger.xml` is the 2019–2022 Ascent's). The Legacy / Outback XT has no SSM: use SUBUDS.
 - FA24DIT (RH850): SUBUDS only.
+- `CB18DIT/CB18_Logger_SUBUDS_Experimental.xml`: SUBUDS for the 1.8 DIT, on its own and experimental: not tested on a
+  car.
 """,
 }
 
@@ -174,10 +183,12 @@ def no_patch(f):
 
 
 def family_rows(files):
-    """family -> number of ROMs (from the Imperial EcuFlash files: one per calibration ID)"""
+    """family -> number of ROMs (from the Imperial EcuFlash files: one per calibration ID; CB18DIT from its RomRaider file)"""
     n = {}
     for fam, pats in ecuflash('Imperial').items():
         n[fam] = len({CALID.search(f).group(1) for f in pick(files, [p for p, _ in pats]) if CALID.search(f)})
+    n['CB18DIT'] = len(re.findall(r'<rom base="CB18DIT_BASE">', open(os.path.join(
+        ROOT, 'definitions/romraider/CB18DIT_RomRaider.xml'), encoding='utf-8').read()))    # RomRaider only
     return n
 
 
@@ -185,13 +196,15 @@ def cmd_build(version, out):
     os.makedirs(out, exist_ok=True)
     files = [f for f in git('ls-files').split('\n')[:-1] if no_patch(f)]
     counts = family_rows(files)
-    fams = '\n'.join('- `%s/`: %s (%d ROMs)' % (f, cars, counts[f]) for f, cars in FAMILIES)
+    famline = {f: '- `%s/`: %s (%d ROMs)' % (f, cars, counts[f]) for f, cars in FAMILIES}
+    fams = '\n'.join(famline.values())
     rows = []
     for kind, (layout, readme) in KINDS.items():
         top = 'subaru-dit-defs_%s_%s' % (version, kind)
         zp = os.path.join(out, top + '.zip')
         start = START.format(version=version, kind=kind, what=WHAT[kind], repo=REPO,
-                             families=fams if kind != 'Logging' else fams + '\n- `SUBUDS/`: all of the above',
+                             families='\n'.join(famline[f] for f in famline if f in layout()) if kind != 'Logging'
+                             else '\n'.join(famline.values()) + '\n- `SUBUDS/`: all of the above except CB18DIT',
                              steps=STEPS[kind.split('-')[0]])
         packed = 0
         with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -234,7 +247,8 @@ def cmd_build(version, out):
     notes = ['Beta: keep a stock read of your ECU and read the README\'s known issues first.', '',
              'Download the zip for the tool you use, or Universal for everything. Inside each, pick the folder for '
              'your ECU: FA20DIT (2014–2021 2.0, and the 2019–2022 Ascent and 2020–2022 Legacy / Outback XT), FB16DIT '
-             '(Levorg 1.6), FA24DIT (2022+ RH850) or FA20_Early (2013–2015 Forester XT). %d ROMs: find your calibration ID in the '
+             '(Levorg 1.6), FA24DIT (2022+ RH850), FA20_Early (2013–2015 Forester XT) or CB18DIT (1.8 DIT, Japanese market; '
+             'RomRaider and logger only). %d ROMs: find your calibration ID in the '
              '[ROM lists](https://github.com/%s#rom-lists) first; a ROM that isn\'t listed isn\'t supported.'
              % (total, REPO), '', '| Contents | Zip |', '|---|---|'] + rows + \
             ['', '## What\'s new', '', section(version), '',

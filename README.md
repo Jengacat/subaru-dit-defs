@@ -1,6 +1,6 @@
 # subaru-dit-defs
 
-RomRaider and EcuFlash definitions, logging tools and a tuning guide for Subaru's Direct-Injected Turbocharged engine ECUs, covering the FA20DIT, FB16DIT and FA24DIT engine platforms. The list of supported ROMs is below.
+RomRaider and EcuFlash definitions, logging tools and a tuning guide for Subaru's Direct-Injected Turbocharged engine ECUs, covering the FA20DIT, FB16DIT and FA24DIT engine platforms. The Japanese-market 1.8 DIT (CB18) has RomRaider definitions and an experimental logger. The list of supported ROMs is below.
 
 The definitions were built from scratch from my own analysis of stock ROMs. No existing community definition was
 used as a source, so table names, scalings and descriptions are my own. Every table in every ROM's definition is
@@ -11,7 +11,8 @@ Across the supported ROMs, each definition averages roughly **1,640 entries**: a
 about 420 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
 depending on the ECU), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
-smaller so far: about 500–600 entries each.
+smaller so far: about 500–600 entries each. The CB18 definitions (1.8 DIT, first release) have about 1,880 entries each,
+plus 356 trouble codes.
 
 > **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
 > ECU.
@@ -26,7 +27,7 @@ folder per ECU family, plus a `START_HERE.md` with the steps:
 | `subaru-dit-defs_<version>_EcuFlash-Imperial.zip` | EcuFlash / FastECU definitions, imperial units |
 | `subaru-dit-defs_<version>_EcuFlash-Metric.zip` | EcuFlash / FastECU definitions, metric units |
 | `subaru-dit-defs_<version>_RomRaider.zip` | RomRaider definitions with their checksum plug-ins |
-| `subaru-dit-defs_<version>_Logging.zip` | RomRaider logger definitions: SUBUDS (every ECU, stock ROM) and the stock SSM files |
+| `subaru-dit-defs_<version>_Logging.zip` | RomRaider logger definitions: SUBUDS (every ECU, stock ROM; the CB18's is separate and experimental) and the stock SSM files |
 | `subaru-dit-defs_<version>_Universal.zip` | All of the above in this repository's layout, with the READMEs, tuning guide and CAN extras |
 
 | Folder | Cars |
@@ -35,6 +36,7 @@ folder per ECU family, plus a `START_HERE.md` with the steps:
 | `FB16DIT/` | 2014–2020 Levorg 1.6 |
 | `FA24DIT/` | 2022+ WRX, 2023+ Ascent and Legacy / Outback XT (RH850 ECU) |
 | `FA20_Early/` | 2013–2015 Forester XT (1.5 MB SH7059 ECU; calibration IDs AF5…, AF6A…, LF61…, LF6A…, LF7B…) |
+| `CB18DIT/` | Japanese-market cars with the 1.8 DIT (CB18), 2020 and later (MPC5746R ECU; calibration IDs ADEI…, ADEJ…, ADEK…). RomRaider and logger only |
 
 The zips are as of their release; this repository always has the newest files (the [changelog](CHANGELOG.md) lists
 what changed).
@@ -51,7 +53,7 @@ included](#whats-included) describes every folder.
    Keep the `checksum/` folder next to the XML files, since that's where RomRaider loads the checksum module from.
    Add `definitions/romraider/FA20DIT_RomRaider.xml` in RomRaider's Definition Manager (for a Levorg 1.6,
    `FB16DIT_RomRaider.xml`; for a 2022+ WRX or a 2023+ Ascent / Legacy / Outback XT, `FA24DIT_RomRaider.xml`, see the [2022+ WRX guide](docs/WRX_2022plus.md); for a
-   2013–2015 Forester XT, `FA20_Early_RomRaider.xml`; the
+   2013–2015 Forester XT, `FA20_Early_RomRaider.xml`; for a Japanese-market 1.8 DIT, `CB18DIT_RomRaider.xml`; the
    Ascent and Legacy XT (FA24 Early) are in the FA20DIT file; having several installed is fine).
 2. Open your ROM. Tables are grouped by purpose (Fueling, Ignition Timing, Boost Control, …) in tuning order.
 3. Set the user level (Settings → User Level) to match what you want to see: **Beginner** and **Intermediate** cover
@@ -66,6 +68,8 @@ this code raises the ECU's fail-safe request; what that request limits isn't dec
 wrong one).
 
 ### Editing with EcuFlash or FastECU
+Neither covers the 1.8 DIT (CB18): edit those ROMs in RomRaider.
+
 Both read the EcuFlash-format files in `definitions/ecuflash/`. Pick a unit system: `Imperial/` (psi, °F, ft-lb, mph)
 or `Metric/` (kPa / MPa, °C, Nm, km/h). You need that folder's base file (`FA20DIT_BASE_EcuFlash.xml`, or
 `FA20DIT_BASE_METRIC_EcuFlash.xml`; for a Levorg 1.6, `FB16DIT_BASE_EcuFlash.xml` or `FB16DIT_BASE_METRIC_EcuFlash.xml`;
@@ -134,6 +138,10 @@ lambda, cams and OCVs, throttle and pedal, switches and more); the other 27 are 
 (base timing, combustion mode, boost error, lambda targets, target torque and more). RomRaider's OBD protocol still logs the standard OBD-II parameters.
 Not tested on a car yet; see [the logger guide](logger/README.md#rh850-ecu-subuds).
 
+The **1.8 DIT (CB18)** has its own SUBUDS file, `logger/CB18_Logger_SUBUDS_Experimental.xml`, with up to 130 parameters,
+trouble codes and learned values on all 25 supported CB18 ROMs. **It is experimental:** every value was read from the
+ROMs, and none has been checked on a car. See [the logger guide](logger/README.md#cb18-18-dit-experimental).
+
 The **logging patch** (an edit to the ROM's SSM table that added the extra parameters) is retired: SUBUDS logs the same
 values and more without changing the ROM. A ROM you patched earlier runs as before, and SUBUDS and the stock files log
 it like any other ROM; the patch's tool, specs and logger files are in [v0.9.5.1-beta](../../releases/tag/v0.9.5.1-beta) if you still need them.
@@ -142,9 +150,9 @@ it like any other ROM; the patch's tool, specs and logger files are in [v0.9.5.1
 
 | Folder | Contents |
 |---|---|
-| `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). `FA20_Early_RomRaider.xml`: the 2013–2015 Forester XT (SH7059 ECU). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
+| `definitions/romraider/` | `FA20DIT_RomRaider.xml`: one file covering every supported 2.0 ROM and the Ascent / Legacy XT (FA24 Early). `FB16DIT_RomRaider.xml`: the same for the Levorg 1.6. `FA24DIT_RomRaider.xml`: the 2022+ WRX and the 2023+ Ascent and Legacy / Outback XT (RH850 ECU). `FA20_Early_RomRaider.xml`: the 2013–2015 Forester XT (SH7059 ECU). `CB18DIT_RomRaider.xml`: the Japanese-market 1.8 DIT (CB18; RomRaider's own checksum code, no plug-in). Each corrects the checksum when you save, with the `checksum/` folder next to it (RomRaider 1.1.1 or later). |
 | `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same EcuFlash definitions in two unit systems (EcuFlash can't switch units itself). Each folder has a base file per engine (every table) plus one small file per ROM; install one of the two. The Ascent / Legacy XT files are `FA24_Early_*`, on top of the FA20DIT base. The RH850 files (`FA24DIT_*`: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) are for FastECU only: EcuFlash can't open those ROMs. The 2013–2015 Forester XT files are `FA20_Early_*`, with their own base. |
-| `logger/` | `DIT_Logger_SUBUDS.xml`: SUBUDS logging for every ROM in the lists (RomRaider 1.2.0 or later; protocols SH725XX and RH850), with trouble codes and learned values. `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6), `FA24_Early_Logger.xml` (the same for the 2019–2022 Ascent; the Legacy / Outback XT has no SSM) and `FA20_Early_Logger.xml` (the 2013–2015 Forester XT). |
+| `logger/` | `DIT_Logger_SUBUDS.xml`: SUBUDS logging for every ROM in the lists (RomRaider 1.2.0 or later; protocols SH725XX and RH850), with trouble codes and learned values. `FA20DIT_Logger.xml` (stock SSM and OBD parameters, trouble codes; also for the Levorg 1.6), `FA24_Early_Logger.xml` (the same for the 2019–2022 Ascent; the Legacy / Outback XT has no SSM) and `FA20_Early_Logger.xml` (the 2013–2015 Forester XT). `CB18_Logger_SUBUDS_Experimental.xml`: SUBUDS for the 1.8 DIT (CB18), experimental and not tested on a car. |
 | `tools/checksum.py`, `tools/checksum.ps1` | Check and fix the ROM checksum of 1.5 MB (2013–2015 Forester XT), 2 MB, 2.5 MB and RH850 (4032 KB: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT) ROMs (Python, or PowerShell for Windows). Needed for 2019+ and 2013–2015 Forester XT ROMs edited in EcuFlash; `verify` checks any file before you flash it ([how to use](tools/README.md#checksum)). |
 | `docs/guide/` | [The tuning guide](docs/guide/README.md): workflows, how the logic works, appendices and a table reference. |
 | `extras/can/` | The CAN dictionary: every frame the ECU receives and sends, for 100 of the 2.0 and 1.6 ROMs (`FA20DIT_CAN_RAM.csv` lists them), with a DBC for CAN tools and each signal's RAM address per ROM. `FA24_Early_CAN.*`: a first pass for the Ascent, which uses different frame IDs. `FA24DIT_CAN.dbc`: the 2022+ WRX (read from the WRX; not checked on the RH850 Ascent and Legacy / Outback XT). |
@@ -643,6 +651,57 @@ The calibration ID is the ROM's identifier, stored in the ROM itself; RomRaider/
 pick the matching definition from it automatically. A ROM with a different ID is **not supported**, even if it is the
 same model year; flashing with a definition for another ID will corrupt the calibration.
 
+<details>
+<summary><b>1.8 DIT, Japanese market (CB18: MPC5746R ECU)</b>: 25 ROMs, software dates 2020–2025 (first release, read the notes below)</summary>
+
+| Vehicle code | Software date | Market | ROM (calibration ID) | Tables & scalars | DTCs |
+|---|---|---|---|---|---|
+| RE7 | 2020-05-27 | Japan | **ADEI200A00G** | 1855 | 356 |
+| EQ3 | 2020-08-26 | Japan | **ADEI400G00G** | 1877 | 356 |
+| RE7 | 2022-03-14 | Japan | **ADEI920a00G** | 1878 | 356 |
+| RE7 | 2023-09-25 | Japan | **ADEI970a00G** | 1888 | 356 |
+| RF6 | 2023-09-25 | Japan | **ADEI970b00G** | 1888 | 356 |
+| EQ3 | 2023-09-11 | Japan | **ADEI970g00G** | 1888 | 356 |
+| RG5 | 2023-09-25 | Japan | **ADEI980K00G** | 1884 | 356 |
+| RF6 | 2024-05-13 | Japan | **ADEI990b00G** | 1879 | 356 |
+| RG5 | 2025-08-06 | Japan | **ADEIC00Ky0G** | 1875 | 356 |
+| RH4 | 2023-10-05 | Japan | **ADEIP01C00G** | 1884 | 356 |
+| RJ3 | 2024-09-18 | Japan | **ADEIS00BA0G** | 1875 | 356 |
+| EP4 | 2021-04-19 | Japan | **ADEJ400H00G** | 1878 | 356 |
+| EP4 | 2021-09-07 | Japan | **ADEJ500H00G** | 1878 | 356 |
+| EP4 | 2022-03-15 | Japan | **ADEJ700h00G** | 1878 | 356 |
+| EP4 | 2023-09-11 | Japan | **ADEJ720h00G** | 1888 | 356 |
+| EP4 | 2024-05-17 | Japan | **ADEJ730h00G** | 1888 | 356 |
+| EM6 | 2023-10-06 | Japan | **ADEJB00E00G** | 1884 | 356 |
+| EP4 | 2023-09-11 | Japan | **ADEJB00H00G** | 1884 | 356 |
+| EN5 | 2023-09-11 | Japan | **ADEJB00L00G** | 1884 | 356 |
+| EM6 | 2024-04-24 | Japan | **ADEJC00E00G** | 1875 | 356 |
+| EP4 | 2024-05-17 | Japan | **ADEJC00H00G** | 1875 | 356 |
+| GA9J | 2023-09-11 | Japan | **ADEK370d00G** | 1883 | 356 |
+| GY2Y | 2023-07-13 | Japan | **ADEK800F00G** | 1870 | 356 |
+| GY2Y | 2024-03-29 | Japan | **ADEKA00F00G** | 1869 | 356 |
+| GX3Y | 2024-08-19 | Japan | **ADEKC00FA0G** | 1869 | 356 |
+
+The vehicle code and the software date are what the ROM itself holds. I don't have a list that ties the codes to models, so
+the models (Levorg, Forester, Outback and others were sold with this engine) are not confirmed.
+
+- **RomRaider only.** Use `CB18DIT_RomRaider.xml`. EcuFlash can't open ROMs of this size (3,984 KB), and there are no
+  FastECU files. RomRaider corrects the checksum when you save, with its own checksum code: no plug-in is needed.
+- **Its own software.** This is a Denso ECU (MPC5746R), not related to the other ECUs here. Every table was read from
+  this ECU's own code on one ROM (ADEI970a00G) and placed on the others by their code. Names follow the other
+  definitions where a table does the same job.
+- **What's covered:** base timing and its compensations, knock control, requested torque and the torque monitor, boost,
+  injection timing, split and rail pressure, target lambda, lean combustion, the NOx catalyst (storage, purge and
+  desulfation), EGR, cams, fuel cut, idle, start and idle stop, component protection and the sensor scalings.
+- **What's left out:** about 690–770 tables per ROM that I haven't identified, and a few whose condition I couldn't
+  read. "(Unused)" tables are at Debug: this software never uses them.
+- **"(Monitor)" tables** are copies the ECU's torque monitor reads. If you raise Requested Torque, raise its monitor
+  copies too, both sets, or the ECU may treat the extra torque as a fault.
+- **Requested Torque** has two maps per drive mode: the plain one applies with the converter not locked up, the
+  "(Converter Lock-Up)" one the rest of the time.
+
+</details>
+
 ### Missing definitions
 
 <details>
@@ -667,7 +726,7 @@ A list of the calibration IDs known for these ECUs, and how each relates to the 
 Every table whose unit depends on the system has both an imperial and a metric scale.
 
 - **RomRaider:** one file with both. Tables open in: engine load in **g/rev** (% available as an alternate scale;
-  100 % = 1.293 g/rev on the 2.0, 1.034 on the 1.6, 1.552 on the 2.4), torque in **ft-lb** (Nm), boost in **psi gauge** (kPa absolute, psia), manifold pressure in
+  100 % = 1.293 g/rev on the 2.0, 1.034 on the 1.6, 1.552 on the 2.4, 1.085 on the 1.8), torque in **ft-lb** (Nm), boost in **psi gauge** (kPa absolute, psia), manifold pressure in
   psia (kPa absolute), rail pressure in **psi** (MPa, kPa), temperatures in **°F** (°C), vehicle speed in **km/h** as
   stored (mph), AFR (λ), timing in degrees BTDC, injector size as flow in g/s. Switch scales from the table's View
   menu. Exception: about 40 tables (mostly coolant-temperature compensations) have a fixed list of temperatures as
@@ -695,6 +754,9 @@ Every table whose unit depends on the system has both an imperial and a metric s
   Its EcuFlash-format files are for FastECU: EcuFlash can't open these ROMs, so edit them in RomRaider or FastECU.
 - **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 500–600
   entries per ROM so far. See the notes under its ROM list.
+- **1.8 DIT (CB18): first release.** Not yet tested on a car: neither an edited ROM nor the logger. The tables were read
+  from the ECU's code, and items I inferred are not all marked. RomRaider's save was tested on all of the ROMs' files
+  only as a file check (the saved file passes the ECU's checksum rule). See the notes under its ROM list.
 - **Ascent files renamed.** The Ascent and Legacy / Outback XT now use the FA24 Early files: their RomRaider
   sections are in `FA20DIT_RomRaider.xml`, and their EcuFlash, logger and CAN files are `FA24_Early_*`. Delete any earlier `FA24DIT_RomRaider.xml` or `FA24DIT_*_EcuFlash.xml` you
   installed for them; those names are the 2022+ WRX's now.
@@ -711,6 +773,7 @@ fine: the ID is inside the file (open it with these definitions, or [submit it](
 | Hitachi SH72543R, 2 MB | 2014–2018 2.0 and 1.6 | 2,097,152 bytes | EcuFlash, with the **2 MB** read setting |
 | Hitachi SH72544R, 2.5 MB | 2019–2021 2.0 and 1.6, and the 2019–2022 Ascent and Legacy / Outback XT (all marked "2.5 MB ECU" in the lists) | 2,621,440 bytes | FastECU (reading tested on a 2020 WRX; tested on a 2020 WRX) |
 | Renesas RH850, 4032 KB | 2022+ WRX, 2023+ Ascent and Legacy / Outback XT | 4,128,768 bytes | FastECU (read-only) |
+| Denso MPC5746R, 3984 KB | Japanese-market 1.8 DIT (CB18) | 4,079,616 bytes | no reading tool tested yet |
 
 **FastECU** (free, open source, works with a Tactrix OpenPort 2.0) has a protocol for each of the newer ECUs, both of
 which I added to the project. They're in FastECU since 0.1.0-beta.7:

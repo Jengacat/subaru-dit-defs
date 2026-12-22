@@ -61,6 +61,34 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | --- | --- | --- |
 | **Injection Timing (Single Injection)** | Intermediate | Main injection angle in normal running (degrees BTDC of compression TDC, larger = earlier), by rpm and load, with one injection per cycle. Replaced by Injection Timing (High Pedal) at high pedal. |
 | **Injection Timing (High Pedal)** | Intermediate | Injection angle used instead of Injection Timing (Single Injection) and its additive while the pedal is at 90 % or more (released below 85 %). |
+| **Multi-Injection Pulse Count (Mode 6, Band 1)** | Intermediate | *Only in some ROMs.* Number of injection pulses in injection mode 6 (normal running) while the coolant band is 1. |
+| **Multi-Injection Pulse Count (Mode 6, Band 2)** | Intermediate | *Only in some ROMs.* Number of injection pulses in injection mode 6 (normal running) while the coolant band is 2. |
+| **Multi-Injection Pulse Count (Mode 6, Band 3)** | Intermediate | *Only in some ROMs.* Number of injection pulses in injection mode 6 (normal running) while the coolant band is 3. |
+| **Multi-Injection Split Share (2 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 1st of 2 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (3 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 1st of 3 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (3 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 2nd of 3 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (4 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 1st of 4 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (4 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 2nd of 4 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (4 Pulses, 3rd, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 3rd of 4 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (5 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 1st of 5 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (5 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 2nd of 5 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (5 Pulses, 3rd, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 3rd of 5 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Split Share (5 Pulses, 4th, Mode 6)** | Intermediate | *Only in some ROMs.* Share of the fuel for the 4th of 5 pulses in injection mode 6; the last pulse gets the rest (100 % minus the earlier shares). |
+| **Multi-Injection Angle (1 Pulse, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 1st of 1 pulse in injection mode 6. |
+| **Multi-Injection Angle (2 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 1st of 2 pulses in injection mode 6. |
+| **Multi-Injection Angle (2 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 2nd of 2 pulses in injection mode 6. |
+| **Multi-Injection Angle (3 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 1st of 3 pulses in injection mode 6. |
+| **Multi-Injection Angle (3 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 2nd of 3 pulses in injection mode 6. |
+| **Multi-Injection Angle (3 Pulses, 3rd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 3rd of 3 pulses in injection mode 6. |
+| **Multi-Injection Angle (4 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 1st of 4 pulses in injection mode 6. |
+| **Multi-Injection Angle (4 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 2nd of 4 pulses in injection mode 6. |
+| **Multi-Injection Angle (4 Pulses, 3rd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 3rd of 4 pulses in injection mode 6. |
+| **Multi-Injection Angle (4 Pulses, 4th, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 4th of 4 pulses in injection mode 6. |
+| **Multi-Injection Angle (5 Pulses, 1st, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 1st of 5 pulses in injection mode 6. |
+| **Multi-Injection Angle (5 Pulses, 2nd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 2nd of 5 pulses in injection mode 6. |
+| **Multi-Injection Angle (5 Pulses, 3rd, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 3rd of 5 pulses in injection mode 6. |
+| **Multi-Injection Angle (5 Pulses, 4th, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 4th of 5 pulses in injection mode 6. |
+| **Multi-Injection Angle (5 Pulses, 5th, Mode 6)** | Intermediate | *Only in some ROMs.* Start angle of the 5th of 5 pulses in injection mode 6. |
 
 ## Fueling / Decel Fuel Cut
 
@@ -69,6 +97,7 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Decel Fuel Cut Delay** | Intermediate | Delay between the closed-pedal decel fuel cut condition being met and cylinders starting to be cut, by coolant and rpm. |
 | **Decel Fuel Cut Resume RPM Adder (Coolant)** | Intermediate | Added to the idle target to set the rpm at which the decel fuel cut ends (and, 200 rpm higher, where it starts), by coolant. Raising it probably ends the cut at a higher rpm. |
 | **Decel Fuel Cut Resume RPM Adder (Low Speed)** | Intermediate | Extra resume-rpm adder for the decel fuel cut below 15 km/h, by coolant. Raising it probably ends the cut at a higher rpm. |
+| **Decel Fuel Cut Resume RPM Adder (A/C, Alternate)** | Intermediate | Resume rpm adder with the A/C on, by a value from the A/C system. Used on calibrations with the coding bit that also selects the duty-controlled radiator fan; others use Decel Fuel Cut Resume RPM Adder (A/C). |
 | **Decel Fuel Cut Staging Time (Gear 1, A/C Off)** | Intermediate | Decel fuel cut staging for gear 1 (and 0) with the A/C off (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
 | **Decel Fuel Cut Staging Time (Gear 1, A/C On)** | Intermediate | Decel fuel cut staging for gear 1 (and 0) with the A/C engaged (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
 | **Decel Fuel Cut Staging Time (Gear 2, A/C Off)** | Intermediate | Decel fuel cut staging for gear 2 with the A/C off (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
@@ -82,6 +111,8 @@ Every Beginner (level 1) and Intermediate (level 2) table, in the definition's f
 | **Decel Fuel Cut Staging Time (Gear 6, A/C Off)** | Intermediate | Decel fuel cut staging for gear 6 (and above) with the A/C off (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
 | **Decel Fuel Cut Staging Time (Gear 6, A/C On)** | Intermediate | Decel fuel cut staging for gear 6 (and above) with the A/C engaged (inferred): for each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. Lower = faster, harsher cut. Values should rise along each row. Manual coding. |
 | **Decel Fuel Cut Staging Time (Neutral)** | Intermediate | Decel fuel cut staging used with the neutral switch on, by vehicle speed: all cylinders are cut at once after this time, instead of the gear tables. |
+| **Decel Fuel Cut Staging Time (CVT, A/C Off)** | Intermediate | Decel fuel cut staging with the A/C off on CVT calibrations: used instead of the gear tables once the transmission has sent no shift request for Decel Fuel Cut CVT Staging Delay. For each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. |
+| **Decel Fuel Cut Staging Time (CVT, A/C On)** | Intermediate | Decel fuel cut staging with the A/C engaged on CVT calibrations: used instead of the gear tables once the transmission has sent no shift request for Decel Fuel Cut CVT Staging Delay. For each rpm band, the times after the cut starts at which 1, 2, 3 and all 4 cylinders are cut. |
 
 ## Ignition Timing / Base & Primary Timing
 

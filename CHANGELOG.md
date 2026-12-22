@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Tuning guide refreshed** for the current definitions (docs/guide): the transmission torque limit that holds the
+  manual cars at the stock peak until raised (chapter 5), tip-in torque shaping and its gear factors (10.2),
+  stationary over-rev protection and gear detection (9.6), the aggressive-throttle fuel target (6.5), knock channels,
+  background floor and the DAM key-on reset (7, 16), surge damping arming (10.3), the decel fuel cut settings (10.5),
+  cruise set-speed tables (10.9), radiator fan and charging (10.12), the torque monitor cross-check switch (1.7) and
+  the 1.6 multi-injection tables (1.10). Every screenshot is re-rendered.
+
 ## v0.9.11-beta (2026-12-21)
 
 - **New settings**, on the 2.0 DIT, 1.6 DIT and FA24 Early definitions:

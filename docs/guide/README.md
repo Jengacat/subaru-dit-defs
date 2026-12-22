@@ -11,6 +11,11 @@ ROM's calibration may differ, so check it in the editor.
 
 Treat stock values and behaviour as the starting point and confirm changes with logs.
 
+*Last refreshed 2026-12-21, for the v0.9.11-beta definitions:* the transmission torque limit, tip-in torque shaping,
+stationary over-rev protection and gear detection, the aggressive-throttle fuel target, knock channels and the DAM
+key-on reset, surge damping arming, the decel fuel cut settings, cruise set-speed tables, and the radiator fan and
+charging (chapter 10.12). Screenshots are re-rendered from the current definitions.
+
 ## Part I – Before you tune
 
 - [1. How this ECU makes power decisions](C01.md)

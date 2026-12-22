@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.9.11-beta (2026-12-21)
+
+- **New settings**, on the 2.0 DIT, 1.6 DIT and FA24 Early definitions:
+  - **Cruise control:** the set-speed step per press and while a switch is held, the stepped set-speed mode, the
+    minimum set speed, the speed window in which cruise can be engaged, the cancel speed with the meter cruise
+    option, a pedal-equivalent limit by speed, how fast the target follows a raised set speed, the ramp while
+    coasting down and the first-press offsets, and the default runaway-acceleration threshold (Vehicle Functions,
+    Cruise Control).
+  - **Knock:** the background floor per cylinder and channel (Knock Detection), the per-channel knock switches, and
+    the surge damping trigger times.
+  - **Idle:** alternate idle speed targets for post-start and warm-up drive-off (Debug).
+  - More exhaust temperature model tables (standstill high-load versions).
+- **1.6 DIT:** the multi-injection settings (pulse count, angles and split shares).
+- **FA24 Early:** wastegate position on mode change; the CAN torque pairs are named by EGR instead of DAM.
+- **Checksum:** every ROM in the RomRaider files now carries RomRaider's checksum element, so RomRaider corrects the
+  checksum when you save (RomRaider 1.1.1 or later, with the checksum folder next to the definition file).
+- **Debug descriptions** now read the same on every ROM.
+
 ## v0.9.10.1-beta (2026-12-20)
 
 - **Renamed:** *Closed Loop Target Override* is now **Fuel Target (Aggressive Throttle)**. It's the closed-loop fuel

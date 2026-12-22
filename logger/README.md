@@ -7,8 +7,6 @@ own logger protocol, RH850 ([below](#rh850-ecu-subuds)).
 
 ## Which file do I use?
 
-| Your car | Your ROM | Use |
-|---|---|---|
 Every file works with a stock or tuned ROM; nothing needs patching. Use **RomRaider 1.2.0** or later.
 
 | Your car | Use |
@@ -27,7 +25,7 @@ SH725XX or RH850) under Settings → Logger Protocol. RomRaider logs one protoco
 * **SSM** (the default): 46 parameters. Besides the basics (rpm, load, boost, timing, temperatures, A/F), these
   include DAM, the A/F sensor reading, injector pulse width, fan, purge and alternator duty, EGR valve position and the
   cam-timing solenoid currents.
-* **DTC tab**: 157 trouble codes, each shown as pending (failed this drive) or stored. The other 74 codes in the 2.0
+* **DTC tab**: 233 trouble codes, each shown as pending (failed this drive) or stored. The other 79 codes in the 2.0
   and 1.6 code lists can't be read over SSM; SUBUDS reads every code (below).
 * **OBD**: 32 standard OBD-II parameters. This is the only stock way to see **actual fuel rail pressure**, and it also
   gives the commanded A/F and oil temperature. OBD updates more slowly than SSM.
@@ -134,7 +132,7 @@ the supported calibrations, it still connects, but no parameters show up; nothin
 Protocol SH725XX. Not tried on a car yet.
 
 * **Read Codes** (Tools menu, as usual) asks the ECU for its trouble codes with one standard UDS request. It works on a
-  stock ROM and shows every code the ECU has set, as pending or stored. The file lists 253 codes, every code in the
+  stock ROM and shows every code the ECU has set, as pending or stored. The file lists 327 codes, every code in the
   2.0, 1.6, Ascent, Legacy / Outback XT and 2013–2015 Forester XT code lists, so one list fits every ROM; a code your ROM doesn't have just never shows.
 * **Learning Table Values** (Tools menu) reads the learned values straight from the ECU's memory:
   * fine learning knock correction, the whole table: 35 cells, 7 rpm bands x 5 load bands, in degrees;
@@ -177,7 +175,7 @@ timing actually fired, combustion mode, target boost (table), boost error, boost
 feed-forward position, the closed-loop target, measured lambda and lambda error, the open-loop target, filtered
 wideband lambda, injector pulse width and latency, fuel rail pressure as the injection uses it, target torque,
 requested torque after limits, boost target torque, full-load reference torque, engine load, gear, EGR rate and idle
-speed error. Their addresses were found in each ROM's own code, matched to the 2023 WRX where they were read. 22 of
+speed error. Their addresses were found in each ROM's own code, matched to the 2023 WRX where they were read. 21 of
 them cover all 36 ROMs; six are missing on some, mostly the 2022 WRX (its description says how many ECUs each one
 covers).
 

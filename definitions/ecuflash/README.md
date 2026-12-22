@@ -4,8 +4,8 @@ EcuFlash shows each table in one unit, so the definitions come in two sets with 
 
 | Folder | Base file | Units |
 |---|---|---|
-| `Imperial/` | `FA20DIT_BASE_EcuFlash.xml` (plus `FA24_Early_BASE_EcuFlash.xml` for the Ascent / Legacy XT), `FB16DIT_BASE_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_EcuFlash.xml` (2022+ WRX), `FA20_Early_BASE_EcuFlash.xml` (2013–2015 Forester XT) | psi (gauge for boost), psia, °F, ft-lb, mph |
-| `Metric/` | `FA20DIT_BASE_METRIC_EcuFlash.xml` (plus `FA24_Early_BASE_METRIC_EcuFlash.xml`), `FB16DIT_BASE_METRIC_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_METRIC_EcuFlash.xml` (2022+ WRX), `FA20_Early_BASE_METRIC_EcuFlash.xml` (2013–2015 Forester XT) | kPa (absolute for boost and manifold pressure), MPa (rail pressure), °C, Nm, km/h |
+| `Imperial/` | `FA20DIT_BASE_EcuFlash.xml` (plus `FA24_Early_BASE_EcuFlash.xml` for the Ascent / Legacy XT), `FB16DIT_BASE_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_EcuFlash.xml` (RH850 ECU: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT), `FA20_Early_BASE_EcuFlash.xml` (2013–2015 Forester XT) | psi (gauge for boost), psia, °F, ft-lb, mph |
+| `Metric/` | `FA20DIT_BASE_METRIC_EcuFlash.xml` (plus `FA24_Early_BASE_METRIC_EcuFlash.xml`), `FB16DIT_BASE_METRIC_EcuFlash.xml` (Levorg 1.6), `FA24DIT_BASE_METRIC_EcuFlash.xml` (RH850 ECU), `FA20_Early_BASE_METRIC_EcuFlash.xml` (2013–2015 Forester XT) | kPa (absolute for boost and manifold pressure), MPa (rail pressure), °C, Nm, km/h |
 
 **Ascent and Legacy / Outback XT (FA24 Early):** their ROM files (`FA24_Early_LT8…`, `FA24_Early_LG7…`) include
 `FA24_Early_BASE_EcuFlash.xml`, which includes `FA20DIT_BASE_EcuFlash.xml`: install both base files. EcuFlash and
@@ -18,13 +18,13 @@ checksum tool on every edited ROM before flashing.
 
 **FastECU** reads these EcuFlash files too, and shows the same values as EcuFlash. On the 2019+ (2.5 MB) ROMs the flash method is
 FastECU's 2.5 MB protocol (`sub_ecu_hitachi_sh72544r_can_2_5mb`), so FastECU picks it and corrects the checksum on
-save (its current source); EcuFlash shows that name under ROM Info and otherwise works as before.
+save (0.1.0-beta.7 or later); EcuFlash shows that name under ROM Info and otherwise works as before.
 
 Units both systems use (g/rev, RPM, %, AFR, degrees, g/s) are the same in both. **Install one set only:** the ROM
 files in both have the same IDs, and EcuFlash would load whichever it finds first.
 
 In each set a base file defines every table once (one base for the 2.0 ROMs, one for the Levorg 1.6 ROMs, one for the
-2022+ WRX, and `FA24_Early_BASE` adding the Ascent's differences to the 2.0 base); each ROM has a small file named by
+RH850 ECU, and `FA24_Early_BASE` adding the Ascent's differences to the 2.0 base); each ROM has a small file named by
 calibration ID (`FA20DIT_<calibration ID>_EcuFlash.xml`, `FB16DIT_…`, `FA24_Early_…` or `FA24DIT_…`) that gives that
 ROM's addresses and whatever differs. EcuFlash picks the ROM
 file by the ID inside your ROM, and the ROM file pulls in the base.
@@ -60,13 +60,13 @@ first.
 
 Writing to the ECU with EcuFlash has not been tested on this ECU yet.
 
-## 2022+ WRX (FA24DIT files): for FastECU only
+## RH850 ECU (FA24DIT files): for FastECU only
 
 `FA24DIT_BASE_EcuFlash.xml` (Metric: `FA24DIT_BASE_METRIC_EcuFlash.xml`) plus `FA24DIT_<calibration ID>_EcuFlash.xml`
-for each supported 2022+ WRX ROM (the list is in the main README).
+for each supported RH850 ROM: 2022+ WRX, 2023+ Ascent and Legacy / Outback XT (the lists are in the main README).
 
 **These files are for FastECU only.** FastECU opens the full 4032 KB image with them (set its EcuFlash definitions
-folder to `Imperial/` or `Metric/`), and built from its current source (not a release yet) it also corrects the checksum
+folder to `Imperial/` or `Metric/`), and from 0.1.0-beta.7 it also corrects the checksum
 on save ([miikasyvanen/FastECU#166](https://github.com/miikasyvanen/FastECU/pull/166)). EcuFlash itself can't open
 these ROMs: it only opens a ROM through one of its built-in memory models, and none is the size of these images (the
 full image gives "Unknown ROM Image"). Edit them in FastECU or RomRaider. DTCs show one table per code (enabled or

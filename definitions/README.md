@@ -1,12 +1,11 @@
 # Definitions
 
-Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs, and the 2013–2015 Forester XT (FA20 Early) (see the [supported ROMs](../README.md#supported-roms)
-lists).
+Table definitions for the supported FA20DIT, FB16DIT and FA24DIT ROMs, and the 2013–2015 Forester XT (FA20 Early) (see the [ROM lists](../README.md#rom-lists)).
 
 | Folder | For | Files |
 |---|---|---|
-| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, `FA24DIT_RomRaider.xml` the 2022+ WRX, and `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT. All four correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
-| [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets: a base file per engine plus one file per ROM, named by calibration ID (the Ascent / Legacy XT files are `FA24_Early_*`, with a second base, `FA24_Early_BASE`, on top of the FA20DIT one; the 2022+ WRX files are made for FastECU; the 2013–2015 Forester XT files are `FA20_Early_*`, with their own base). Also `read_subaruhitachish72544.xml`, a read template for the 2.5 MB (2019+) ECUs (untested; see the [main README](../README.md#reading-your-ecu)). |
+| [`romraider/`](romraider/) | RomRaider | `FA20DIT_RomRaider.xml` covers every supported 2.0 ROM, `FB16DIT_RomRaider.xml` every supported Levorg 1.6 ROM, the Ascent and Legacy / Outback XT (FA24 Early) inside the FA20DIT file, `FA24DIT_RomRaider.xml` the RH850 ECU (2022+ WRX, 2023+ Ascent and Legacy / Outback XT), and `FA20_Early_RomRaider.xml` the 2013–2015 Forester XT. All four correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
+| [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets: a base file per engine plus one file per ROM, named by calibration ID (the Ascent / Legacy XT files are `FA24_Early_*`, with a second base, `FA24_Early_BASE`, on top of the FA20DIT one; the RH850 files (`FA24DIT_*`) are made for FastECU; the 2013–2015 Forester XT files are `FA20_Early_*`, with their own base). Also `read_subaruhitachish72544.xml`, a read template for the 2.5 MB (2019+) ECUs (untested; see the [main README](../README.md#reading-your-ecu)). |
 
 Both carry the same tables, scalings and descriptions. Each table has a plain-English summary first and the detail
 after it, and tables are grouped by purpose in tuning order. The descriptions say what the ECU does with a table, not
@@ -15,20 +14,19 @@ what a particular car's calibration holds: stock values differ between markets, 
 EcuFlash corrects this ECU's checksum on save for 2 MB ROMs, and RomRaider 1.1.1 or later does for every ROM (see the
 [RomRaider README](romraider/)). For every 2.5 MB ROM edited in EcuFlash, run
 [`tools/checksum.py`](../tools/) or `tools/checksum.ps1` before flashing; the same goes for every 2013–2015 Forester XT ROM
-edited in EcuFlash. The 2022+ WRX has its own rule and its own options; see
+edited in EcuFlash. The RH850 ECU has its own rule and its own options; see
 [2022+ WRX: what's different](../docs/WRX_2022plus.md).
 
 ## Notes on individual ROMs
 
 *2019 Levorg STI (LF9F000R):* this is the first 2019+ ROM (Hitachi SH72544R, 2.5 MB). The calibration is almost the
-same as the 2018 WRX S4's, but the code and layout are new, so check it carefully. Logging (SSM, OBD, the logging
-patch) and the CAN dictionary cover it too. Four of its trouble codes sit where other ROMs have P0244, P0451, P0452
+same as the 2018 WRX S4's, but the code and layout are new, so check it carefully. Logging (SSM, OBD and SUBUDS) and the CAN
+dictionary cover it too. Four of its trouble codes sit where other ROMs have P0244, P0451, P0452
 and P0453, so in the logger's DTC tab those four names also give its code. EcuFlash can't correct its checksum: use
-the checksum tool. Writing a 2.5 MB ECU isn't supported by any open tool yet; see
-[Reading your ECU](../README.md#reading-your-ecu).
+the checksum tool. For reading and writing a 2.5 MB ECU, see [Reading your ECU](../README.md#reading-your-ecu).
 
 The 2019–2021 WRX ROMs (LF9D…, LF9G…, LF9K…) are 2.5 MB ECUs: EcuFlash can't correct their checksum
-(use the checksum tool), and no open tool writes those ECUs yet.
+(use the checksum tool or FastECU).
 
 *User levels differ between ROMs:* a table that a ROM's own calibration switches off is at the Debug level in that
 ROM and at Advanced in a ROM that uses it.
@@ -36,11 +34,11 @@ ROM and at Advanced in a ROM that uses it.
 *Partial ports:* LF78001H, LF78002H and the LV9N ROMs have fewer tables than the WRX ROMs; tables I could not place with
 confidence are left out rather than guessed.
 
-*2022+ WRX (FA24DIT files, RH850: LHBHB10B, LHBKC40M, LHBP400b, LHBT210V):* a new ECU (Renesas RH850/E1M-S2) with new
+*2022+ WRX and 2023+ Ascent and Legacy / Outback XT (FA24DIT files, RH850 ECU):* a new ECU (Renesas RH850/E1M-S2) with new
 software, so these definitions are not a port of the SH ones. I placed every table from these ROMs' own code; where
 a table does the same job as one in the Ascent definition, it carries that table's name, folder, user level and
-description. The 2023 ROM is the reference; the 2022, 2024 and CVT ROMs were placed from it table by table and
-checked against their own code. Things worth knowing before you edit:
+description. The 2023 WRX 6MT ROM (LHBKC40M) is the reference; every other RH850 ROM was placed from it table by table and checked
+against its own code. Things worth knowing before you edit:
 
 - **User levels.** Levels 1–4 are normal tuning tables. Debug holds alternates the ECU only selects under a
   calibration switch, tables of code paths the ROM's coding doesn't use (the other transmission, for example), and
@@ -75,7 +73,7 @@ checked against their own code. Things worth knowing before you edit:
 - **Injection timing** (Fueling // Injection Timing) is in degrees before compression TDC, larger = earlier. The
   units follow the Ascent's injection-angle code, which this ECU's scheduler matches, but they are not confirmed on a
   car: change them in small steps while logging.
-- **DTCs.** One switch per code (254 on 2022, 312 on the others). Clearing one stops that code from setting or being
+- **DTCs.** One switch per code (254 on the 2022 WRX, 311 or 312 on the others). Clearing one stops that code from setting or being
   reported; its monitor still runs. Names follow the Ascent definition where the code is the same; some codes have
   no name yet and show their code only.
 

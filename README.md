@@ -7,11 +7,11 @@ used as a source, so table names, scalings and descriptions are my own. Every ta
 placed from that ROM's own code. Every table also carries
 a plain-English summary and a description of what the ECU does with it.
 
-Across the supported ROMs, each definition averages roughly **1,670 entries**: about 1,250 maps and curves and
-about 420 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
+Across the supported ROMs, each definition averages roughly **1,930 entries**: about 1,310 maps and curves and
+about 620 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
 depending on the ECU), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
-smaller so far: about 500–600 entries each. The CB18 definitions (1.8 DIT, first release) have about 2,000 entries each,
+smaller so far: about 640–770 entries each. The CB18 definitions (1.8 DIT, first release) have about 2,000 entries each,
 plus 356 trouble codes.
 
 > **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
@@ -171,105 +171,105 @@ were later replaced by an update, or are builds that Subaru's update database do
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| WRX (early software) | 2015 | 6MT | Australia | **LV9N100F** | 1575 | 222 |
-| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N002I** | 1573 | 222 |
-| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N300F** | 1602 | 222 |
-| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N300I** | 1602 | 222 |
-| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N301F** | 1616 | 222 |
-| WRX (early software) | 2015 | 6MT | Gulf (GCC) | **LV9N101I** | 1575 | 222 |
-| WRX | 2015 | 6MT | Middle East | **LF75301P** | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75200S** | 1629 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75300S** | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75400S** | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75402S** | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75403S** | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LF75404S** ★ | 1656 | 226 |
-| WRX | 2015 | 6MT | USA | **LV9H000D** | 1458 | 222 |
-| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N101F** | 1575 | 222 |
-| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302F** ★ | 1616 | 222 |
-| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302I** ★ | 1616 | 222 |
-| WRX | 2015 | CVT | Canada | **LF75200T** | 1629 | 226 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N001E** | 1573 | 222 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N101G** | 1575 | 222 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N101H** | 1575 | 222 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N300E** | 1602 | 222 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N300H** | 1602 | 222 |
-| WRX (early software) | 2015 | CVT | Europe / General | **LV9N301E** | 1616 | 222 |
-| WRX | 2015 | CVT | USA | **LF75300T** | 1656 | 226 |
-| WRX | 2015 | CVT | USA | **LF75402T** | 1656 | 226 |
-| WRX | 2015 | CVT | USA | **LF75403T** | 1656 | 226 |
-| WRX | 2015 | CVT | USA | **LF75500T** ★ | 1656 | 226 |
-| WRX (early software) | 2015 | CVT | USA | **LV9N101C** | 1575 | 222 |
-| WRX | 2015–2016 (not stated) | CVT | not confirmed | **LF75300L** | 1656 | 226 |
-| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302E** ★ | 1616 | 222 |
-| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302G** ★ | 1616 | 222 |
-| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302H** ★ | 1616 | 222 |
-| WRX (early software) | 2015 | not confirmed | not confirmed | **LV9N002E** | 1575 | 222 |
-| WRX | 2016 | 6MT | Europe / General | **LF75300K** | 1656 | 226 |
-| WRX | 2016 | 6MT | Europe / General | **LF75300M** | 1656 | 226 |
-| WRX | 2016 | 6MT | Europe / General | **LF75400K** | 1656 | 226 |
-| WRX | 2016 (supplied as 2014) | 6MT | Middle East | **LF75401P** ★ | 1656 | 226 |
-| WRX | 2016 | 6MT | Singapore | **LF75301K** | 1656 | 226 |
-| WRX | 2016 | 6MT | USA | **LF75402H** | 1656 | 226 |
-| WRX | 2016 | 6MT | USA | **LF75404H** ★ | 1656 | 226 |
-| WRX | 2016 | 6MT | not confirmed | **LF75300H** | 1656 | 226 |
-| WRX | 2016 | 6MT | not confirmed | **LF75401K** ★ | 1656 | 226 |
-| WRX | 2016 | 6MT | not confirmed | **LF75401M** ★ | 1656 | 226 |
-| WRX | 2016 | CVT | Europe / General | **LF75300J** | 1656 | 226 |
-| WRX | 2016 | CVT | Europe / General | **LF75301J** | 1656 | 226 |
-| WRX | 2016 | CVT | Europe / General | **LF75301L** | 1656 | 226 |
-| WRX | 2016 | CVT | Europe / General | **LF75400N** | 1656 | 226 |
-| WRX | 2016 | CVT | USA | **LF75300G** | 1656 | 226 |
-| WRX | 2016 | CVT | USA | **LF75401G** | 1656 | 226 |
-| WRX | 2016 | CVT | USA | **LF75403G** | 1656 | 226 |
-| WRX | 2016 | CVT | USA | **LF75500G** ★ | 1656 | 226 |
-| WRX | 2016 | CVT | not confirmed | **LF75401J** ★ | 1656 | 226 |
-| WRX | 2016 | CVT | not confirmed | **LF75401L** ★ | 1656 | 226 |
-| WRX | 2016 | CVT | not confirmed | **LF75401N** ★ | 1656 | 226 |
-| WRX | 2017 | 6MT | Europe / General | **LF79001R** | 1672 | 228 |
-| WRX | 2017 | 6MT | Europe / General | **LF9C000R** | 1712 | 228 |
-| WRX | 2017 | 6MT | USA | **LF79101P** | 1686 | 228 |
-| WRX | 2017 | 6MT | USA | **LF79103P** ★ | 1686 | 228 |
-| WRX | 2017 | 6MT | not confirmed | **LF79002P** | 1672 | 228 |
-| WRX | 2017 | 6MT | not confirmed | **LF79100R** ★ | 1686 | 228 |
-| WRX | 2017 | 6MT | not confirmed | **LF9C100M** ★ | 1712 | 228 |
-| WRX | 2017 | 6MT | not confirmed | **LF9C100R** ★ | 1712 | 228 |
-| WRX | 2017 | 6MT | not confirmed | **LF9C100X** ★ | 1712 | 228 |
-| WRX | 2017 | 6MT (later revision) | not confirmed | **LF79100P** | 1686 | 228 |
-| WRX | 2017 | CVT | Europe / General | **LF79002Q** | 1672 | 228 |
-| WRX | 2017 | CVT | USA | **LF79002N** | 1672 | 228 |
-| WRX | 2017 | CVT | USA | **LF79102N** | 1686 | 228 |
-| WRX | 2017 | CVT | USA | **LF79110N** ★ | 1686 | 228 |
-| WRX | 2017 | CVT | not confirmed | **LF79100N** | 1686 | 228 |
-| WRX | 2017 | CVT | not confirmed | **LF79100Q** ★ | 1686 | 228 |
-| WRX | 2018 | 6MT | USA | **LF9C001P** | 1712 | 228 |
-| WRX | 2018 | 6MT | USA | **LF9C101P** | 1712 | 228 |
-| WRX | 2018 | 6MT | USA | **LF9C102P** ★ | 1712 | 228 |
-| WRX | 2018 | 6MT | not confirmed | **LF9C100P** | 1712 | 228 |
-| WRX | 2018 | CVT | USA | **LF9C001N** | 1712 | 228 |
-| WRX | 2018 | CVT | USA | **LF9C002N** | 1712 | 228 |
-| WRX | 2018 | CVT | USA | **LF9C200N** ★ | 1712 | 228 |
-| WRX | 2019 (2.5 MB ECU) | 6MT | USA | **LF9D010h** | 1624 | 229 |
-| WRX | 2019 (2.5 MB ECU) | 6MT | USA | **LF9D012h** ★ | 1666 | 229 |
-| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D010g** | 1734 | 229 |
-| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D011g** | 1734 | 229 |
-| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D030g** ★ | 1728 | 229 |
-| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G001T** | 1755 | 231 |
-| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G002T** | 1755 | 231 |
-| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G003T** ★ | 1755 | 231 |
-| WRX | 2020 (2.5 MB ECU) | CVT | USA | **LF9G002S** ★ | 1755 | 231 |
-| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9J001E** | 1755 | 231 |
-| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9K000E** ★ | 1755 | 231 |
-| WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9J000D** | 1755 | 231 |
-| WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9K000D** ★ | 1755 | 231 |
-| WRX S4 | 2015 | CVT | Japan | **LF75300F** | 1656 | 226 |
-| WRX S4 (early software) | 2015 | CVT | Japan | **LV9N100B** | 1575 | 222 |
-| WRX S4 | 2018 | CVT | Japan | **LF9C001K** | 1712 | 228 |
-| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79001M** | 1672 | 228 |
-| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79100M** | 1686 | 228 |
-| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79101L** | 1686 | 228 |
-| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79101M** | 1686 | 228 |
-| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LV9N301B** | 1616 | 222 |
+| WRX (early software) | 2015 | 6MT | Australia | **LV9N100F** | 1876 | 222 |
+| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N002I** | 1874 | 222 |
+| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N300F** | 1900 | 222 |
+| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N300I** | 1900 | 222 |
+| WRX (early software) | 2015 | 6MT | Europe / General | **LV9N301F** | 1917 | 222 |
+| WRX (early software) | 2015 | 6MT | Gulf (GCC) | **LV9N101I** | 1876 | 222 |
+| WRX | 2015 | 6MT | Middle East | **LF75301P** | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75200S** | 1937 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75300S** | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75400S** | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75402S** | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75403S** | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LF75404S** ★ | 1964 | 226 |
+| WRX | 2015 | 6MT | USA | **LV9H000D** | 1758 | 222 |
+| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N101F** | 1876 | 222 |
+| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302F** ★ | 1917 | 222 |
+| WRX (early software) | 2015 | 6MT | not confirmed | **LV9N302I** ★ | 1917 | 222 |
+| WRX | 2015 | CVT | Canada | **LF75200T** | 1937 | 226 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N001E** | 1874 | 222 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N101G** | 1876 | 222 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N101H** | 1876 | 222 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N300E** | 1900 | 222 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N300H** | 1900 | 222 |
+| WRX (early software) | 2015 | CVT | Europe / General | **LV9N301E** | 1917 | 222 |
+| WRX | 2015 | CVT | USA | **LF75300T** | 1964 | 226 |
+| WRX | 2015 | CVT | USA | **LF75402T** | 1964 | 226 |
+| WRX | 2015 | CVT | USA | **LF75403T** | 1964 | 226 |
+| WRX | 2015 | CVT | USA | **LF75500T** ★ | 1964 | 226 |
+| WRX (early software) | 2015 | CVT | USA | **LV9N101C** | 1876 | 222 |
+| WRX | 2015–2016 (not stated) | CVT | not confirmed | **LF75300L** | 1964 | 226 |
+| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302E** ★ | 1917 | 222 |
+| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302G** ★ | 1917 | 222 |
+| WRX (early software) | 2015 | CVT | not confirmed | **LV9N302H** ★ | 1917 | 222 |
+| WRX (early software) | 2015 | not confirmed | not confirmed | **LV9N002E** | 1876 | 222 |
+| WRX | 2016 | 6MT | Europe / General | **LF75300K** | 1964 | 226 |
+| WRX | 2016 | 6MT | Europe / General | **LF75300M** | 1964 | 226 |
+| WRX | 2016 | 6MT | Europe / General | **LF75400K** | 1964 | 226 |
+| WRX | 2016 (supplied as 2014) | 6MT | Middle East | **LF75401P** ★ | 1964 | 226 |
+| WRX | 2016 | 6MT | Singapore | **LF75301K** | 1964 | 226 |
+| WRX | 2016 | 6MT | USA | **LF75402H** | 1964 | 226 |
+| WRX | 2016 | 6MT | USA | **LF75404H** ★ | 1964 | 226 |
+| WRX | 2016 | 6MT | not confirmed | **LF75300H** | 1964 | 226 |
+| WRX | 2016 | 6MT | not confirmed | **LF75401K** ★ | 1964 | 226 |
+| WRX | 2016 | 6MT | not confirmed | **LF75401M** ★ | 1964 | 226 |
+| WRX | 2016 | CVT | Europe / General | **LF75300J** | 1964 | 226 |
+| WRX | 2016 | CVT | Europe / General | **LF75301J** | 1964 | 226 |
+| WRX | 2016 | CVT | Europe / General | **LF75301L** | 1964 | 226 |
+| WRX | 2016 | CVT | Europe / General | **LF75400N** | 1964 | 226 |
+| WRX | 2016 | CVT | USA | **LF75300G** | 1964 | 226 |
+| WRX | 2016 | CVT | USA | **LF75401G** | 1964 | 226 |
+| WRX | 2016 | CVT | USA | **LF75403G** | 1964 | 226 |
+| WRX | 2016 | CVT | USA | **LF75500G** ★ | 1964 | 226 |
+| WRX | 2016 | CVT | not confirmed | **LF75401J** ★ | 1964 | 226 |
+| WRX | 2016 | CVT | not confirmed | **LF75401L** ★ | 1964 | 226 |
+| WRX | 2016 | CVT | not confirmed | **LF75401N** ★ | 1964 | 226 |
+| WRX | 2017 | 6MT | Europe / General | **LF79001R** | 1979 | 228 |
+| WRX | 2017 | 6MT | Europe / General | **LF9C000R** | 2019 | 228 |
+| WRX | 2017 | 6MT | USA | **LF79101P** | 1993 | 228 |
+| WRX | 2017 | 6MT | USA | **LF79103P** ★ | 1993 | 228 |
+| WRX | 2017 | 6MT | not confirmed | **LF79002P** | 1979 | 228 |
+| WRX | 2017 | 6MT | not confirmed | **LF79100R** ★ | 1993 | 228 |
+| WRX | 2017 | 6MT | not confirmed | **LF9C100M** ★ | 2019 | 228 |
+| WRX | 2017 | 6MT | not confirmed | **LF9C100R** ★ | 2019 | 228 |
+| WRX | 2017 | 6MT | not confirmed | **LF9C100X** ★ | 2019 | 228 |
+| WRX | 2017 | 6MT (later revision) | not confirmed | **LF79100P** | 1993 | 228 |
+| WRX | 2017 | CVT | Europe / General | **LF79002Q** | 1979 | 228 |
+| WRX | 2017 | CVT | USA | **LF79002N** | 1979 | 228 |
+| WRX | 2017 | CVT | USA | **LF79102N** | 1993 | 228 |
+| WRX | 2017 | CVT | USA | **LF79110N** ★ | 1993 | 228 |
+| WRX | 2017 | CVT | not confirmed | **LF79100N** | 1993 | 228 |
+| WRX | 2017 | CVT | not confirmed | **LF79100Q** ★ | 1993 | 228 |
+| WRX | 2018 | 6MT | USA | **LF9C001P** | 1979 | 228 |
+| WRX | 2018 | 6MT | USA | **LF9C101P** | 2019 | 228 |
+| WRX | 2018 | 6MT | USA | **LF9C102P** ★ | 2019 | 228 |
+| WRX | 2018 | 6MT | not confirmed | **LF9C100P** | 2019 | 228 |
+| WRX | 2018 | CVT | USA | **LF9C001N** | 2019 | 228 |
+| WRX | 2018 | CVT | USA | **LF9C002N** | 2019 | 228 |
+| WRX | 2018 | CVT | USA | **LF9C200N** ★ | 2019 | 228 |
+| WRX | 2019 (2.5 MB ECU) | 6MT | USA | **LF9D010h** | 1931 | 229 |
+| WRX | 2019 (2.5 MB ECU) | 6MT | USA | **LF9D012h** ★ | 1973 | 229 |
+| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D010g** | 2041 | 229 |
+| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D011g** | 2041 | 229 |
+| WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D030g** ★ | 2035 | 229 |
+| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G001T** | 2050 | 231 |
+| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G002T** | 2050 | 231 |
+| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G003T** ★ | 2050 | 231 |
+| WRX | 2020 (2.5 MB ECU) | CVT | USA | **LF9G002S** ★ | 2050 | 231 |
+| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9J001E** | 2056 | 231 |
+| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9K000E** ★ | 2056 | 231 |
+| WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9J000D** | 2050 | 231 |
+| WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9K000D** ★ | 2050 | 231 |
+| WRX S4 | 2015 | CVT | Japan | **LF75300F** | 1964 | 226 |
+| WRX S4 (early software) | 2015 | CVT | Japan | **LV9N100B** | 1876 | 222 |
+| WRX S4 | 2018 | CVT | Japan | **LF9C001K** | 1979 | 228 |
+| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79001M** | 1979 | 228 |
+| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79100M** | 1993 | 228 |
+| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79101L** | 1993 | 228 |
+| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79101M** | 1993 | 228 |
+| WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LV9N301B** | 1917 | 222 |
 
 </details>
 
@@ -322,38 +322,38 @@ This ECU has no SSM logging over CAN; it logs through SUBUDS (protocol RH850), s
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Forester XT (early software; briefly also the WRX CVT) — *outdated* | early 2015 | CVT | USA | **LV9N000C** | 1575 | 222 |
-| Forester XT | 2016 (supplied as 2017) | CVT | Australia | **LF78002H** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | Europe / General | **LF78000D** | 1663 | 227 |
-| Forester XT | 2016 | CVT | Europe / General | **LF78000F** | 1663 | 227 |
-| Forester XT | 2016 | CVT | Europe / General | **LF78001E** | 1663 | 227 |
-| Forester XT | 2016 | CVT | Europe / General | **LF78001G** | 1663 | 227 |
-| Forester XT | 2016 | CVT | Europe / General | **LF78001Z** | 1663 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78001F** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78002D** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78002E** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78002G** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78002J** ★ | 1668 | 227 |
-| Forester XT | 2016 | CVT | not confirmed | **LF78002Z** ★ | 1668 | 227 |
-| Forester XT | 2017 | CVT | Europe | **LF9C000C** | 1712 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78101B** | 1663 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78102B** | 1663 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78103B** | 1663 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78104B** | 1663 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78106B** | 1663 | 228 |
-| Forester XT | 2017 | CVT | USA | **LF78200B** ★ | 1663 | 228 |
-| Forester XT | 2018 | CVT | Malaysia | **LF9C000a** | 1712 | 228 |
-| Forester XT | 2018 | CVT | USA | **LF9C000B** | 1712 | 228 |
-| Forester XT | 2018 | CVT | USA | **LF9C002B** | 1712 | 228 |
-| Forester XT | 2018 | CVT | USA | **LF9C200B** ★ | 1712 | 228 |
-| Forester tS (STI) | 2016 | CVT | Australia | **LF78001H** | 1663 | 227 |
-| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75200A** | 1629 | 226 |
-| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75301A** | 1656 | 226 |
-| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75402A** | 1656 | 226 |
-| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75403A** | 1656 | 226 |
-| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75500A** ★ | 1656 | 226 |
-| Forester XT (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF78003A** | 1663 | 227 |
-| Forester XT (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF9C000A** | 1712 | 228 |
+| Forester XT (early software; briefly also the WRX CVT) — *outdated* | early 2015 | CVT | USA | **LV9N000C** | 1876 | 222 |
+| Forester XT | 2016 (supplied as 2017) | CVT | Australia | **LF78002H** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | Europe / General | **LF78000D** | 1930 | 227 |
+| Forester XT | 2016 | CVT | Europe / General | **LF78000F** | 1930 | 227 |
+| Forester XT | 2016 | CVT | Europe / General | **LF78001E** | 1930 | 227 |
+| Forester XT | 2016 | CVT | Europe / General | **LF78001G** | 1930 | 227 |
+| Forester XT | 2016 | CVT | Europe / General | **LF78001Z** | 1930 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78001F** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78002D** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78002E** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78002G** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78002J** ★ | 1935 | 227 |
+| Forester XT | 2016 | CVT | not confirmed | **LF78002Z** ★ | 1935 | 227 |
+| Forester XT | 2017 | CVT | Europe | **LF9C000C** | 1979 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78101B** | 1930 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78102B** | 1930 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78103B** | 1930 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78104B** | 1930 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78106B** | 1930 | 228 |
+| Forester XT | 2017 | CVT | USA | **LF78200B** ★ | 1930 | 228 |
+| Forester XT | 2018 | CVT | Malaysia | **LF9C000a** | 1979 | 228 |
+| Forester XT | 2018 | CVT | USA | **LF9C000B** | 1979 | 228 |
+| Forester XT | 2018 | CVT | USA | **LF9C002B** | 1979 | 228 |
+| Forester XT | 2018 | CVT | USA | **LF9C200B** ★ | 1979 | 228 |
+| Forester tS (STI) | 2016 | CVT | Australia | **LF78001H** | 1930 | 227 |
+| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75200A** | 1937 | 226 |
+| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75301A** | 1964 | 226 |
+| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75402A** | 1964 | 226 |
+| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75403A** | 1964 | 226 |
+| Forester XT (unconfirmed) | 2016 | CVT | USA | **LF75500A** ★ | 1964 | 226 |
+| Forester XT (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF78003A** | 1930 | 227 |
+| Forester XT (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF9C000A** | 1979 | 228 |
 
 </details>
 
@@ -362,13 +362,13 @@ This ECU has no SSM logging over CAN; it logs through SUBUDS (protocol RH850), s
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Legacy | 2016 | CVT | Europe / General | **LV9N300L** | 1597 | 222 |
-| Outback | 2015 | CVT | Europe / General | **LV9N301K** | 1597 | 222 |
-| Legacy (unconfirmed) | 2016 | CVT | not confirmed | **LV9N302L** ★ | 1611 | 222 |
-| Legacy (unconfirmed) | 2017 | CVT | Europe / General | **LV9N600M** | 1611 | 222 |
-| Legacy (unconfirmed) | 2017 | CVT | not confirmed | **LV9N601M** ★ | 1611 | 222 |
-| Outback (unconfirmed) | 2015 | CVT | not confirmed | **LV9N303K** ★ | 1611 | 222 |
-| Outback (unconfirmed) | 2017 | CVT | not confirmed | **LV9N601N** ★ | 1611 | 222 |
+| Legacy | 2016 | CVT | Europe / General | **LV9N300L** | 1895 | 222 |
+| Outback | 2015 | CVT | Europe / General | **LV9N301K** | 1895 | 222 |
+| Legacy (unconfirmed) | 2016 | CVT | not confirmed | **LV9N302L** ★ | 1912 | 222 |
+| Legacy (unconfirmed) | 2017 | CVT | Europe / General | **LV9N600M** | 1908 | 222 |
+| Legacy (unconfirmed) | 2017 | CVT | not confirmed | **LV9N601M** ★ | 1908 | 222 |
+| Outback (unconfirmed) | 2015 | CVT | not confirmed | **LV9N303K** ★ | 1912 | 222 |
+| Outback (unconfirmed) | 2017 | CVT | not confirmed | **LV9N601N** ★ | 1908 | 222 |
 
 </details>
 
@@ -377,18 +377,18 @@ This ECU has no SSM logging over CAN; it logs through SUBUDS (protocol RH850), s
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Levorg 2.0 (early software) | 2014 | CVT | Japan | **LV9N301A** | 1616 | 222 |
-| Levorg 2.0 (early software) | 2014 | CVT | Japan | **LV9N302A** | 1616 | 222 |
-| Levorg 2.0 | 2015 | CVT | Japan | **LF75401D** | 1656 | 226 |
-| Levorg 2.0 STI | 2017 | CVT | Japan | **LF79100K** | 1686 | 228 |
-| Levorg 2.0 STI | 2017 | CVT | Japan | **LF79101K** | 1686 | 228 |
-| Levorg 2.0GT-S (early software) | 2014 | CVT | Japan | **LV9N100A** | 1575 | 222 |
-| Levorg 2.0GT-S | 2017 | CVT | Australia | **LF79100S** ★ | 1686 | 228 |
-| Levorg 2.0GT-S | 2017 | CVT | Europe / General | **LF79002S** | 1672 | 228 |
-| Levorg STI 2.0 (2.5 MB ECU) | 2019 | CVT | Japan | **LF9F000R** | 1733 | 231 |
-| Levorg 2.0 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF75300D** | 1656 | 226 |
-| Levorg 2.0 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79001K** | 1672 | 228 |
-| Levorg 2.0 or WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LV9N302B** | 1616 | 222 |
+| Levorg 2.0 (early software) | 2014 | CVT | Japan | **LV9N301A** | 1917 | 222 |
+| Levorg 2.0 (early software) | 2014 | CVT | Japan | **LV9N302A** | 1917 | 222 |
+| Levorg 2.0 | 2015 | CVT | Japan | **LF75401D** | 1964 | 226 |
+| Levorg 2.0 STI | 2017 | CVT | Japan | **LF79100K** | 1993 | 228 |
+| Levorg 2.0 STI | 2017 | CVT | Japan | **LF79101K** | 1993 | 228 |
+| Levorg 2.0GT-S (early software) | 2014 | CVT | Japan | **LV9N100A** | 1876 | 222 |
+| Levorg 2.0GT-S | 2017 | CVT | Australia | **LF79100S** ★ | 1993 | 228 |
+| Levorg 2.0GT-S | 2017 | CVT | Europe / General | **LF79002S** | 1979 | 228 |
+| Levorg STI 2.0 (2.5 MB ECU) | 2019 | CVT | Japan | **LF9F000R** | 2028 | 231 |
+| Levorg 2.0 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF75300D** | 1964 | 226 |
+| Levorg 2.0 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LF79001K** | 1979 | 228 |
+| Levorg 2.0 or WRX S4 (unconfirmed) | not confirmed | CVT | Japan (unconfirmed) | **LV9N302B** | 1917 | 222 |
 
 </details>
 
@@ -397,47 +397,47 @@ This ECU has no SSM logging over CAN; it logs through SUBUDS (protocol RH850), s
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Levorg 1.6 | 2014 | CVT | Japan | **LV9N303J** | 1620 | 222 |
-| Levorg 1.6 | 2014 | CVT | Japan | **LV9N340J** | 1619 | 222 |
-| Levorg 1.6 | 2015 | CVT | Europe | **LF76400Q** | 1656 | 226 |
-| Levorg 1.6 | 2015 | CVT | Japan | **LF76401R** | 1656 | 226 |
-| Levorg 1.6 | 2015 | CVT | Japan | **LF76500R** | 1656 | 226 |
-| Levorg 1.6 | 2015 | CVT | Japan | **LF76600R** | 1656 | 226 |
-| Levorg 1.6 | 2016 (supplied as 2015) | CVT | Europe | **LF76500Q** ★ | 1656 | 226 |
-| Levorg 1.6 | 2016 | CVT | Europe / General | **LF76200Q** | 1636 | 226 |
-| Levorg 1.6 | 2016 | CVT | Europe / General | **LF76301Q** | 1652 | 226 |
-| Levorg 1.6 | 2016 | CVT | Japan | **LF76402R** | 1656 | 226 |
-| Levorg 1.6 | 2016 | CVT | Japan | **LF79201U** | 1685 | 228 |
-| Levorg 1.6 | 2016 | CVT | Japan | **LF79202U** | 1690 | 228 |
-| Levorg 1.6 | 2016 | CVT | Japan | **LF79400U** | 1685 | 228 |
-| Levorg 1.6 | 2017 | CVT | Europe | **LF79200T** | 1685 | 228 |
-| Levorg 1.6 | 2017 | CVT | Europe | **LF79300T** ★ | 1685 | 228 |
-| Levorg 1.6 | 2017 | CVT | Europe / General | **LF79101T** | 1686 | 228 |
-| Levorg 1.6 | 2017 | CVT | Japan | **LF79200U** | 1685 | 228 |
-| Levorg 1.6 | 2017 (facelift) | CVT | Japan | **LF9B003U** | 1716 | 228 |
-| Levorg 1.6 | 2017 (facelift) | CVT | Japan | **LF9B200U** | 1712 | 228 |
-| Levorg 1.6 | 2018 (facelift; supplied as 2017) | CVT | Europe | **LF9B100G** ★ | 1716 | 228 |
-| Levorg 1.6 | 2018 | CVT | Europe / General | **LF9B002G** | 1716 | 228 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF9B002U** | 1716 | 228 |
-| Levorg 1.6 | 2018 | CVT | Europe / General | **LV3C001T** | 1782 | 228 |
-| Levorg 1.6 | 2018 | CVT | not confirmed | **LV3C100T** ★ | 1782 | 228 |
-| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Europe | **LF9D100e** ★ | 1730 | 229 |
-| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Europe / General | **LF9D001e** | 1734 | 229 |
-| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Japan | **LF9D000d** | 1734 | 229 |
-| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Japan | **LF9D200d** | 1734 | 229 |
-| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Europe | **LF9F100Q** ★ | 1731 | 231 |
-| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Europe / General | **LF9F000Q** | 1733 | 231 |
-| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Japan | **LF9F100P** | 1733 | 231 |
-| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Japan | **LF9F200P** | 1733 | 231 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76100R** | 1636 | 226 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76200R** | 1636 | 226 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76301R** | 1652 | 226 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76400R** | 1656 | 226 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF79101U** | 1686 | 228 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF79300U** | 1685 | 228 |
-| Levorg 1.6 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000P** | 1733 | 231 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LV9N301J** | 1616 | 222 |
-| Levorg 1.6 | not confirmed | CVT | not confirmed | **LV9N302J** | 1620 | 222 |
+| Levorg 1.6 | 2014 | CVT | Japan | **LV9N303J** | 1927 | 222 |
+| Levorg 1.6 | 2014 | CVT | Japan | **LV9N340J** | 1926 | 222 |
+| Levorg 1.6 | 2015 | CVT | Europe | **LF76400Q** | 1970 | 226 |
+| Levorg 1.6 | 2015 | CVT | Japan | **LF76401R** | 1970 | 226 |
+| Levorg 1.6 | 2015 | CVT | Japan | **LF76500R** | 1970 | 226 |
+| Levorg 1.6 | 2015 | CVT | Japan | **LF76600R** | 1970 | 226 |
+| Levorg 1.6 | 2016 (supplied as 2015) | CVT | Europe | **LF76500Q** ★ | 1970 | 226 |
+| Levorg 1.6 | 2016 | CVT | Europe / General | **LF76200Q** | 1950 | 226 |
+| Levorg 1.6 | 2016 | CVT | Europe / General | **LF76301Q** | 1966 | 226 |
+| Levorg 1.6 | 2016 | CVT | Japan | **LF76402R** | 1970 | 226 |
+| Levorg 1.6 | 2016 | CVT | Japan | **LF79201U** | 1998 | 228 |
+| Levorg 1.6 | 2016 | CVT | Japan | **LF79202U** | 2003 | 228 |
+| Levorg 1.6 | 2016 | CVT | Japan | **LF79400U** | 1998 | 228 |
+| Levorg 1.6 | 2017 | CVT | Europe | **LF79200T** | 1998 | 228 |
+| Levorg 1.6 | 2017 | CVT | Europe | **LF79300T** ★ | 1998 | 228 |
+| Levorg 1.6 | 2017 | CVT | Europe / General | **LF79101T** | 1999 | 228 |
+| Levorg 1.6 | 2017 | CVT | Japan | **LF79200U** | 1998 | 228 |
+| Levorg 1.6 | 2017 (facelift) | CVT | Japan | **LF9B003U** | 2029 | 228 |
+| Levorg 1.6 | 2017 (facelift) | CVT | Japan | **LF9B200U** | 2025 | 228 |
+| Levorg 1.6 | 2018 (facelift; supplied as 2017) | CVT | Europe | **LF9B100G** ★ | 2029 | 228 |
+| Levorg 1.6 | 2018 | CVT | Europe / General | **LF9B002G** | 2029 | 228 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF9B002U** | 2029 | 228 |
+| Levorg 1.6 | 2018 | CVT | Europe / General | **LV3C001T** | 2095 | 228 |
+| Levorg 1.6 | 2018 | CVT | not confirmed | **LV3C100T** ★ | 2095 | 228 |
+| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Europe | **LF9D100e** ★ | 2043 | 229 |
+| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Europe / General | **LF9D001e** | 2047 | 229 |
+| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Japan | **LF9D000d** | 1989 | 229 |
+| Levorg 1.6 | 2019 (2.5 MB ECU) | CVT | Japan | **LF9D200d** | 2047 | 229 |
+| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Europe | **LF9F100Q** ★ | 2032 | 231 |
+| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Europe / General | **LF9F000Q** | 2034 | 231 |
+| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Japan | **LF9F100P** | 2034 | 231 |
+| Levorg 1.6 | 2020 (2.5 MB ECU) | CVT | Japan | **LF9F200P** | 2034 | 231 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76100R** | 1950 | 226 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76200R** | 1950 | 226 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76301R** | 1966 | 226 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF76400R** | 1970 | 226 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF79101U** | 1999 | 228 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LF79300U** | 1998 | 228 |
+| Levorg 1.6 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000P** | 2034 | 231 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LV9N301J** | 1923 | 222 |
+| Levorg 1.6 | not confirmed | CVT | not confirmed | **LV9N302J** | 1927 | 222 |
 
 </details>
 
@@ -448,51 +448,51 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| not confirmed | not confirmed | 6MT | not confirmed | **LF75600H** | 1656 | 226 |
-| not confirmed | not confirmed | 6MT | not confirmed | **LF75600S** | 1656 | 226 |
-| not confirmed | not confirmed | 6MT | not confirmed | **LF79120P** | 1686 | 228 |
-| not confirmed | not confirmed | 6MT | not confirmed | **LF79130P** | 1673 | 228 |
-| not confirmed | not confirmed | 6MT | not confirmed | **LF9C300P** | 1712 | 228 |
-| not confirmed | not confirmed | 6MT | not confirmed | **LF9C400P** | 1698 | 228 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D000j** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D000m** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D040h** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D050h** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000V** | 1733 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000Y** | 1733 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9L000E** | 1755 | 231 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF73100A** | 1598 | 226 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF75100D** | 1629 | 226 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF75300E** | 1656 | 226 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF75401E** | 1656 | 226 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF75401F** | 1656 | 226 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF76000C** | 1631 | 199 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF77000C** | 1659 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF77000D** | 1573 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF77000Q** | 1573 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF78001C** | 1663 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF78002C** | 1668 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF780Z2E** | 1668 | 227 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF79001L** | 1672 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF79100L** | 1686 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000E** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000F** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000L** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Q** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Y** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Z** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C000b** | 1712 | 228 |
-| not confirmed | not confirmed | CVT | not confirmed | **LF9C001D** | 1712 | 228 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000f** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000i** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000k** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000n** | 1734 | 229 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000U** | 1733 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000W** | 1733 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000Z** | 1733 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9J000C** | 1755 | 231 |
-| not confirmed | not confirmed | CVT | not confirmed | **LV9N000A** | 1573 | 222 |
-| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 1209 | 297 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF75600H** | 1964 | 226 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF75600S** | 1964 | 226 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF79120P** | 1993 | 228 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF79130P** | 1968 | 228 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF9C300P** | 2019 | 228 |
+| not confirmed | not confirmed | 6MT | not confirmed | **LF9C400P** | 1993 | 228 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D000j** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D000m** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D040h** | 2041 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D050h** | 2029 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000V** | 2028 | 231 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000Y** | 2028 | 231 |
+| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9L000E** | 2056 | 231 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF73100A** | 1906 | 226 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF75100D** | 1937 | 226 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF75300E** | 1964 | 226 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF75401E** | 1964 | 226 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF75401F** | 1964 | 226 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF76000C** | 1898 | 199 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF77000C** | 1926 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF77000D** | 1848 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF77000Q** | 1888 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF78001C** | 1930 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF78002C** | 1935 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF780Z2E** | 1935 | 227 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF79001L** | 1979 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF79100L** | 1993 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000E** | 1979 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000F** | 1979 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000L** | 2019 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Q** | 2019 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Y** | 2019 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000Z** | 1979 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C000b** | 1979 | 228 |
+| not confirmed | not confirmed | CVT | not confirmed | **LF9C001D** | 1979 | 228 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000f** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000i** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000k** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9D000n** | 1983 | 229 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000U** | 2028 | 231 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000W** | 2028 | 231 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9F000Z** | 2028 | 231 |
+| not confirmed | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LF9J000C** | 2050 | 231 |
+| not confirmed | not confirmed | CVT | not confirmed | **LV9N000A** | 1874 | 222 |
+| not confirmed | not confirmed | not confirmed | not confirmed | **AV9D100E** | 1379 | 297 |
 
 </details>
 
@@ -501,42 +501,42 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D510A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D600A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D700A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D800A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DA00A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB00A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB01A** | 1770 | 250 |
-| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB02A** ★ | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F101C** | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F200C** | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F300C** | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F600C** | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F601C** | 1770 | 250 |
-| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F602C** ★ | 1770 | 250 |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H100D** | 1745 | 251 |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H300D** | 1743 | 251 |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H601D** | 1745 | 251 |
-| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H602D** ★ | 1745 | 251 |
-| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J501F** | 1745 | 251 |
-| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J502F** ★ | 1745 | 251 |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D430B** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D501B** | 1738 | 250 |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D900B** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D901B** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D902B** ★ | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F301F** | 1750 | 250 |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F600F** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F601F** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F602F** ★ | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G500G** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G501G** | 1751 | 250 |
-| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G502G** ★ | 1751 | 250 |
-| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G500H** | 1751 | 250 |
-| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G501H** | 1751 | 250 |
-| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G502H** ★ | 1751 | 250 |
-| Legacy / Outback XT 2.4 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LG7F300F** | 1750 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D510A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D600A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D700A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8D800A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DA00A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB00A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB01A** | 2023 | 250 |
+| Ascent 2.4 | 2019 (2.5 MB ECU) | CVT | USA | **LT8DB02A** ★ | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F101C** | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F200C** | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F300C** | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F600C** | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F601C** | 2023 | 250 |
+| Ascent 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LT8F602C** ★ | 2023 | 250 |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H100D** | 1996 | 251 |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H300D** | 1994 | 251 |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H601D** | 1998 | 251 |
+| Ascent 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LT8H602D** ★ | 1998 | 251 |
+| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J501F** | 1998 | 251 |
+| Ascent 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LT8J502F** ★ | 1998 | 251 |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D430B** | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D501B** | 1991 | 250 |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D900B** | 1999 | 250 |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D901B** | 1999 | 250 |
+| Legacy / Outback XT 2.4 | 2020 (2.5 MB ECU) | CVT | USA | **LG7D902B** ★ | 1999 | 250 |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F301F** | 2003 | 250 |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F600F** | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F601F** | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2021 (2.5 MB ECU) | CVT | USA | **LG7F602F** ★ | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G500G** | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G501G** | 2004 | 250 |
+| Legacy / Outback XT 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G502G** ★ | 2004 | 250 |
+| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G500H** | 2004 | 250 |
+| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G501H** | 2004 | 250 |
+| Outback Wilderness 2.4 | 2022 (2.5 MB ECU) | CVT | USA | **LG7G502H** ★ | 2004 | 250 |
+| Legacy / Outback XT 2.4 | not confirmed (2.5 MB ECU) | CVT | not confirmed | **LG7F300F** | 2003 | 250 |
 
 Years: Subaru bulletin 09-117-24 lists LT8DB01A, LT8F601C, LT8H601D and LT8J501F (2019–2022 Ascent), LG7D901B,
 LG7F601F and LG7G501G (2020–2022 Legacy & Outback) and LG7G501H (2022 Outback Wilderness) as the update calibrations;
@@ -602,26 +602,26 @@ each ROM's own addresses ([logger guide](logger/README.md#rh850-ecu-subuds)).
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Forester XT — *outdated* | 2014 | CVT | USA | **AF56E01B** | 505 | 291 |
-| Forester XT | 2014 | CVT | USA | **AF56E03B** ★ | 505 | 291 |
-| Forester XT | 2015 | CVT | USA | **LF61803B** ★ | 511 | 294 |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601C** ★ | 535 | 291 |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601D** ★ | 535 | 291 |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601F** ★ | 535 | 291 |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601G** ★ | 535 | 291 |
-| Forester XT | 2013 | CVT | Europe / General | **AF6A601H** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **AF6A601E** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601C** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601D** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601F** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601G** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601H** ★ | 535 | 291 |
-| Forester XT | 2014 | CVT | Europe / General | **LF6A601I** ★ | 535 | 291 |
-| Forester XT | 2015 | CVT | Europe / General | **LF6A601E** ★ | 535 | 291 |
-| Forester XT | 2015 | CVT | Europe / General | **LF7B201B** ★ | 597 | 292 |
-| Forester XT | 2015 | CVT | Europe / General | **LF7B201C** ★ | 597 | 292 |
-| Forester XT | 2013–2014 | CVT | Japan | **AF5G200A** | 536 | 291 |
-| Forester XT | 2013–2014 | CVT | Japan | **LF6A200A** | 542 | 291 |
+| Forester XT — *outdated* | 2014 | CVT | USA | **AF56E01B** | 655 | 291 |
+| Forester XT | 2014 | CVT | USA | **AF56E03B** ★ | 655 | 291 |
+| Forester XT | 2015 | CVT | USA | **LF61803B** ★ | 660 | 294 |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601C** ★ | 766 | 291 |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601D** ★ | 766 | 291 |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601F** ★ | 766 | 291 |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601G** ★ | 766 | 291 |
+| Forester XT | 2013 | CVT | Europe / General | **AF6A601H** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **AF6A601E** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601C** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601D** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601F** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601G** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601H** ★ | 766 | 291 |
+| Forester XT | 2014 | CVT | Europe / General | **LF6A601I** ★ | 766 | 291 |
+| Forester XT | 2015 | CVT | Europe / General | **LF6A601E** ★ | 766 | 291 |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201B** ★ | 711 | 292 |
+| Forester XT | 2015 | CVT | Europe / General | **LF7B201C** ★ | 711 | 292 |
+| Forester XT | 2013–2014 | CVT | Japan | **AF5G200A** | 640 | 291 |
+| Forester XT | 2013–2014 | CVT | Japan | **LF6A200A** | 646 | 291 |
 
 These cars have the FA20DIT engine but an older ECU: a Renesas SH7059 with 1.5 MB of flash and its own software.
 **Use the `FA20_Early_*` files**; the FA20DIT files don't fit these ROMs. Things to know:
@@ -629,7 +629,7 @@ These cars have the FA20DIT engine but an older ECU: a Renesas SH7059 with 1.5 M
 - **Coverage.** Each definition has the core tuning tables (fuel, timing, boost, requested torque, AVCS, idle, the
   MAF scaling, the sensor and limit tables I could place), about 50–70 single values and switches (rev limit,
   injector scaling, boost and overboost limits, knock control limits and others) and a switch per trouble code:
-  about 500–600 entries, fewer than the 2015+ definitions. An entry is in only where I matched it to this ECU's own
+  about 640–770 entries, fewer than the 2015+ definitions. An entry is in only where I matched it to this ECU's own
   code; the rest of the calibration isn't defined yet.
 - **Names and descriptions** follow the 2015+ definitions where a table does the same job there; a few tables are
   this software's own. Some descriptions mention a related setting these files don't have yet.
@@ -752,7 +752,7 @@ Every table whose unit depends on the system has both an imperial and a metric s
   torque monitor reads: keep each one equal to its main table, or the monitor can close the throttle (see the
   [definitions README](definitions/README.md#notes-on-individual-roms)). Some codes in the DTC list have no name yet.
   Its EcuFlash-format files are for FastECU: EcuFlash can't open these ROMs, so edit them in RomRaider or FastECU.
-- **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 500–600
+- **2013–2015 Forester XT (FA20 Early, SH7059 ECU): first release.** Not yet tested on a car, and about 640–770
   entries per ROM so far. See the notes under its ROM list.
 - **1.8 DIT (CB18): first release.** Not yet tested on a car: neither an edited ROM nor the logger. The tables were read
   from the ECU's code, and items I inferred are not all marked. RomRaider's save was tested on all of the ROMs' files

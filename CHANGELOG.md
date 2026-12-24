@@ -1,7 +1,35 @@
 # Changelog
 
-## Unreleased
+## v0.9.12-beta (2026-12-24)
 
+- **Fixed: cranking fuel on the 1.6 DIT and FA24 Early (Ascent, Legacy and Outback XT).** The ECU has two sets of cranking
+  fuel tables, and on these cars the names were on the set it doesn't use. If you changed *Cranking Fuel (First Attempt)*,
+  *(Repeat Attempt)*, their decays or the Secondary copies there, the change did nothing: make it again in the table that
+  has the name now. On the 2.0 DIT they were right already. The set that isn't used is called "(Alternate Set, ...)" on
+  every ROM and shows at the Debug level (it was "(Stall Window, ...)"). On the 2020-2022 Legacy and Outback XT,
+  some cranking tables also pointed at the wrong data.
+- **Fixed: Ignition Timing Per-Cylinder Trim Enable** pointed at the switch next to it on 72 ROMs (56 in the 2.0 / FA24
+  Early file, 16 on the 1.6). If you changed it, set it back and check it again.
+- **More fixes:**
+  - *Target Rail Pressure (Combustion Mode 1, ...)*: on 14 Ascent ROMs the two tables are chosen by idle mode, so they are
+    named that way now. Neither is a fallback.
+  - The *(Alternate, ...)* A/C idle air tables are the ones in use on the 2.4 Ascent, Legacy and Outback and on seven
+    2015-2017 2.0 Legacy and Outback CVT ROMs. The user levels and descriptions now match.
+  - *After-Start Enrichment Coolant Multiplier (Repeat Start)* and the low-voltage idle threshold by alternator command
+    were marked unused. Both are used.
+  - Charging Feedback Minimum RPM on AV9D100E.
+- **New settings, about 290 more entries per ROM** on the 2.0 DIT, 1.6 DIT and FA24 Early definitions:
+  - **AVCS:** when the cams are parked (idle, fuel cut, coolant, time after start), minimum cam targets and the disable
+    switches.
+  - **Catalyst heating:** entry conditions, how long it lasts, and the rpm, torque and time windows for its fueling.
+  - **Idle:** speed feedback and learning limits, minimum idle speeds with the A/C on, and the low-voltage idle-up.
+  - **Knock:** where and when the DAM learns, its step counts, and the key-on reset and relearn conditions.
+  - **Misfire monitor:** its thresholds and operating windows (Diagnostics, Monitor Thresholds).
+  - **Fail-safe torque cut:** the rpm, speed and manifold pressure limits.
+- **2013-2015 Forester XT: about 190 more entries per ROM.** New are the cranking fuel tables on every ROM, AVCS feedback,
+  the throttle opening maps, target torque and torque limits with their monitor copies, cruise speeds, surge damping
+  and post-start idle air. *Closed Loop Target Override* is **Fuel Target (Aggressive Throttle)** here too, the surge
+  damping tables split at 3,000 rpm (the names said 1,800), and a few wrongly named tables have their right names.
 - **New: 1.8 DIT, Japanese market (CB18), first release.** RomRaider definitions for 25 ROMs (software dates 2020 to 2025,
   calibration IDs ADEI…, ADEJ… and ADEK…), in one file, `CB18DIT_RomRaider.xml`: about 2,000 entries and 356 trouble
   codes each. They cover timing, knock, boost, torque and its monitor, injection, lean combustion, the NOx catalyst,
@@ -27,7 +55,8 @@
   stationary over-rev protection and gear detection (9.6), the aggressive-throttle fuel target (6.5), knock channels,
   background floor and the DAM key-on reset (7, 16), surge damping arming (10.3), the decel fuel cut settings (10.5),
   cruise set-speed tables (10.9), radiator fan and charging (10.12), the torque monitor cross-check switch (1.7) and
-  the 1.6 multi-injection tables (1.10). Every screenshot is re-rendered.
+  the 1.6 multi-injection tables (1.10). Every screenshot is re-rendered. The cranking fuel, catalyst heating and A/C idle
+  air parts follow the fixes above.
 
 ## v0.9.11-beta (2026-12-21)
 

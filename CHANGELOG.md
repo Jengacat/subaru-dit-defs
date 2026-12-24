@@ -3,13 +3,25 @@
 ## Unreleased
 
 - **New: 1.8 DIT, Japanese market (CB18), first release.** RomRaider definitions for 25 ROMs (software dates 2020 to 2025,
-  calibration IDs ADEI…, ADEJ… and ADEK…), in one file, `CB18DIT_RomRaider.xml`: about 1,880 entries and 356 trouble
+  calibration IDs ADEI…, ADEJ… and ADEK…), in one file, `CB18DIT_RomRaider.xml`: about 2,000 entries and 356 trouble
   codes each. They cover timing, knock, boost, torque and its monitor, injection, lean combustion, the NOx catalyst,
   EGR, cams, fuel cut, idle, idle stop and component protection. RomRaider corrects the checksum itself. RomRaider only:
   EcuFlash can't open ROMs of this size. Not tested on a car.
 - **New: CB18 logger, experimental.** `CB18_Logger_SUBUDS_Experimental.xml` logs up to 130 parameters over SUBUDS on a stock
   ROM, with trouble codes and learned values (RomRaider 1.2.0 or later). Every value was read from the ROMs and none has
   been checked on a car.
+- **2022+ WRX, 2023+ Ascent and Legacy / Outback XT (RH850): about 300 new entries per ROM**, 1,590 to 1,673 now. Most are
+  cruise control, the torque monitor and its limits, closed-loop fueling, decel fuel cut staging, injection timing and split,
+  tip-in fuel, idle airflow, timing retards and the radiator fan.
+- **RH850 names cleaned up.** Around 130 tables that were called "Alternate", "Mode 1", "Set 2" and the like now say when the
+  ECU uses them: "(MT or In Gear)", "(A/C On)", "(First Warm-Up)", "(2 Injections)". Every table and axis has a unit and
+  every table a description. Where I couldn't work out the real scale, the unit says "ECU counts".
+- **RH850 corrections:**
+  - *AVCS Activation Delay (Current Coolant)* was named wrong. It is a fuel rail pressure: **Start Rail Pressure Threshold
+    (Coolant)**. *Start Sequence Delay* is one too: **Start Sequence Minimum Rail Pressure**.
+  - Manual cars use **Transient Fuel Throttle-Rate Gain (Main)** (was *Alternate A*), not the table the old description
+    pointed at.
+  - The idle state groups: a manual car always uses the "(MT or In Gear)" tables, in neutral too.
 - **Tuning guide refreshed** for the current definitions (docs/guide): the transmission torque limit that holds the
   manual cars at the stock peak until raised (chapter 5), tip-in torque shaping and its gear factors (10.2),
   stationary over-rev protection and gear detection (9.6), the aggressive-throttle fuel target (6.5), knock channels,

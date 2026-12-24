@@ -7,11 +7,11 @@ used as a source, so table names, scalings and descriptions are my own. Every ta
 placed from that ROM's own code. Every table also carries
 a plain-English summary and a description of what the ECU does with it.
 
-Across the supported ROMs, each definition averages roughly **1,640 entries**: about 1,220 maps and curves and
+Across the supported ROMs, each definition averages roughly **1,670 entries**: about 1,250 maps and curves and
 about 420 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
 depending on the ECU), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
-smaller so far: about 500–600 entries each. The CB18 definitions (1.8 DIT, first release) have about 1,880 entries each,
+smaller so far: about 500–600 entries each. The CB18 definitions (1.8 DIT, first release) have about 2,000 entries each,
 plus 356 trouble codes.
 
 > **Status: beta.** Read the [known issues](#known-issues) before you use them, and always keep a stock read of the
@@ -278,30 +278,30 @@ were later replaced by an update, or are builds that Subaru's update database do
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| WRX | 2022 | 6MT | USA | **LHBHB10B** | 1295 | 254 |
-| WRX | 2022 | 6MT | USA | LHBHD00B | 1295 | 254 |
-| WRX | 2022 | CVT | USA | LHBH740C | 1295 | 254 |
-| WRX | 2022–2023 | CVT | USA | LHBHC01C | 1295 | 254 |
-| WRX | 2023 | 6MT | USA | LHBKC30M | 1319 | 312 |
-| WRX | 2023 | 6MT | USA | **LHBKC40M** | 1319 | 312 |
-| WRX | 2024 | 6MT | USA | **LHBP400b** | 1329 | 312 |
-| WRX | 2024 | CVT | USA | LHBP301c | 1329 | 312 |
-| WRX | 2026 | CVT | USA | **LHBT210V** | 1361 | 312 |
-| WRX | not confirmed | 6MT | not confirmed | LHBH720D | 1295 | 254 |
-| WRX | not confirmed | 6MT | not confirmed | LHBKC20P | 1319 | 312 |
-| WRX | not confirmed | 6MT | not confirmed | LHBP300d | 1329 | 312 |
-| WRX | not confirmed | 6MT | not confirmed | LHBT130h | 1361 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBH740A | 1295 | 254 |
-| WRX | not confirmed | CVT | not confirmed | LHBH800A | 1295 | 254 |
-| WRX | not confirmed | CVT | not confirmed | LHBHA00A | 1295 | 254 |
-| WRX | not confirmed | CVT | not confirmed | LHBHB00A | 1295 | 254 |
-| WRX | not confirmed | CVT | not confirmed | LHBKC20L | 1319 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBKC20R | 1319 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBP100a | 1329 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBP100e | 1329 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBT110a | 1361 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBT120a | 1361 | 312 |
-| WRX | not confirmed | CVT | not confirmed | LHBT120g | 1361 | 312 |
+| WRX | 2022 | 6MT | USA | **LHBHB10B** | 1590 | 254 |
+| WRX | 2022 | 6MT | USA | LHBHD00B | 1590 | 254 |
+| WRX | 2022 | CVT | USA | LHBH740C | 1590 | 254 |
+| WRX | 2022–2023 | CVT | USA | LHBHC01C | 1590 | 254 |
+| WRX | 2023 | 6MT | USA | LHBKC30M | 1622 | 312 |
+| WRX | 2023 | 6MT | USA | **LHBKC40M** | 1622 | 312 |
+| WRX | 2024 | 6MT | USA | **LHBP400b** | 1626 | 312 |
+| WRX | 2024 | CVT | USA | LHBP301c | 1626 | 312 |
+| WRX | 2026 | CVT | USA | **LHBT210V** | 1673 | 312 |
+| WRX | not confirmed | 6MT | not confirmed | LHBH720D | 1590 | 254 |
+| WRX | not confirmed | 6MT | not confirmed | LHBKC20P | 1622 | 312 |
+| WRX | not confirmed | 6MT | not confirmed | LHBP300d | 1626 | 312 |
+| WRX | not confirmed | 6MT | not confirmed | LHBT130h | 1673 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBH740A | 1590 | 254 |
+| WRX | not confirmed | CVT | not confirmed | LHBH800A | 1590 | 254 |
+| WRX | not confirmed | CVT | not confirmed | LHBHA00A | 1590 | 254 |
+| WRX | not confirmed | CVT | not confirmed | LHBHB00A | 1590 | 254 |
+| WRX | not confirmed | CVT | not confirmed | LHBKC20L | 1622 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBKC20R | 1622 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBP100a | 1626 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBP100e | 1626 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBT110a | 1673 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBT120a | 1673 | 312 |
+| WRX | not confirmed | CVT | not confirmed | LHBT120g | 1673 | 312 |
 
 Year and market come from the engine string in the ROM where it
 has one, or from Subaru's bulletins; where neither says, they are "unknown". The model is WRX for all of them: those without an engine string share
@@ -565,18 +565,18 @@ Outback XT (RH850 ECU, next section).
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
-| Ascent 2.4 | 2023 | CVT | USA | **LHBK240Y** | 1300 | 311 |
-| Ascent 2.4 | not confirmed | CVT | not confirmed | LHBP201A | 1329 | 312 |
-| Legacy / Outback XT 2.4 | 2023 | CVT | USA | LHBK240G | 1300 | 311 |
-| Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR200G | 1329 | 312 |
-| Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR300G | 1329 | 312 |
-| Legacy / Outback XT 2.4 | not confirmed | CVT | not confirmed | LHBK230H | 1300 | 311 |
-| Outback XT 2.4 | 2023 | CVT | USA | LHBK230G | 1300 | 311 |
-| Outback XT 2.4 | 2024 | CVT | USA | LHBKG00H | 1319 | 312 |
-| Outback XT 2.4 | 2024 | CVT | USA | LHBKG01G | 1319 | 312 |
-| Outback XT 2.4 | 2024 | CVT | USA | **LHBKG01H** | 1319 | 312 |
-| Ascent 2.4 (unconfirmed) | not confirmed | CVT | not confirmed | LHBK231Z | 1300 | 311 |
-| Ascent 2.4 (unconfirmed) | not confirmed | CVT | not confirmed | LHBK240Z | 1300 | 311 |
+| Ascent 2.4 | 2023 | CVT | USA | **LHBK240Y** | 1603 | 311 |
+| Ascent 2.4 | not confirmed | CVT | not confirmed | LHBP201A | 1626 | 312 |
+| Legacy / Outback XT 2.4 | 2023 | CVT | USA | LHBK240G | 1603 | 311 |
+| Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR200G | 1627 | 312 |
+| Legacy / Outback XT 2.4 | 2025 | CVT | USA | LHBR300G | 1627 | 312 |
+| Legacy / Outback XT 2.4 | not confirmed | CVT | not confirmed | LHBK230H | 1603 | 311 |
+| Outback XT 2.4 | 2023 | CVT | USA | LHBK230G | 1603 | 311 |
+| Outback XT 2.4 | 2024 | CVT | USA | LHBKG00H | 1622 | 312 |
+| Outback XT 2.4 | 2024 | CVT | USA | LHBKG01G | 1622 | 312 |
+| Outback XT 2.4 | 2024 | CVT | USA | **LHBKG01H** | 1622 | 312 |
+| Ascent 2.4 (unconfirmed) | not confirmed | CVT | not confirmed | LHBK231Z | 1603 | 311 |
+| Ascent 2.4 (unconfirmed) | not confirmed | CVT | not confirmed | LHBK240Z | 1603 | 311 |
 
 These cars moved to the same RH850 ECU as the 2022+ WRX, with the same software line: 98–99.7 % of their functions
 are the WRX ROMs' own. **Use the `FA24DIT_*` files** and
@@ -656,31 +656,31 @@ same model year; flashing with a definition for another ID will corrupt the cali
 
 | Vehicle code | Software date | Market | ROM (calibration ID) | Tables & scalars | DTCs |
 |---|---|---|---|---|---|
-| RE7 | 2020-05-27 | Japan | **ADEI200A00G** | 1855 | 356 |
-| EQ3 | 2020-08-26 | Japan | **ADEI400G00G** | 1877 | 356 |
-| RE7 | 2022-03-14 | Japan | **ADEI920a00G** | 1878 | 356 |
-| RE7 | 2023-09-25 | Japan | **ADEI970a00G** | 1888 | 356 |
-| RF6 | 2023-09-25 | Japan | **ADEI970b00G** | 1888 | 356 |
-| EQ3 | 2023-09-11 | Japan | **ADEI970g00G** | 1888 | 356 |
-| RG5 | 2023-09-25 | Japan | **ADEI980K00G** | 1884 | 356 |
-| RF6 | 2024-05-13 | Japan | **ADEI990b00G** | 1879 | 356 |
-| RG5 | 2025-08-06 | Japan | **ADEIC00Ky0G** | 1875 | 356 |
-| RH4 | 2023-10-05 | Japan | **ADEIP01C00G** | 1884 | 356 |
-| RJ3 | 2024-09-18 | Japan | **ADEIS00BA0G** | 1875 | 356 |
-| EP4 | 2021-04-19 | Japan | **ADEJ400H00G** | 1878 | 356 |
-| EP4 | 2021-09-07 | Japan | **ADEJ500H00G** | 1878 | 356 |
-| EP4 | 2022-03-15 | Japan | **ADEJ700h00G** | 1878 | 356 |
-| EP4 | 2023-09-11 | Japan | **ADEJ720h00G** | 1888 | 356 |
-| EP4 | 2024-05-17 | Japan | **ADEJ730h00G** | 1888 | 356 |
-| EM6 | 2023-10-06 | Japan | **ADEJB00E00G** | 1884 | 356 |
-| EP4 | 2023-09-11 | Japan | **ADEJB00H00G** | 1884 | 356 |
-| EN5 | 2023-09-11 | Japan | **ADEJB00L00G** | 1884 | 356 |
-| EM6 | 2024-04-24 | Japan | **ADEJC00E00G** | 1875 | 356 |
-| EP4 | 2024-05-17 | Japan | **ADEJC00H00G** | 1875 | 356 |
-| GA9J | 2023-09-11 | Japan | **ADEK370d00G** | 1883 | 356 |
-| GY2Y | 2023-07-13 | Japan | **ADEK800F00G** | 1870 | 356 |
-| GY2Y | 2024-03-29 | Japan | **ADEKA00F00G** | 1869 | 356 |
-| GX3Y | 2024-08-19 | Japan | **ADEKC00FA0G** | 1869 | 356 |
+| RE7 | 2020-05-27 | Japan | **ADEI200A00G** | 1972 | 356 |
+| EQ3 | 2020-08-26 | Japan | **ADEI400G00G** | 1995 | 356 |
+| RE7 | 2022-03-14 | Japan | **ADEI920a00G** | 1997 | 356 |
+| RE7 | 2023-09-25 | Japan | **ADEI970a00G** | 2007 | 356 |
+| RF6 | 2023-09-25 | Japan | **ADEI970b00G** | 2007 | 356 |
+| EQ3 | 2023-09-11 | Japan | **ADEI970g00G** | 2007 | 356 |
+| RG5 | 2023-09-25 | Japan | **ADEI980K00G** | 2001 | 356 |
+| RF6 | 2024-05-13 | Japan | **ADEI990b00G** | 1998 | 356 |
+| RG5 | 2025-08-06 | Japan | **ADEIC00Ky0G** | 1998 | 356 |
+| RH4 | 2023-10-05 | Japan | **ADEIP01C00G** | 2001 | 356 |
+| RJ3 | 2024-09-18 | Japan | **ADEIS00BA0G** | 1998 | 356 |
+| EP4 | 2021-04-19 | Japan | **ADEJ400H00G** | 1997 | 356 |
+| EP4 | 2021-09-07 | Japan | **ADEJ500H00G** | 1997 | 356 |
+| EP4 | 2022-03-15 | Japan | **ADEJ700h00G** | 1997 | 356 |
+| EP4 | 2023-09-11 | Japan | **ADEJ720h00G** | 2007 | 356 |
+| EP4 | 2024-05-17 | Japan | **ADEJ730h00G** | 2007 | 356 |
+| EM6 | 2023-10-06 | Japan | **ADEJB00E00G** | 2001 | 356 |
+| EP4 | 2023-09-11 | Japan | **ADEJB00H00G** | 2001 | 356 |
+| EN5 | 2023-09-11 | Japan | **ADEJB00L00G** | 2001 | 356 |
+| EM6 | 2024-04-24 | Japan | **ADEJC00E00G** | 1998 | 356 |
+| EP4 | 2024-05-17 | Japan | **ADEJC00H00G** | 1998 | 356 |
+| GA9J | 2023-09-11 | Japan | **ADEK370d00G** | 2007 | 356 |
+| GY2Y | 2023-07-13 | Japan | **ADEK800F00G** | 2009 | 356 |
+| GY2Y | 2024-03-29 | Japan | **ADEKA00F00G** | 2009 | 356 |
+| GX3Y | 2024-08-19 | Japan | **ADEKC00FA0G** | 2009 | 356 |
 
 The vehicle code and the software date are what the ROM itself holds. I don't have a list that ties the codes to models, so
 the models (Levorg, Forester, Outback and others were sold with this engine) are not confirmed.
@@ -693,7 +693,7 @@ the models (Levorg, Forester, Outback and others were sold with this engine) are
 - **What's covered:** base timing and its compensations, knock control, requested torque and the torque monitor, boost,
   injection timing, split and rail pressure, target lambda, lean combustion, the NOx catalyst (storage, purge and
   desulfation), EGR, cams, fuel cut, idle, start and idle stop, component protection and the sensor scalings.
-- **What's left out:** about 690–770 tables per ROM that I haven't identified, and a few whose condition I couldn't
+- **What's left out:** about 600–670 tables per ROM that I haven't identified, and a few whose condition I couldn't
   read. "(Unused)" tables are at Debug: this software never uses them.
 - **"(Monitor)" tables** are copies the ECU's torque monitor reads. If you raise Requested Torque, raise its monitor
   copies too, both sets, or the ECU may treat the extra torque as a fault.

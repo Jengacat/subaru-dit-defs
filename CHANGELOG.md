@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.9.12.1-beta (2026-12-27)
+
+- **Fixed: Low Voltage Idle-Up Idle Speed Minimum** showed about 13 rpm instead of 837.5 rpm on 164 ROMs (139 in the 2.0 /
+  FA24 Early file, 25 on the 1.6). **If you changed it, set it again with the new files.** A normal idle speed typed in with the old ones
+  could have been stored as a minimum of up to 3,187 rpm for when the battery voltage is low. The ROM's own value was never
+  wrong, only the way it was shown. Reported by Reokov.
+- **2013-2015 Forester XT:**
+  - The three *Tip-In Retard Class* throttle tables, and *Transient Fuel Throttle-Rate RPM Multiplier* on the USDM ROMs, showed
+    their engine speed axis as 0 to 47 rpm. It is 0 to 6,000 rpm.
+  - *HPFP Feedforward Command* had the wrong name: it is the torque monitor's copy of a requested torque map. It has its right name
+    now, and the other monitor copies are there too. If you change a requested torque map, change its "(Monitor)" copy to match.
+    If you changed the old table as a pump command, set it back.
+  - *Cruise Maximum Speed (mph Meter, Meter Cruise Option)* was the set speed step per press. The other step and speed difference
+    tables are added.
+  - *Requested Torque Limit by Gear* was missing on the ROMs that have it. Two torque model filter tables I couldn't confirm are
+    gone from the two Japanese-market ROMs.
+- The step size of idle speed settings is now one count (12.5 rpm).
+
 ## v0.9.12-beta (2026-12-24)
 
 - **Fixed: cranking fuel on the 1.6 DIT and FA24 Early (Ascent, Legacy and Outback XT).** The ECU has two sets of cranking

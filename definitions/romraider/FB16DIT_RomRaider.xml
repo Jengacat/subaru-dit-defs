@@ -6311,7 +6311,7 @@ Knock signal processing for cylinder 4, channel 8 (likely). For the one event wh
   <table type="2D" name="Closed-Pedal Timing Coolant Compensation RPM Multiplier" category="Ignition Timing//Idle &amp; Closed-Pedal Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x02180c">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x035d90" logparam="P8">
-    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    </table>
    <description>Scales Closed-Pedal Timing Coolant Compensation by rpm (1.0 = full amount).</description>
   </table>
@@ -10157,7 +10157,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <description>Automatic/CVT version of Idle Speed Target (Warm-Up Drive-Off, Mode 7): idle speed by coolant once the car has moved off before the engine is warm. Never used on a manual car.</description>
   </table>
   <table type="2D" name="Idle Speed Target (In Drive, AT/CVT)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x023809">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x035da0" logparam="P2">
     <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
     <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
@@ -10165,7 +10165,7 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
    <description>Idle speed target by coolant while an automatic/CVT car idles in Drive with the brake on (pedal released, slow). Never used on a manual car (likely).</description>
   </table>
   <table type="3D" name="Idle Speed Minimum (Baro, Oil Temp)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" sizex="8" sizey="8" userlevel="3" storageaddress="0x0239c0">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <table type="X Axis" name="Oil Temp" storagetype="uint16" endian="big" storageaddress="0x033452" logparam="O5C">
     <scaling category="Default" units="degrees F" expression="(x*205/65536-40)*1.8+32" to_byte="((x-32)/1.8+40)*65536/205" format="0" fineincrement="2" coarseincrement="8.0" />
     <scaling category="degrees C" units="degrees C" expression="x*205/65536-40" to_byte="(x+40)*65536/205" format="0" fineincrement="1" coarseincrement="4.0" />
@@ -10208,6 +10208,10 @@ Drive mode 4 with AT/CVT Coding. Path B: a second rise-shaping path evaluated af
   <table type="1D" name="Low Voltage Idle-Up Release Time" category="Idle//Idle Speed Targets" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x03342c">
    <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <description>How long voltage must stay normal before the raised idle speed ends.</description>
+  </table>
+  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03342a">
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
+   <description>Lowest idle target while the low-voltage idle-up is active.</description>
   </table>
   <table type="2D" name="Idle Target Ramp Rate (Mode 1 to 2)" category="Idle//Idle Speed Targets" storagetype="int16" endian="big" sizey="16" userlevel="3" storageaddress="0x022b94">
    <scaling units="RPM per 10 ms" expression="x/20.48" to_byte="x*20.48" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -11527,7 +11531,7 @@ Unit: rpm x 5.12.</description>
    <description>How much of each new engine speed reading the idle feedback takes (1.0 = no filtering).</description>
   </table>
   <table type="1D" name="Idle Speed Feedback RPM Window Above Target" category="Idle//Idle Control &amp; Feedback" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x022fe1">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>More than this above the idle target, the feedback follows engine speed instead of pulling toward the target.</description>
   </table>
   <table type="1D" name="Idle Speed Feedback Target Offset Below RPM (Above Window)" category="Idle//Idle Control &amp; Feedback" storagetype="uint16" endian="big" userlevel="4" storageaddress="0x0230a2">
@@ -11643,7 +11647,7 @@ Unit: rpm x 5.12.</description>
    <description>Idle ignition feedback works only above this engine speed, by coolant.</description>
   </table>
   <table type="2D" name="Idle Speed Feedback Time Counter RPM Window" category="Idle//Idle Control &amp; Feedback" storagetype="uint8" endian="big" sizey="20" userlevel="4" storageaddress="0x022fe8">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <table type="Y Axis" name="Time" storagetype="uint16" endian="big" storageaddress="0x022ffc">
     <scaling units="s" expression="x*0.01" to_byte="x*100" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    </table>
@@ -17769,7 +17773,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
    <description>Left cell, Enabled: 1 = this code can set and report, 0 = it never sets (its monitor still runs and other logic that reads the raw result may still react). Right cell, Fail-Safe: 1 = a failed test of this code raises the fail-safe request (what that request limits is not yet decoded). Needs RomRaider 1.0.0 or later.</description>
   </table>
  </rom>
- <!-- FB16DIT_MID2: middle base for 5 builds (LF79200T LF79300U LF9D000d LV3C001T LV3C100T), 372 tables they all define identically -->
+ <!-- FB16DIT_MID2: middle base for 5 builds (LF79200T LF79300U LF9D000d LV3C001T LV3C100T), 371 tables they all define identically -->
  <rom base="FB16DIT_BASE">
   <romid>
    <xmlid>FB16DIT_MID2</xmlid>
@@ -18786,10 +18790,6 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint16" endian="big" userlevel="2" storageaddress="0x03d9ec">
    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
-  </table>
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03d9d4">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
   </table>
   <table type="2D" name="Idle Target Ramp Rate (Fallback Latch)" category="Idle//Idle Speed Targets" storagetype="int16" endian="big" sizey="16" userlevel="5" storageaddress="0x02e6e4">
    <scaling units="RPM per 10 ms" expression="x/20.48" to_byte="x*20.48" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -22523,24 +22523,20 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <description>Exhaust AVCS closed-loop control waits this long after start, by how long the engine was off and the oil temperature when it stopped.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03341e">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033443">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03341f">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033442">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
-  </table>
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03342a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
   </table>
   <table type="2D" name="Idle Target Ramp Rate (Fallback Latch)" category="Idle//Idle Speed Targets" storagetype="int16" endian="big" sizey="16" userlevel="5" storageaddress="0x024b86">
    <scaling units="RPM per 10 ms" expression="x/20.48" to_byte="x*20.48" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -24145,24 +24141,20 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <description>Exhaust AVCS closed-loop control waits this long after start, by how long the engine was off and the oil temperature when it stopped.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03341e">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033443">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03341f">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033442">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
-  </table>
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03342a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
   </table>
   <table type="2D" name="Idle Target Ramp Rate (Fallback Latch)" category="Idle//Idle Speed Targets" storagetype="int16" endian="big" sizey="16" userlevel="5" storageaddress="0x024b86">
    <scaling units="RPM per 10 ms" expression="x/20.48" to_byte="x*20.48" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -28832,19 +28824,19 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <table type="Y Axis" storageaddress="0x026902" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03518a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0351af">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03518b">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0351ae">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x026a4c" />
@@ -28856,10 +28848,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03519a" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03519c" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x035198" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x035196">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x035196" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x0253bc">
    <table type="Y Axis" storageaddress="0x038600" />
   </table>
@@ -41259,10 +41248,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03d9d8" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03d9da" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03d9d6" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03d9d4">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03d9d4" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02bfec">
    <table type="Y Axis" storageaddress="0x040e44" />
   </table>
@@ -47643,10 +47629,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03de1c" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03de1e" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03de1a" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03de18">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03de18" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02c1a4">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -54199,10 +54182,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03de1c" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03de1e" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03de1a" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03de18">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03de18" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02c1a4">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -66971,10 +66951,7 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03faac" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03faae" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03faaa" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03faa8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03faa8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d6a4">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -73722,10 +73699,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03faac" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03faae" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03faaa" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03faa8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03faa8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d6a4">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -80461,10 +80435,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0415bc" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0415be" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0415ba" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0415b8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0415b8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d904">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -87123,10 +87094,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0415bc" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0415be" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0415ba" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0415b8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0415b8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d904">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -100878,10 +100846,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03de1c" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03de1e" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03de1a" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03de18">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03de18" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02c1a4">
    <table type="Y Axis" storageaddress="0x04128c" />
   </table>
@@ -107639,10 +107604,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03faac" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03faae" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03faaa" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03faa8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03faa8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d6a4">
    <table type="Y Axis" storageaddress="0x042f1c" />
   </table>
@@ -114156,10 +114118,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03d998" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03d99a" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x03d996" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x03d994">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x03d994" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02bfec">
    <table type="Y Axis" storageaddress="0x040e04" />
   </table>
@@ -120708,10 +120667,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0415bc" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0415be" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0415ba" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0415b8">
-   <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0415b8" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x02d904">
    <table type="Y Axis" storageaddress="0x044a2c" />
   </table>
@@ -126865,19 +126821,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x026902" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03518a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0351af">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03518b">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0351ae">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x026a4c" />
@@ -126889,10 +126845,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03519a" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03519c" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x035198" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x035196">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x035196" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x0253bc">
    <table type="Y Axis" storageaddress="0x038600" />
   </table>
@@ -137294,29 +137247,26 @@ Same role as Transient Fuel Throttle-Rate Gain.</description>
    <table type="X Axis" storageaddress="0x033412" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0333de">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033403">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0333df">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033402">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Low Voltage Idle-Up Voltage Threshold" storageaddress="0x0333e8" />
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0333ee" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0333f0" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0333ec" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0333ea">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0333ea" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x022b94">
    <table type="Y Axis" storageaddress="0x035d60" />
   </table>
@@ -142753,19 +142703,19 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
    <table type="Y Axis" storageaddress="0x02572e" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033d1a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033d3f">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033d1b">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x033d3e">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x025878" />
@@ -142777,10 +142727,7 @@ States 2 and 3 (close conditions not met) reset the timer, so the TGVs stay open
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x033d2a" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x033d2c" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x033d28" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x033d26">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x033d26" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x0241e8">
    <table type="Y Axis" storageaddress="0x03718c" />
   </table>
@@ -148491,19 +148438,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x025aca" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340b6">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340db">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340b7">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340da">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x025c14" />
@@ -148515,10 +148462,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0340c6" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0340c8" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0340c4" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0340c2">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0340c2" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x024584">
    <table type="Y Axis" storageaddress="0x037528" />
   </table>
@@ -154328,19 +154272,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x026902" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03514a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03516f">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03514b">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03516e">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x026a4c" />
@@ -154352,10 +154296,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03515a" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03515c" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x035158" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x035156">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x035156" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x0253bc">
    <table type="Y Axis" storageaddress="0x0385c0" />
   </table>
@@ -167305,19 +167246,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x025aca" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340b6">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340db">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340b7">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x0340da">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x025c14" />
@@ -167329,10 +167270,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x0340c6" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x0340c8" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x0340c4" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x0340c2">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x0340c2" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x024584">
    <table type="Y Axis" storageaddress="0x037528" />
   </table>
@@ -173142,19 +173080,19 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
    <table type="Y Axis" storageaddress="0x026902" />
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03514a">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw Off, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03516f">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch off, in gear.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw On)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03514b">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in neutral.</description>
   </table>
   <table type="1D" name="A/C Idle Speed Minimum (A/C Load Sw On, Neutral Sw Off)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="2" storageaddress="0x03516e">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <description>Lowest idle target with the A/C engaged, A/C load switch on, in gear.</description>
   </table>
   <table name="Idle Speed Minimum (Manual, In Gear)" storageaddress="0x026a4c" />
@@ -173166,10 +173104,7 @@ With the bit set it takes the current power (torque x rpm / 9549.3), the engine 
   <table name="Low Voltage Idle-Up Start Delay" storageaddress="0x03515a" />
   <table name="Low Voltage Idle-Up Confirm Time" storageaddress="0x03515c" />
   <table name="Low Voltage Idle-Up Release Time" storageaddress="0x035158" />
-  <table type="1D" name="Low Voltage Idle-Up Idle Speed Minimum" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" userlevel="3" storageaddress="0x035156">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
-   <description>Lowest idle target while the low-voltage idle-up is active.</description>
-  </table>
+  <table name="Low Voltage Idle-Up Idle Speed Minimum" storageaddress="0x035156" />
   <table name="Idle Target Ramp Rate (Mode 1 to 2)" storageaddress="0x0253bc">
    <table type="Y Axis" storageaddress="0x0385c0" />
   </table>

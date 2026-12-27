@@ -86,16 +86,6 @@
    </table>
    <description>Rail pressure target in the first phase after start (combustion mode 0), by coolant and rpm.</description>
   </table>
-  <table type="3D" name="HPFP Feedforward Command" category="Fueling//Injectors &amp; Rail Pressure" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="4" storageaddress="0x023398">
-   <scaling units="deg crank (HPFP frame)" expression="x/10" to_byte="x*10" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P8">
-    <scaling units="RPM" expression="x*50" to_byte="x/50" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <table type="Y Axis" name="Fuel Quantity" storagetype="uint16" endian="big" storageaddress="0x0230d0">
-    <scaling units="us (injector pulse, 0.3 MPa ref, incl. latency)" expression="x*6.4" to_byte="x/6.4" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Open-loop high-pressure pump command (a crank angle) by fuel quantity and rpm; the pressure controller adds its correction on top. Lower angles appear to mean more pump delivery. The fuel-quantity axis is in microseconds of injector pulse, so it must be rescaled when Injector Scaling changes.</description>
-  </table>
   <table type="2D" name="HPFP Proportional Gain" category="Fueling//Injectors &amp; Rail Pressure" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x01ebf4">
    <scaling units="gain" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01e9de" logparam="P8">
@@ -434,6 +424,13 @@
     <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
    </table>
    <description>AT/CVT version of Transient Fuel Throttle-Rate Gain; only used with an automatic/CVT coding, no effect on a manual car.</description>
+  </table>
+  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x019866">
+   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
+   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b908" logparam="P8">
+    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
+   </table>
+   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
   </table>
   <table type="2D" name="Transient Fuel Throttle-Rate Term Minimum" category="Fueling//Transient Fueling" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x01983c">
    <scaling units="us (pulse at 0.3 MPa reference)" expression="(x-32768)*3.2" to_byte="x/3.2+32768" format="0" fineincrement="16" coarseincrement="64.0" />
@@ -1552,21 +1549,21 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
   <table type="2D" name="Tip-In Retard Class 4 Start Throttle Maximum" category="Ignition Timing//Retards &amp; Transient Timing" storagetype="uint8" endian="big" sizey="16" userlevel="4" storageaddress="0x02900d">
    <scaling units="% throttle" expression="x/1.765" to_byte="x*1.765" format="0.0" fineincrement="0.6" coarseincrement="2.4" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b908" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
    </table>
    <description>Tip-in classification by rpm: for the strongest tip-in class (4), the throttle before the stab must be below this. Together with Tip-In Retard Class 4 Throttle Minimum it defines a big low-to-high throttle jump.</description>
   </table>
   <table type="2D" name="Tip-In Retard Class 4 Throttle Minimum" category="Ignition Timing//Retards &amp; Transient Timing" storagetype="uint8" endian="big" sizey="16" userlevel="4" storageaddress="0x028ffd">
    <scaling units="% throttle" expression="x/1.765" to_byte="x*1.765" format="0.0" fineincrement="0.6" coarseincrement="2.4" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b908" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
    </table>
    <description>Tip-in classification by rpm: for the strongest tip-in class (4), the throttle after the stab must be at or above this.</description>
   </table>
   <table type="2D" name="Tip-In Retard Class Hold Throttle" category="Ignition Timing//Retards &amp; Transient Timing" storagetype="uint8" endian="big" sizey="16" userlevel="4" storageaddress="0x02901d">
    <scaling units="% throttle" expression="x/1.765" to_byte="x*1.765" format="0.0" fineincrement="0.6" coarseincrement="2.4" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b908" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
    </table>
    <description>Tip-in classification by rpm: once the pedal has been pressed for a short while and throttle is at or above this, the tip-in class is held rather than reassigned to classes 2/3 or dropped back to 1.</description>
   </table>
@@ -1798,6 +1795,28 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    </table>
    <description>Driver-requested engine torque by rpm and accelerator pedal for this SI-Drive mode (map B: the ECU uses map B instead of A under some conditions). Raise it for more torque at a given pedal.</description>
   </table>
+  <table type="3D" name="Requested Torque B (Drive Mode 1, Default, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023618">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque B (Drive Mode 1, Default). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table type="3D" name="Requested Torque A (Drive Mode 1, Default, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023d98">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque A (Drive Mode 1, Default). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
   <table type="3D" name="Requested Torque A (Drive Mode 2, Sport)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x00e280">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -1819,6 +1838,28 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
     <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
    </table>
    <description>Driver-requested engine torque by rpm and accelerator pedal for this SI-Drive mode (map B: the ECU uses map B instead of A under some conditions). Raise it for more torque at a given pedal.</description>
+  </table>
+  <table type="3D" name="Requested Torque B (Drive Mode 2, Sport, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023118">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque B (Drive Mode 2, Sport). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table type="3D" name="Requested Torque A (Drive Mode 2, Sport, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023898">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque A (Drive Mode 2, Sport). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
   </table>
   <table type="3D" name="Requested Torque A (Drive Mode 3, Intelligent)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x00e500">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -1842,6 +1883,28 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    </table>
    <description>Driver-requested engine torque by rpm and accelerator pedal for this SI-Drive mode (map B: the ECU uses map B instead of A under some conditions). Raise it for more torque at a given pedal.</description>
   </table>
+  <table type="3D" name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023398">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque B (Drive Mode 3, Intelligent). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table type="3D" name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="1" storageaddress="0x023b18">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x0230f0" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x0230d0" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque A (Drive Mode 3, Intelligent). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
   <table type="3D" name="Requested Torque A (Drive Mode 4, Sport Sharp)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="2" storageaddress="0x00ea48">
    <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -1863,6 +1926,28 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
     <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
    </table>
    <description>Driver-requested engine torque by rpm and accelerator pedal for this SI-Drive mode (map B: the ECU uses map B instead of A under some conditions). Raise it for more torque at a given pedal.</description>
+  </table>
+  <table type="3D" name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="2" storageaddress="0x0242e0">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x024038" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x024018" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque B (Drive Mode 4, Sport Sharp). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table type="3D" name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="20" sizey="16" userlevel="2" storageaddress="0x024060">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Accelerator Pedal" storagetype="uint16" endian="big" storageaddress="0x024038" logparam="P30">
+    <scaling units="%" expression="x/655.35" to_byte="x*655.35" format="0.0" fineincrement="0.5" coarseincrement="2.0" />
+   </table>
+   <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x024018" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque A (Drive Mode 4, Sport Sharp). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
   </table>
   <table type="3D" name="Target Torque Rise Step Stage 1 (Drive Mode 2, Sport)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="10" sizey="5" userlevel="3" storageaddress="0x00f38e">
    <scaling category="Default" units="ft-lb per 10 ms" expression="(x/80-200)*0.7375621" to_byte="((x/0.7375621)+200)*80" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -2693,14 +2778,6 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    </table>
    <description>How quickly the torque model expects delivered torque to follow after the throttle closes quickly (larger = faster), by rpm. Part of the modelled torque used for spark compensation. Leave alone unless you know the model.</description>
   </table>
-  <table type="2D" name="Torque Model Filter Multiplier A (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x00890a">
-   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
-   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01b998" logparam="P2">
-    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Alternate version of Torque Model Filter Multiplier A, used when an unidentified flag is set. Leave alone unless you know the model.</description>
-  </table>
   <table type="2D" name="Spark Compensation Filter Rate (High Pressure)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="8" userlevel="4" storageaddress="0x0112e6">
    <scaling units="fraction per pass" expression="x/65536" to_byte="x*65536" format="0.0000" fineincrement="0.001" coarseincrement="0.004" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01b8e8" logparam="P8">
@@ -3473,7 +3550,7 @@ Values should rise along each row. Gear 0 uses the gear 1 table and gears above 
    <description>Proportional part of the exhaust cam 2 oil control valve duty by rpm and cam error (target minus actual) while driving. Larger values move the cam towards its target faster but can overshoot. The idle variant is used with the pedal released at standstill.</description>
   </table>
   <table type="2D" name="Idle Speed Target (In Drive, AT/CVT)" category="Idle//Idle Speed Targets" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x013345">
-   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+   <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01b998" logparam="P2">
     <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
     <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
@@ -4410,6 +4487,78 @@ Unit: rpm x 5.12.</description>
    </table>
    <description>With one cruise option only: if the car accelerates faster than this (by speed) for 3 s while cruise is on, cruise is cancelled and stays unavailable for the rest of the drive (likely).</description>
   </table>
+  <table type="2D" name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x020540">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change per press of the cruise switch, by meter type (meter cruise option, alternate).</description>
+  </table>
+  <table type="2D" name="Cruise Set Speed Step per Press (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x020560">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change per press of the cruise switch, by meter type (meter cruise option).</description>
+  </table>
+  <table type="2D" name="Cruise Set Speed Step per Press" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x020580">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change per press of the cruise switch, by meter type.</description>
+  </table>
+  <table type="2D" name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0204b0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change while the cruise switch is held, by meter type (meter cruise option, alternate).</description>
+  </table>
+  <table type="2D" name="Cruise Set Speed Step when Held (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0204d0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change while the cruise switch is held, by meter type (meter cruise option).</description>
+  </table>
+  <table type="2D" name="Cruise Set Speed Step when Held" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0204f0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Set speed change while the cruise switch is held, by meter type.</description>
+  </table>
+  <table type="2D" name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0205a0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  </table>
+  <table type="2D" name="Cruise Speed Difference Threshold (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0205c0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  </table>
+  <table type="2D" name="Cruise Speed Difference Threshold" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0205e0">
+   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
+    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  </table>
   <table type="2D" name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0206c0">
    <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
@@ -4920,13 +5069,6 @@ B270 is used in fan mode 7: duty = max.</description>
    <scaling category="Default" units="AFR (gasoline)" expression="x/43194*14.7" to_byte="x*43194/14.7" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
    <scaling category="lambda" units="lambda" expression="x/43194" to_byte="x*43194" format="0.000" fineincrement="0.005" coarseincrement="0.02" />
    <description>Richest target allowed in closed loop: if the target is richer than this, the ECU switches to open loop.</description>
-  </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x019866">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b908" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
   </table>
   <table type="2D" name="Transient Fuel Film Gain RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="3" storageaddress="0x0198b7">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
@@ -5632,6 +5774,14 @@ B270 is used in fan mode 7: duty = max.</description>
    </table>
    <description>Intake-temperature correction on the full-load reference torque (and on an upper torque ceiling).</description>
   </table>
+  <table type="2D" name="Torque Model Filter Multiplier A (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x00890a">
+   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01b998" logparam="P2">
+    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Alternate version of Torque Model Filter Multiplier A, used when an unidentified flag is set. Leave alone unless you know the model.</description>
+  </table>
   <table type="2D" name="Throttle Area from Throttle Position (Airflow Model)" category="Airflow &amp; Engine Model//Airflow / Load Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x019978">
    <scaling category="Default" units="mm^2 (effective throttle area)" expression="x/20" to_byte="x*20" format="0.0" fineincrement="1" coarseincrement="4.0" />
    <scaling category="in^2" units="in^2 (effective throttle area)" expression="x/20/645.16" to_byte="x*645.16*20" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
@@ -5741,14 +5891,6 @@ B270 is used in fan mode 7: duty = max.</description>
     <scaling units="% of learned stroke" expression="x/40.96" to_byte="x*40.96" format="0" fineincrement="1" coarseincrement="4.0" />
    </table>
    <description>Motor duty used to drive the TGVs towards their closed stop, by valve position (closed meaning inferred). Leave alone unless the TGV actuators are changed.</description>
-  </table>
-  <table type="2D" name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x020580">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204a0">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Upper cruise speed by meter (market) code; the name 'maximum cruise speed' is inferred from the values. mph-meter version with the meter cruise option.</description>
   </table>
   <table type="1D" name="MAP Sensor Voltage Low Limit (P0107)" category="Sensors" storagetype="uint16" endian="big" userlevel="3" storageaddress="0x029094">
    <scaling units="V" expression="x/13107.2" to_byte="x*13107.2" format="0.000" fineincrement="0.01" coarseincrement="0.04" />
@@ -9076,10 +9218,6 @@ B270 is used in fan mode 7: duty = max.</description>
    </table>
    <description>Rail pressure target in combustion mode 1 (an early warm-up phase).</description>
   </table>
-  <table name="HPFP Feedforward Command" storageaddress="0x0254e4">
-   <table type="X Axis" storageaddress="0x02523c" />
-   <table type="Y Axis" storageaddress="0x02521c" />
-  </table>
   <table name="HPFP Proportional Gain" storageaddress="0x021020">
    <table type="Y Axis" storageaddress="0x020dea" />
   </table>
@@ -9235,12 +9373,8 @@ B270 is used in fan mode 7: duty = max.</description>
   <table name="Transient Fuel Throttle-Rate Gain (AT/CVT)" storageaddress="0x01b54a">
    <table type="Y Axis" storageaddress="0x01dafc" />
   </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x01b53a">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01d904" logparam="P8">
-    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
+  <table name="Transient Fuel Throttle-Rate RPM Multiplier" storageaddress="0x01b53a">
+   <table type="Y Axis" storageaddress="0x01d904" />
   </table>
   <table name="Transient Fuel Throttle-Rate Term Minimum" storageaddress="0x01b510">
    <table type="Y Axis" storageaddress="0x01d914" />
@@ -10004,7 +10138,7 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table type="2D" name="Closed-Pedal Timing Coolant Compensation RPM Multiplier" category="Ignition Timing//Idle &amp; Closed-Pedal Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x011c8c">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01daac" logparam="P8">
-    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    </table>
    <description>Scales Closed-Pedal Timing Coolant Compensation by rpm (1.0 = full amount).</description>
   </table>
@@ -10041,6 +10175,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
   </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f662">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01da6c" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f65d">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f662">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01da6c" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f65d">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 1, Default). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 1, Default, Monitor)" storageaddress="0x025764">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 1, Default, Monitor)" storageaddress="0x025ee4">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
+  </table>
   <table name="Requested Torque A (Drive Mode 2, Sport)" storageaddress="0x00e948">
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
@@ -10048,6 +10212,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 2, Sport)" storageaddress="0x00e1c8">
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f708">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01da6c" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f702">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f708">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01da6c" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f702">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 2, Sport). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 2, Sport, Monitor)" storageaddress="0x025264">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 2, Sport, Monitor)" storageaddress="0x0259e4">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
   </table>
   <table name="Requested Torque A (Drive Mode 3, Intelligent)" storageaddress="0x00ebc8">
    <table type="X Axis" storageaddress="0x00e1a0" />
@@ -10057,6 +10251,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
   </table>
+  <table name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x0254e4">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x025c64">
+   <table type="X Axis" storageaddress="0x02523c" />
+   <table type="Y Axis" storageaddress="0x02521c" />
+  </table>
   <table name="Requested Torque A (Drive Mode 4, Sport Sharp)" storageaddress="0x00f110">
    <table type="X Axis" storageaddress="0x00f0e8" />
    <table type="Y Axis" storageaddress="0x00f0c8" />
@@ -10064,6 +10266,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 4, Sport Sharp)" storageaddress="0x00f390">
    <table type="X Axis" storageaddress="0x00f0e8" />
    <table type="Y Axis" storageaddress="0x00f0c8" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x02642c">
+   <table type="X Axis" storageaddress="0x026184" />
+   <table type="Y Axis" storageaddress="0x026164" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x0261ac">
+   <table type="X Axis" storageaddress="0x026184" />
+   <table type="Y Axis" storageaddress="0x026164" />
   </table>
   <table name="Target Torque Rise Step Stage 1 (Drive Mode 2, Sport)" storageaddress="0x00fd7a">
    <table type="X Axis" storageaddress="0x00fd66" />
@@ -10485,17 +10695,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   </table>
   <table name="Torque Response Filter Weight (Throttle Closing)" storageaddress="0x0086fe">
    <table type="Y Axis" storageaddress="0x01d8d4" />
-  </table>
-  <table type="2D" name="Torque Model Filter Multiplier A" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0087c2">
-   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
-   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01dafc" logparam="P2">
-    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Torque-model smoothing multiplier by coolant (1.0 = normal; very high values mean no smoothing), used for a while after a combustion-mode change while final timing is still well short of the spark target. Leave alone unless you know the model.</description>
-  </table>
-  <table name="Torque Model Filter Multiplier A (Alt)" storageaddress="0x008834">
-   <table type="Y Axis" storageaddress="0x01dafc" />
   </table>
   <table name="Spark Compensation Filter Rate (High Pressure)" storageaddress="0x011e4c">
    <table type="Y Axis" storageaddress="0x01d8d4" />
@@ -11389,14 +11588,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Cruise Minimum Speed (Meter Cruise Option)" storageaddress="0x022cf8">
    <table type="Y Axis" storageaddress="0x022998" />
   </table>
-  <table type="2D" name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x022a78">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x022998">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Upper cruise speed by meter (market) code; the name 'maximum cruise speed' is inferred from the values. mph-meter version with the meter cruise option.</description>
-  </table>
   <table name="Cruise Maximum Speed (Meter Cruise Option, Alternate)" storageaddress="0x022c78">
    <table type="Y Axis" storageaddress="0x022998" />
   </table>
@@ -11431,6 +11622,33 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   </table>
   <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" storageaddress="0x01c906">
    <table type="Y Axis" storageaddress="0x01c8f8" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" storageaddress="0x022a38">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option)" storageaddress="0x022a58">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Set Speed Step per Press" storageaddress="0x022a78">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" storageaddress="0x0229a8">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option)" storageaddress="0x0229c8">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Set Speed Step when Held" storageaddress="0x0229e8">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" storageaddress="0x022a98">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option)" storageaddress="0x022ab8">
+   <table type="Y Axis" storageaddress="0x022998" />
+  </table>
+  <table name="Cruise Speed Difference Threshold" storageaddress="0x022ad8">
+   <table type="Y Axis" storageaddress="0x022998" />
   </table>
   <table name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" storageaddress="0x022bb8">
    <table type="Y Axis" storageaddress="0x022998" />
@@ -14854,10 +15072,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    </table>
    <description>Replaces Target Rail Pressure (Combustion Mode 1) while a fallback flag is set, by coolant.</description>
   </table>
-  <table name="HPFP Feedforward Command" storageaddress="0x027610">
-   <table type="X Axis" storageaddress="0x027368" />
-   <table type="Y Axis" storageaddress="0x027348" />
-  </table>
   <table name="HPFP Proportional Gain" storageaddress="0x023410">
    <table type="Y Axis" storageaddress="0x0231fa" />
   </table>
@@ -15152,12 +15366,8 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Transient Fuel Throttle-Rate Gain (AT/CVT)" storageaddress="0x01cfda">
    <table type="Y Axis" storageaddress="0x01f80c" />
   </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x01cfca">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01f614" logparam="P8">
-    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
+  <table name="Transient Fuel Throttle-Rate RPM Multiplier" storageaddress="0x01cfca">
+   <table type="Y Axis" storageaddress="0x01f614" />
   </table>
   <table name="Transient Fuel Throttle-Rate Term Minimum" storageaddress="0x01cfa0">
    <table type="Y Axis" storageaddress="0x01f624" />
@@ -16195,7 +16405,7 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table type="2D" name="Closed-Pedal Timing Coolant Compensation RPM Multiplier" category="Ignition Timing//Idle &amp; Closed-Pedal Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x0130e8">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01f7bc" logparam="P8">
-    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    </table>
    <description>Scales Closed-Pedal Timing Coolant Compensation by rpm (1.0 = full amount).</description>
   </table>
@@ -16249,6 +16459,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00f794" />
    <table type="Y Axis" storageaddress="0x00f774" />
   </table>
+  <table name="Requested Torque B (Drive Mode 1, Default, Monitor)" storageaddress="0x027890">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 1, Default, Monitor)" storageaddress="0x028010">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
+  </table>
   <table name="Requested Torque A (Drive Mode 2, Sport)" storageaddress="0x00ff3c">
    <table type="X Axis" storageaddress="0x00f794" />
    <table type="Y Axis" storageaddress="0x00f774" />
@@ -16256,6 +16474,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 2, Sport)" storageaddress="0x00f7bc">
    <table type="X Axis" storageaddress="0x00f794" />
    <table type="Y Axis" storageaddress="0x00f774" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 2, Sport, Monitor)" storageaddress="0x027390">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 2, Sport, Monitor)" storageaddress="0x027b10">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
   </table>
   <table name="Requested Torque A (Drive Mode 3, Intelligent)" storageaddress="0x0101bc">
    <table type="X Axis" storageaddress="0x00f794" />
@@ -16265,6 +16491,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00f794" />
    <table type="Y Axis" storageaddress="0x00f774" />
   </table>
+  <table name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x027610">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x027d90">
+   <table type="X Axis" storageaddress="0x027368" />
+   <table type="Y Axis" storageaddress="0x027348" />
+  </table>
   <table name="Requested Torque A (Drive Mode 4, Sport Sharp)" storageaddress="0x010704">
    <table type="X Axis" storageaddress="0x0106dc" />
    <table type="Y Axis" storageaddress="0x0106bc" />
@@ -16272,6 +16506,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 4, Sport Sharp)" storageaddress="0x010984">
    <table type="X Axis" storageaddress="0x0106dc" />
    <table type="Y Axis" storageaddress="0x0106bc" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x028558">
+   <table type="X Axis" storageaddress="0x0282b0" />
+   <table type="Y Axis" storageaddress="0x028290" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x0282d8">
+   <table type="X Axis" storageaddress="0x0282b0" />
+   <table type="Y Axis" storageaddress="0x028290" />
   </table>
   <table type="3D" name="Target Torque Rise Step Stage 1 (Drive Mode 1, Default)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="10" sizey="5" userlevel="3" storageaddress="0x011102">
    <scaling category="Default" units="ft-lb per 10 ms" expression="(x/80-200)*0.7375621" to_byte="((x/0.7375621)+200)*80" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -17095,8 +17337,13 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    </table>
    <description>Torque-model smoothing multiplier by coolant (1.0 = normal; very high values mean no smoothing), used in another phase after a combustion-mode change. Leave alone.</description>
   </table>
-  <table name="Torque Model Filter Multiplier A (Alt)" storageaddress="0x0087f4">
-   <table type="Y Axis" storageaddress="0x01f80c" />
+  <table type="2D" name="Torque Model Filter Multiplier A (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0087f4">
+   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01f80c" logparam="P2">
+    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Alternate version of Torque Model Filter Multiplier A, used when an unidentified flag is set. Leave alone unless you know the model.</description>
   </table>
   <table type="2D" name="Torque Model Filter Multiplier C (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x008816">
    <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
@@ -18342,53 +18589,23 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" storageaddress="0x01e1b0">
    <table type="Y Axis" storageaddress="0x01e1a2" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024dbc">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change per press of the cruise switch, by meter type (meter cruise option, alternate).</description>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" storageaddress="0x024dbc">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step per Press (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024ddc">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change per press of the cruise switch, by meter type (meter cruise option).</description>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option)" storageaddress="0x024ddc">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step per Press" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024dfc">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change per press of the cruise switch, by meter type.</description>
+  <table name="Cruise Set Speed Step per Press" storageaddress="0x024dfc">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024d2c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change while the cruise switch is held, by meter type (meter cruise option, alternate).</description>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" storageaddress="0x024d2c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step when Held (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024d4c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change while the cruise switch is held, by meter type (meter cruise option).</description>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option)" storageaddress="0x024d4c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Set Speed Step when Held" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024d6c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Set speed change while the cruise switch is held, by meter type.</description>
+  <table name="Cruise Set Speed Step when Held" storageaddress="0x024d6c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
   <table type="2D" name="Cruise Stepped Set Speed Mode (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint8" endian="big" sizey="16" userlevel="4" storageaddress="0x024d8c">
    <scaling units="flag (1 = set)" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
@@ -18411,29 +18628,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    </table>
    <description>1 = the set and resume switches move the cruise set speed in multiples of the per-press step; 0 = they move it by the step from the current value. By meter (market) code.</description>
   </table>
-  <table type="2D" name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024e1c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" storageaddress="0x024e1c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Speed Difference Threshold (Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024e3c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option)" storageaddress="0x024e3c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
-  <table type="2D" name="Cruise Speed Difference Threshold" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x024e5c">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x024d1c">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Speed difference between the car and the cruise target above which a set or resume switch press is flagged in the set-speed logic. By meter (market) code.</description>
+  <table name="Cruise Speed Difference Threshold" storageaddress="0x024e5c">
+   <table type="Y Axis" storageaddress="0x024d1c" />
   </table>
   <table name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" storageaddress="0x024f3c">
    <table type="Y Axis" storageaddress="0x024d1c" />
@@ -22043,10 +22245,6 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
    </table>
    <description>Rail pressure target in combustion mode 1 (an early warm-up phase).</description>
   </table>
-  <table name="HPFP Feedforward Command" storageaddress="0x0233ec">
-   <table type="X Axis" storageaddress="0x023144" />
-   <table type="Y Axis" storageaddress="0x023124" />
-  </table>
   <table name="HPFP Proportional Gain" storageaddress="0x01ec40">
    <table type="Y Axis" storageaddress="0x01ea2a" />
   </table>
@@ -22264,12 +22462,8 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
   <table name="Transient Fuel Throttle-Rate Gain (AT/CVT)" storageaddress="0x0198c2">
    <table type="Y Axis" storageaddress="0x01b9e4" />
   </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x0198b2">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01b954" logparam="P8">
-    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
+  <table name="Transient Fuel Throttle-Rate RPM Multiplier" storageaddress="0x0198b2">
+   <table type="Y Axis" storageaddress="0x01b954" />
   </table>
   <table name="Transient Fuel Throttle-Rate Term Minimum" storageaddress="0x019888">
    <table type="Y Axis" storageaddress="0x01b964" />
@@ -22980,6 +23174,38 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
    <description>Boost feedback (proportional and integral) only runs while the boost target is above atmospheric by more than this, by rpm; otherwise feedback is zero and the integral is reset.</description>
   </table>
   <table name="Low-DAM Boost Cut Cell Threshold" storageaddress="0x0140a2" />
+  <table name="Requested Torque B (Drive Mode 1, Default, Monitor)" storageaddress="0x02366c">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 1, Default, Monitor)" storageaddress="0x023dec">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 2, Sport, Monitor)" storageaddress="0x02316c">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 2, Sport, Monitor)" storageaddress="0x0238ec">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x0233ec">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x023b6c">
+   <table type="X Axis" storageaddress="0x023144" />
+   <table type="Y Axis" storageaddress="0x023124" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x024334">
+   <table type="X Axis" storageaddress="0x02408c" />
+   <table type="Y Axis" storageaddress="0x02406c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x0240b4">
+   <table type="X Axis" storageaddress="0x02408c" />
+   <table type="Y Axis" storageaddress="0x02406c" />
+  </table>
   <table type="3D" name="Target Torque Rise Step Stage 1 (Drive Mode 1, Default)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="10" sizey="5" userlevel="3" storageaddress="0x00f456">
    <scaling category="Default" units="ft-lb per 10 ms" expression="(x/80-200)*0.7375621" to_byte="((x/0.7375621)+200)*80" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
    <scaling category="Nm" units="Nm per 10 ms" expression="x/80-200" to_byte="(x+200)*80" format="0.00" fineincrement="0.05" coarseincrement="0.2" />
@@ -23552,8 +23778,13 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
    </table>
    <description>Torque-model smoothing multiplier by coolant (1.0 = normal; very high values mean no smoothing), used for a while after a combustion-mode change while final timing is still well short of the spark target. Leave alone unless you know the model.</description>
   </table>
-  <table name="Torque Model Filter Multiplier A (Alt)" storageaddress="0x00890a">
-   <table type="Y Axis" storageaddress="0x01b9e4" />
+  <table type="2D" name="Torque Model Filter Multiplier A (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x00890a">
+   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01b9e4" logparam="P2">
+    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Alternate version of Torque Model Filter Multiplier A, used when an unidentified flag is set. Leave alone unless you know the model.</description>
   </table>
   <table name="Spark Compensation Filter Rate (High Pressure)" storageaddress="0x0112f2">
    <table type="Y Axis" storageaddress="0x01b934" />
@@ -24217,14 +24448,6 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
   <table name="Cruise Minimum Speed (Meter Cruise Option)" storageaddress="0x020858">
    <table type="Y Axis" storageaddress="0x0204f8" />
   </table>
-  <table type="2D" name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x0205d8">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x0204f8">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Upper cruise speed by meter (market) code; the name 'maximum cruise speed' is inferred from the values. mph-meter version with the meter cruise option.</description>
-  </table>
   <table name="Cruise Maximum Speed (Meter Cruise Option, Alternate)" storageaddress="0x0207d8">
    <table type="Y Axis" storageaddress="0x0204f8" />
   </table>
@@ -24259,6 +24482,33 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
   </table>
   <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" storageaddress="0x01a9f0">
    <table type="Y Axis" storageaddress="0x01a9e2" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" storageaddress="0x020598">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option)" storageaddress="0x0205b8">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Set Speed Step per Press" storageaddress="0x0205d8">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" storageaddress="0x020508">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option)" storageaddress="0x020528">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held" storageaddress="0x020548">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" storageaddress="0x0205f8">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option)" storageaddress="0x020618">
+   <table type="Y Axis" storageaddress="0x0204f8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold" storageaddress="0x020638">
+   <table type="Y Axis" storageaddress="0x0204f8" />
   </table>
   <table name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" storageaddress="0x020718">
    <table type="Y Axis" storageaddress="0x0204f8" />
@@ -27711,10 +27961,6 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
    </table>
    <description>Rail pressure target in combustion mode 1 (an early warm-up phase).</description>
   </table>
-  <table name="HPFP Feedforward Command" storageaddress="0x025a24">
-   <table type="X Axis" storageaddress="0x02577c" />
-   <table type="Y Axis" storageaddress="0x02575c" />
-  </table>
   <table name="HPFP Proportional Gain" storageaddress="0x021560">
    <table type="Y Axis" storageaddress="0x02132a" />
   </table>
@@ -27870,12 +28116,8 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
   <table name="Transient Fuel Throttle-Rate Gain (AT/CVT)" storageaddress="0x01b5c6">
    <table type="Y Axis" storageaddress="0x01e03c" />
   </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x01b5b6">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01de44" logparam="P8">
-    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
+  <table name="Transient Fuel Throttle-Rate RPM Multiplier" storageaddress="0x01b5b6">
+   <table type="Y Axis" storageaddress="0x01de44" />
   </table>
   <table name="Transient Fuel Throttle-Rate Term Minimum" storageaddress="0x01b58c">
    <table type="Y Axis" storageaddress="0x01de54" />
@@ -28639,7 +28881,7 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table type="2D" name="Closed-Pedal Timing Coolant Compensation RPM Multiplier" category="Ignition Timing//Idle &amp; Closed-Pedal Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x011c98">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x01dfec" logparam="P8">
-    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    </table>
    <description>Scales Closed-Pedal Timing Coolant Compensation by rpm (1.0 = full amount).</description>
   </table>
@@ -28693,6 +28935,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
   </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f662">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01dfac" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f65d">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f662">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01dfac" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f65d">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 1, Default). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 1, Default, Monitor)" storageaddress="0x025ca4">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 1, Default, Monitor)" storageaddress="0x026424">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
+  </table>
   <table name="Requested Torque A (Drive Mode 2, Sport)" storageaddress="0x00e948">
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
@@ -28700,6 +28972,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 2, Sport)" storageaddress="0x00e1c8">
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f708">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01dfac" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f702">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x00f708">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x01dfac" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x00f702">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 2, Sport). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 2, Sport, Monitor)" storageaddress="0x0257a4">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 2, Sport, Monitor)" storageaddress="0x025f24">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
   </table>
   <table name="Requested Torque A (Drive Mode 3, Intelligent)" storageaddress="0x00ebc8">
    <table type="X Axis" storageaddress="0x00e1a0" />
@@ -28709,6 +29011,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x00e1a0" />
    <table type="Y Axis" storageaddress="0x00e180" />
   </table>
+  <table name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x025a24">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x0261a4">
+   <table type="X Axis" storageaddress="0x02577c" />
+   <table type="Y Axis" storageaddress="0x02575c" />
+  </table>
   <table name="Requested Torque A (Drive Mode 4, Sport Sharp)" storageaddress="0x00f110">
    <table type="X Axis" storageaddress="0x00f0e8" />
    <table type="Y Axis" storageaddress="0x00f0c8" />
@@ -28716,6 +29026,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 4, Sport Sharp)" storageaddress="0x00f390">
    <table type="X Axis" storageaddress="0x00f0e8" />
    <table type="Y Axis" storageaddress="0x00f0c8" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x02696c">
+   <table type="X Axis" storageaddress="0x0266c4" />
+   <table type="Y Axis" storageaddress="0x0266a4" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x0266ec">
+   <table type="X Axis" storageaddress="0x0266c4" />
+   <table type="Y Axis" storageaddress="0x0266a4" />
   </table>
   <table name="Target Torque Rise Step Stage 1 (Drive Mode 2, Sport)" storageaddress="0x00fd7a">
    <table type="X Axis" storageaddress="0x00fd66" />
@@ -29141,17 +29459,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   </table>
   <table name="Torque Response Filter Weight (Throttle Closing)" storageaddress="0x0086fe">
    <table type="Y Axis" storageaddress="0x01de14" />
-  </table>
-  <table type="2D" name="Torque Model Filter Multiplier A" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0087c2">
-   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
-   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x01e03c" logparam="P2">
-    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
-    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Torque-model smoothing multiplier by coolant (1.0 = normal; very high values mean no smoothing), used for a while after a combustion-mode change while final timing is still well short of the spark target. Leave alone unless you know the model.</description>
-  </table>
-  <table name="Torque Model Filter Multiplier A (Alt)" storageaddress="0x008834">
-   <table type="Y Axis" storageaddress="0x01e03c" />
   </table>
   <table name="Spark Compensation Filter Rate (High Pressure)" storageaddress="0x011e58">
    <table type="Y Axis" storageaddress="0x01de14" />
@@ -30045,14 +30352,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Cruise Minimum Speed (Meter Cruise Option)" storageaddress="0x023238">
    <table type="Y Axis" storageaddress="0x022ed8" />
   </table>
-  <table type="2D" name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x022fb8">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x022ed8">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Upper cruise speed by meter (market) code; the name 'maximum cruise speed' is inferred from the values. mph-meter version with the meter cruise option.</description>
-  </table>
   <table name="Cruise Maximum Speed (Meter Cruise Option, Alternate)" storageaddress="0x0231b8">
    <table type="Y Axis" storageaddress="0x022ed8" />
   </table>
@@ -30087,6 +30386,33 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   </table>
   <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" storageaddress="0x01c982">
    <table type="Y Axis" storageaddress="0x01c974" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" storageaddress="0x022f78">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option)" storageaddress="0x022f98">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Set Speed Step per Press" storageaddress="0x022fb8">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" storageaddress="0x022ee8">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option)" storageaddress="0x022f08">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Set Speed Step when Held" storageaddress="0x022f28">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" storageaddress="0x022fd8">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option)" storageaddress="0x022ff8">
+   <table type="Y Axis" storageaddress="0x022ed8" />
+  </table>
+  <table name="Cruise Speed Difference Threshold" storageaddress="0x023018">
+   <table type="Y Axis" storageaddress="0x022ed8" />
   </table>
   <table name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" storageaddress="0x0230f8">
    <table type="Y Axis" storageaddress="0x022ed8" />
@@ -33515,10 +33841,6 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
    </table>
    <description>Rail pressure target in combustion mode 3 (the phase before normal running) with the accelerator fully released, by coolant.</description>
   </table>
-  <table name="HPFP Feedforward Command" storageaddress="0x028e4c">
-   <table type="X Axis" storageaddress="0x028ba4" />
-   <table type="Y Axis" storageaddress="0x028b84" />
-  </table>
   <table name="HPFP Proportional Gain" storageaddress="0x02542c">
    <table type="Y Axis" storageaddress="0x0251f6" />
   </table>
@@ -33784,12 +34106,8 @@ Road speed per 1000 rpm for gear index 1-8. The values (11.3 to 53.9 km/h per 10
   <table name="Transient Fuel Throttle-Rate Gain (AT/CVT)" storageaddress="0x01ef36">
    <table type="Y Axis" storageaddress="0x0219b0" />
   </table>
-  <table type="2D" name="Transient Fuel Throttle-Rate RPM Multiplier" category="Fueling//Transient Fueling" storagetype="uint8" endian="big" sizey="16" userlevel="2" storageaddress="0x01ef26">
-   <scaling units="multiplier" expression="x/256" to_byte="x*256" format="0.000" fineincrement="0.004" coarseincrement="0.016" />
-   <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x0217b8" logparam="P8">
-    <scaling units="RPM" expression="x*25" to_byte="x/25" format="0" fineincrement="25" coarseincrement="100.0" />
-   </table>
-   <description>Scales the throttle-movement transient fuel by rpm (256 = x1.0). Raise it for more tip-in fuel at that rpm. Not active for the first second with the pedal released or at steady idle at standstill.</description>
+  <table name="Transient Fuel Throttle-Rate RPM Multiplier" storageaddress="0x01ef26">
+   <table type="Y Axis" storageaddress="0x0217b8" />
   </table>
   <table name="Transient Fuel Throttle-Rate Term Minimum" storageaddress="0x01eefc">
    <table type="Y Axis" storageaddress="0x0217c8" />
@@ -34796,7 +35114,7 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table type="2D" name="Closed-Pedal Timing Coolant Compensation RPM Multiplier" category="Ignition Timing//Idle &amp; Closed-Pedal Timing" storagetype="int8" endian="big" sizey="16" userlevel="3" storageaddress="0x0149f8">
    <scaling units="multiplier" expression="x/128" to_byte="x*128" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
    <table type="Y Axis" name="Engine Speed" storagetype="uint8" endian="big" storageaddress="0x021960" logparam="P8">
-    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="1" coarseincrement="4.0" />
+    <scaling units="RPM" expression="x*12.5" to_byte="x/12.5" format="0" fineincrement="12.5" coarseincrement="50.0" />
    </table>
    <description>Scales Closed-Pedal Timing Coolant Compensation by rpm (1.0 = full amount).</description>
   </table>
@@ -34850,6 +35168,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x010b64" />
    <table type="Y Axis" storageaddress="0x010b44" />
   </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x012026">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x021920" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x012021">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 1, Default, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x012026">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x021920" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x012021">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 1, Default). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 1, Default, Monitor)" storageaddress="0x0290cc">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 1, Default, Monitor)" storageaddress="0x02984c">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
+  </table>
   <table name="Requested Torque A (Drive Mode 2, Sport)" storageaddress="0x01130c">
    <table type="X Axis" storageaddress="0x010b64" />
    <table type="Y Axis" storageaddress="0x010b44" />
@@ -34857,6 +35205,36 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 2, Sport)" storageaddress="0x010b8c">
    <table type="X Axis" storageaddress="0x010b64" />
    <table type="Y Axis" storageaddress="0x010b44" />
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x0120cc">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x021920" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x0120c6">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Upper limit on the requested torque of this drive mode, by gear and rpm.</description>
+  </table>
+  <table type="3D" name="Requested Torque Limit by Gear (Drive Mode 2, Sport, Monitor)" category="Torque &amp; Throttle//Requested Torque" storagetype="uint16" endian="big" sizex="16" sizey="5" userlevel="2" storageaddress="0x0120cc">
+   <scaling category="Default" units="ft-lb" expression="(x/80-200)*0.7375621" to_byte="(x/0.7375621+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <scaling category="Nm" units="Nm" expression="x/80-200" to_byte="(x+200)*80" format="0.0" fineincrement="1" coarseincrement="4.0" />
+   <table type="X Axis" name="Engine Speed" storagetype="uint16" endian="big" storageaddress="0x021920" logparam="P8">
+    <scaling units="RPM" expression="x*0.1953125" to_byte="x/0.1953125" format="0" fineincrement="50" coarseincrement="200.0" />
+   </table>
+   <table type="Y Axis" name="Gear" storagetype="uint8" endian="big" storageaddress="0x0120c6">
+    <scaling units="gear" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Safety-monitor copy of Requested Torque Limit by Gear (Drive Mode 2, Sport). Keep it identical to the main table: change both together or expect a throttle/torque plausibility fault.</description>
+  </table>
+  <table name="Requested Torque B (Drive Mode 2, Sport, Monitor)" storageaddress="0x028bcc">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 2, Sport, Monitor)" storageaddress="0x02934c">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
   </table>
   <table name="Requested Torque A (Drive Mode 3, Intelligent)" storageaddress="0x01158c">
    <table type="X Axis" storageaddress="0x010b64" />
@@ -34866,6 +35244,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    <table type="X Axis" storageaddress="0x010b64" />
    <table type="Y Axis" storageaddress="0x010b44" />
   </table>
+  <table name="Requested Torque B (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x028e4c">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 3, Intelligent, Monitor)" storageaddress="0x0295cc">
+   <table type="X Axis" storageaddress="0x028ba4" />
+   <table type="Y Axis" storageaddress="0x028b84" />
+  </table>
   <table name="Requested Torque A (Drive Mode 4, Sport Sharp)" storageaddress="0x011ad4">
    <table type="X Axis" storageaddress="0x011aac" />
    <table type="Y Axis" storageaddress="0x011a8c" />
@@ -34873,6 +35259,14 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Requested Torque B (Drive Mode 4, Sport Sharp)" storageaddress="0x011d54">
    <table type="X Axis" storageaddress="0x011aac" />
    <table type="Y Axis" storageaddress="0x011a8c" />
+  </table>
+  <table name="Requested Torque B (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x029d94">
+   <table type="X Axis" storageaddress="0x029aec" />
+   <table type="Y Axis" storageaddress="0x029acc" />
+  </table>
+  <table name="Requested Torque A (Drive Mode 4, Sport Sharp, Monitor)" storageaddress="0x029b14">
+   <table type="X Axis" storageaddress="0x029aec" />
+   <table type="Y Axis" storageaddress="0x029acc" />
   </table>
   <table name="Target Torque Rise Step Stage 1 (Drive Mode 2, Sport)" storageaddress="0x01273e">
    <table type="X Axis" storageaddress="0x01272a" />
@@ -35325,8 +35719,13 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
    </table>
    <description>Torque-model smoothing multiplier by coolant (1.0 = normal; very high values mean no smoothing), used in another phase after a combustion-mode change. Leave alone.</description>
   </table>
-  <table name="Torque Model Filter Multiplier A (Alt)" storageaddress="0x008834">
-   <table type="Y Axis" storageaddress="0x0219b0" />
+  <table type="2D" name="Torque Model Filter Multiplier A (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x008834">
+   <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
+   <table type="Y Axis" name="Coolant Temp" storagetype="uint16" endian="big" storageaddress="0x0219b0" logparam="P2">
+    <scaling category="Default" units="degrees F" expression="(x/409.6-40)*1.8+32" to_byte="((x-32)/1.8+40)*409.6" format="0" fineincrement="2" coarseincrement="8.0" />
+    <scaling category="degrees C" units="degrees C" expression="x/409.6-40" to_byte="(x+40)*409.6" format="0" fineincrement="1" coarseincrement="4.0" />
+   </table>
+   <description>Alternate version of Torque Model Filter Multiplier A, used when an unidentified flag is set. Leave alone unless you know the model.</description>
   </table>
   <table type="2D" name="Torque Model Filter Multiplier C (Alt)" category="Torque &amp; Throttle//Torque Model" storagetype="uint16" endian="big" sizey="16" userlevel="4" storageaddress="0x0097d6">
    <scaling units="multiplier" expression="x/512" to_byte="x*512" format="0.00" fineincrement="0.01" coarseincrement="0.04" />
@@ -36508,14 +36907,6 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   <table name="Cruise Minimum Speed (Meter Cruise Option)" storageaddress="0x027124">
    <table type="Y Axis" storageaddress="0x026dc4" />
   </table>
-  <table type="2D" name="Cruise Maximum Speed (mph Meter, Meter Cruise Option)" category="Vehicle Functions//Cruise Control" storagetype="uint16" endian="big" sizey="16" userlevel="3" storageaddress="0x026ea4">
-   <scaling category="Default" units="km/h" expression="x/128" to_byte="x*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <scaling category="mph" units="mph" expression="x/128*0.621371" to_byte="x/0.621371*128" format="0.0" fineincrement="1" coarseincrement="4.0" />
-   <table type="Y Axis" name="Code" storagetype="uint8" endian="big" storageaddress="0x026dc4">
-    <scaling units="code" expression="x" to_byte="x" format="0" fineincrement="1" coarseincrement="4.0" />
-   </table>
-   <description>Upper cruise speed by meter (market) code; the name 'maximum cruise speed' is inferred from the values. mph-meter version with the meter cruise option.</description>
-  </table>
   <table name="Cruise Maximum Speed (Meter Cruise Option, Alternate)" storageaddress="0x0270a4">
    <table type="Y Axis" storageaddress="0x026dc4" />
   </table>
@@ -36550,6 +36941,33 @@ Units: degrees BTDC = 180 - x/2 (segment 3 offset x; same frame as the other inj
   </table>
   <table name="Cruise Acceleration Cancel Threshold (Meter Cruise Option)" storageaddress="0x0202f2">
    <table type="Y Axis" storageaddress="0x0202e4" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option, Alternate)" storageaddress="0x026e64">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Set Speed Step per Press (Meter Cruise Option)" storageaddress="0x026e84">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Set Speed Step per Press" storageaddress="0x026ea4">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option, Alternate)" storageaddress="0x026dd4">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Set Speed Step when Held (Meter Cruise Option)" storageaddress="0x026df4">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Set Speed Step when Held" storageaddress="0x026e14">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option, Alternate)" storageaddress="0x026ec4">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Speed Difference Threshold (Meter Cruise Option)" storageaddress="0x026ee4">
+   <table type="Y Axis" storageaddress="0x026dc4" />
+  </table>
+  <table name="Cruise Speed Difference Threshold" storageaddress="0x026f04">
+   <table type="Y Axis" storageaddress="0x026dc4" />
   </table>
   <table name="Cruise Engage Speed Upper Limit (Meter Cruise Option, Alternate, Driver-Assist Flag)" storageaddress="0x026fe4">
    <table type="Y Axis" storageaddress="0x026dc4" />

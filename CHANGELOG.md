@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.13-beta (2026-12-30)
+
+- **New ROM: LF9G100T**, the newest calibration for the 2020 USA WRX 6MT. It has the same tune as LF9G003T with newer software. RomRaider
+  and EcuFlash definitions, and SUBUDS logging with trouble codes and learned values.
+- **LF9L000E** is the newest calibration for the 2021 USA WRX 6MT. It was listed as "not confirmed"; the definitions and the
+  ROM list have its details now.
+- `DIT_Logger_SUBUDS.xml`: parameter descriptions no longer repeat themselves, and the two that still mentioned the logging patch
+  are fixed. If you use this file, replace it to log an LF9G100T. Nothing else in it changed.
+
 ## v0.9.12.1-beta (2026-12-27)
 
 - **Fixed: Low Voltage Idle-Up Idle Speed Minimum** showed about 13 rpm instead of 837.5 rpm on 164 ROMs (139 in the 2.0 /

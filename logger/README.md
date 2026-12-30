@@ -105,7 +105,7 @@ allows without any unlock, and it only reads: it changes nothing in the ROM or i
 
 * [RomRaider 1.2.0](https://github.com/RomRaider/RomRaider/releases) or later. If you used the test builds from my
   RomRaider fork, switch to 1.2.0: it has everything they had.
-* `DIT_Logger_SUBUDS.xml` from this folder: one file for every supported ROM (the 256 2.0, 1.6 and 2019–2022 Ascent
+* `DIT_Logger_SUBUDS.xml` from this folder: one file for every supported ROM (the 257 2.0, 1.6 and 2019–2022 Ascent
   ROMs, the sixteen 2020–2022 Legacy / Outback XT ROMs, the 20 ROMs of the 2013–2015 Forester XT and all 36 RH850 ROMs).
   The release has a copy too; this folder always has the latest.
 * The same J2534 cable as for SSM.
@@ -124,7 +124,7 @@ RomRaider identifies your ECU first and shows only the parameters that exist on 
 The names and units match the other files, so a log from SUBUDS reads the same as one from SSM.
 
 The memory location of each value differs from ROM to ROM. I checked every one in an emulator running each ROM's
-own code: it had to return the same value the ECU's normal SSM read does, on all 276 SH ROMs that have SSM. The Legacy / Outback
+own code: it had to return the same value the ECU's normal SSM read does, on all 277 SH ROMs that have SSM. The Legacy / Outback
 XT has none: there each address was matched to the Ascent's through the two builds' code, and the emulator checked
 that each value reads back from it. If your ECU isn't one of
 the supported calibrations, it still connects, but no parameters show up; nothing is guessed.
@@ -144,7 +144,7 @@ Protocol SH725XX. Not tried on a car yet.
   Open your ROM in RomRaider's editor first and the rows and columns show its own rpm and load ranges (those settings
   are in the ROM, which the ECU only lets UDS read with security access); otherwise they're numbered. On the
   2013–2015 Forester XT the ranges are fixed in the ECU software rather than set in the ROM, so this file lists them
-  and RomRaider 1.2.0 shows them without an open ROM. Where each ROM keeps these values was checked by running each of the 292 ROMs' own code. The 2021–2022 Ascent (LT8H…, LT8J…)
+  and RomRaider 1.2.0 shows them without an open ROM. Where each ROM keeps these values was checked by running each of the 293 ROMs' own code. The 2021–2022 Ascent (LT8H…, LT8J…)
   and the Legacy / Outback XT show everything but the cam positions.
 
 For the standard OBD-II parameters, use the regular files.

@@ -167,7 +167,7 @@ confirmed" mark the ones I could not check. Every ROM in these lists logs throug
 were later replaced by an update, or are builds that Subaru's update database doesn't cover (mostly JDM).
 
 <details>
-<summary><b>WRX and WRX S4</b>: 99 ROMs, 2014–2021</summary>
+<summary><b>WRX and WRX S4</b>: 101 ROMs, 2014–2021</summary>
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
@@ -256,10 +256,12 @@ were later replaced by an update, or are builds that Subaru's update database do
 | WRX | 2019 (2.5 MB ECU) | CVT | USA | **LF9D030g** ★ | 2035 | 229 |
 | WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G001T** | 2050 | 231 |
 | WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G002T** | 2050 | 231 |
-| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G003T** ★ | 2050 | 231 |
+| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G003T** | 2050 | 231 |
+| WRX | 2020 (2.5 MB ECU) | 6MT | USA | **LF9G100T** ★ | 2050 | 231 |
 | WRX | 2020 (2.5 MB ECU) | CVT | USA | **LF9G002S** ★ | 2050 | 231 |
 | WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9J001E** | 2056 | 231 |
-| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9K000E** ★ | 2056 | 231 |
+| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9K000E** | 2056 | 231 |
+| WRX | 2021 (2.5 MB ECU) | 6MT | USA | **LF9L000E** ★ | 2056 | 231 |
 | WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9J000D** | 2050 | 231 |
 | WRX | 2021 (2.5 MB ECU) | CVT | USA | **LF9K000D** ★ | 2050 | 231 |
 | WRX S4 | 2015 | CVT | Japan | **LF75300F** | 1964 | 226 |
@@ -442,7 +444,7 @@ This ECU has no SSM logging over CAN; it logs through SUBUDS (protocol RH850), s
 </details>
 
 <details>
-<summary><b>2.0, model not confirmed</b>: 45 ROMs</summary>
+<summary><b>2.0, model not confirmed</b>: 44 ROMs</summary>
 
 Calibrations that aren't in Subaru's update database, so model, year and market aren't known. The transmission is read from each ROM's own coding.
 
@@ -460,7 +462,6 @@ Calibrations that aren't in Subaru's update database, so model, year and market 
 | not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9D050h** | 2029 | 229 |
 | not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000V** | 2028 | 231 |
 | not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9F000Y** | 2028 | 231 |
-| not confirmed | not confirmed (2.5 MB ECU) | 6MT | not confirmed | **LF9L000E** | 2056 | 231 |
 | not confirmed | not confirmed | CVT | not confirmed | **LF73100A** | 1906 | 226 |
 | not confirmed | not confirmed | CVT | not confirmed | **LF75100D** | 1937 | 226 |
 | not confirmed | not confirmed | CVT | not confirmed | **LF75300E** | 1964 | 226 |

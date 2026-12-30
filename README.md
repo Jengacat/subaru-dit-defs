@@ -7,8 +7,8 @@ used as a source, so table names, scalings and descriptions are my own. Every ta
 placed from that ROM's own code. Every table also carries
 a plain-English summary and a description of what the ECU does with it.
 
-Across the supported ROMs, each definition averages roughly **1,930 entries**: about 1,310 maps and curves and
-about 620 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
+Across the supported ROMs, each definition averages roughly **1,920 entries**: about 1,310 maps and curves and
+about 610 single values and switches. On top of that, each has a table for every trouble code (about 220 to 310,
 depending on the ECU), with its enable and fail-safe settings. The exact count for
 each ROM is in the [ROM lists](#rom-lists). The 2013–2015 Forester XT definitions (an older ECU, first release) are
 smaller so far: about 660–770 entries each. The CB18 definitions (1.8 DIT, first release) have about 2,000 entries each,
@@ -132,7 +132,7 @@ correction, target boost, target torque, combustion mode, the rail-pressure targ
 
 The SSM files above don't cover the **RH850 ECU** (2022+ WRX, 2023+ Ascent and Legacy / Outback XT): it has no SSM
 logging over CAN. It logs through SUBUDS, with the same `DIT_Logger_SUBUDS.xml` and the logger
-protocol **RH850**: up to 124 parameters, at each ROM's own addresses, on all 36 supported RH850 ROMs. 97 are the
+protocol **RH850**: up to 124 parameters, at each ROM's own addresses, on all 48 supported RH850 ROMs. 97 are the
 values the ECU itself publishes as UDS data identifiers (knock corrections, DAM, target boost, wastegate, wideband
 lambda, cams and OCVs, throttle and pedal, switches and more); the other 27 are working values a tune is checked with
 (base timing, combustion mode, boost error, lambda targets, target torque and more). RomRaider's OBD protocol still logs the standard OBD-II parameters.
@@ -276,22 +276,34 @@ were later replaced by an update, or are builds that Subaru's update database do
 </details>
 
 <details>
-<summary><b>WRX 2022+ (FA24DIT, RH850 ECU)</b>: 24 ROMs, 2022–2026 (first release, read the notes below)</summary>
+<summary><b>WRX 2022+ (FA24DIT, RH850 ECU)</b>: 36 ROMs, 2022–2026 (first release, read the notes below)</summary>
 
 | Model | Model year | Transmission | Market | ROM (calibration ID) | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|
 | WRX | 2022 | 6MT | USA | **LHBHB10B** | 1590 | 254 |
 | WRX | 2022 | 6MT | USA | LHBHD00B | 1590 | 254 |
+| WRX | 2022 | 6MT | USA | LHBHE00B | 1590 | 254 |
 | WRX | 2022 | CVT | USA | LHBH740C | 1590 | 254 |
 | WRX | 2022–2023 | CVT | USA | LHBHC01C | 1590 | 254 |
+| WRX | 2022 | CVT | USA | LHBHE00C | 1590 | 254 |
+| WRX | 2022 | 6MT | Australia | LHBH900D | 1590 | 254 |
+| WRX | 2022 | CVT | Australia | LHBHB00E | 1590 | 254 |
 | WRX | 2023 | 6MT | USA | LHBKC30M | 1622 | 312 |
 | WRX | 2023 | 6MT | USA | **LHBKC40M** | 1622 | 312 |
+| WRX | 2023 | 6MT | USA | LHBKC50M | 1622 | 312 |
+| WRX | 2023 | CVT | USA | LHBKC30N | 1622 | 312 |
+| WRX | 2023 | 6MT | Australia | LHBKC40P | 1622 | 312 |
 | WRX | 2024 | 6MT | USA | **LHBP400b** | 1626 | 312 |
 | WRX | 2024 | CVT | USA | LHBP301c | 1626 | 312 |
+| WRX | 2024 | 6MT | Australia | LHBP300d | 1626 | 312 |
+| WRX | 2025 | 6MT | USA | LHBT120b | 1673 | 312 |
+| WRX | 2025 | CVT | USA | LHBT120c | 1673 | 312 |
+| WRX | 2025 | 6MT | Australia | LHBT110d | 1673 | 312 |
+| WRX | 2026 | 6MT | USA | LHBT210U | 1673 | 312 |
 | WRX | 2026 | CVT | USA | **LHBT210V** | 1673 | 312 |
+| WRX | 2026 | 6MT | Australia | LHBT210W | 1673 | 312 |
 | WRX | not confirmed | 6MT | not confirmed | LHBH720D | 1590 | 254 |
 | WRX | not confirmed | 6MT | not confirmed | LHBKC20P | 1622 | 312 |
-| WRX | not confirmed | 6MT | not confirmed | LHBP300d | 1626 | 312 |
 | WRX | not confirmed | 6MT | not confirmed | LHBT130h | 1673 | 312 |
 | WRX | not confirmed | CVT | not confirmed | LHBH740A | 1590 | 254 |
 | WRX | not confirmed | CVT | not confirmed | LHBH800A | 1590 | 254 |
@@ -306,7 +318,8 @@ were later replaced by an update, or are builds that Subaru's update database do
 | WRX | not confirmed | CVT | not confirmed | LHBT120g | 1673 | 312 |
 
 Year and market come from the engine string in the ROM where it
-has one, or from Subaru's bulletins; where neither says, they are "unknown". The model is WRX for all of them: those without an engine string share
+has one, or from Subaru's bulletins; for the Australian ROMs, which have no engine string, from the label they were supplied
+with. Where none of these says, they are "not confirmed". The model is WRX for all of them: those without an engine string share
 most of their calibration with the WRX ROMs (60–85 %) and only about a third with the Legacy, Outback and Ascent ROMs
 on this ECU. The transmission is read from each ROM's coding.
 

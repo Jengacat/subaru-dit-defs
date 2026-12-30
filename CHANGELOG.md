@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.9.14-beta (2026-12-30)
+
+- **Fixed: cranking fuel on the RH850 ROMs (2022+ WRX, 2023+ Ascent and Legacy / Outback XT).** The same mistake that
+  v0.9.12-beta fixed on the 1.6 DIT and FA24 Early: the names were on the set of tables the ECU doesn't use. If you changed
+  *Cranking Fuel (First Attempt)*, *(Repeat Attempt)* or the Secondary copies, the change did nothing: make it again in the
+  table that has the name now. The set that isn't used is called "(Alternate Set, ...)" and shows at the Debug level (it was
+  "(Stall Window, ...)").
+- **More RH850 fixes:**
+  - These ROMs choose the cranking fuel fade by start type, so the *Cranking Fuel Decay by Start Type* tables are the ones to
+    edit. *Cranking Fuel Decay (First Attempt)* and *(Repeat Attempt)* aren't used and are at the Debug level now.
+  - *After-Start Enrichment Coolant Multiplier (Repeat Start)* was described as never used. It is used.
+- **New: 12 more 2022+ WRX ROMs.** USA: LHBHE00B and LHBHE00C (2022), LHBKC30N and LHBKC50M (2023), LHBT120b and LHBT120c
+  (2025), LHBT210U (2026). Australia: LHBH900D and LHBHB00E (2022), LHBKC40P (2023), LHBT110d (2025), LHBT210W (2026).
+  Definitions and SUBUDS logging for each, not tested on a car. LHBP300d is now listed as a 2024 Australian car.
+
 ## v0.9.13-beta (2026-12-30)
 
 - **New ROM: LF9G100T**, the newest calibration for the 2020 USA WRX 6MT. It has the same tune as LF9G003T with newer software. RomRaider
